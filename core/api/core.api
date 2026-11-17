@@ -25,8 +25,8 @@ public final class com/orange/ouds/core/component/ComposableSingletons$OudsBodyT
 	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsBodyTextKt;
 	public fun <init> ()V
 	public final fun getLambda$-1183400077$core ()Lkotlin/jvm/functions/Function4;
-	public final fun getLambda$1890506407$core ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$377382078$core ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$845723971$core ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class com/orange/ouds/core/component/ComposableSingletons$OudsBottomSheetScaffoldKt {
@@ -56,22 +56,14 @@ public final class com/orange/ouds/core/component/ComposableSingletons$OudsButto
 	public final fun getLambda$625886498$core ()Lkotlin/jvm/functions/Function2;
 }
 
-public final class com/orange/ouds/core/component/ComposableSingletons$OudsCardKt {
-	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsCardKt;
+public final class com/orange/ouds/core/component/ComposableSingletons$OudsChatInputKt {
+	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsChatInputKt;
 	public fun <init> ()V
-	public final fun getLambda$-1505346461$core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-1552981464$core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-1685369231$core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-1752982159$core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-1788858264$core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-2100515174$core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-40324712$core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-414980296$core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-756365011$core ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1228618591$core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$1714713755$core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$2038377924$core ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$856086497$core ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1176896053$core ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-282681153$core ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-607228242$core ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1736672134$core ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$36662972$core ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/orange/ouds/core/component/ComposableSingletons$OudsChatInputKt {
@@ -113,14 +105,14 @@ public final class com/orange/ouds/core/component/ComposableSingletons$OudsCodeT
 	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsCodeTextKt;
 	public fun <init> ()V
 	public final fun getLambda$-955342104$core ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$1238410439$core ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$583893603$core ()Lkotlin/jvm/functions/Function2;
 }
 
 public final class com/orange/ouds/core/component/ComposableSingletons$OudsDisplayTextKt {
 	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsDisplayTextKt;
 	public fun <init> ()V
-	public final fun getLambda$-1084625585$core ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$-1622525409$core ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1695546547$core ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$1856398284$core ()Lkotlin/jvm/functions/Function2;
 }
 
@@ -143,7 +135,7 @@ public final class com/orange/ouds/core/component/ComposableSingletons$OudsHeadi
 	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsHeadingTextKt;
 	public fun <init> ()V
 	public final fun getLambda$-1826216079$core ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$329634511$core ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-375741901$core ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$416238540$core ()Lkotlin/jvm/functions/Function2;
 }
 
@@ -166,7 +158,7 @@ public final class com/orange/ouds/core/component/ComposableSingletons$OudsLabel
 	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsLabelTextKt;
 	public fun <init> ()V
 	public final fun getLambda$-1130422009$core ()Lkotlin/jvm/functions/Function4;
-	public final fun getLambda$-875905429$core ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-600623921$core ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$591124684$core ()Lkotlin/jvm/functions/Function2;
 }
 
@@ -655,15 +647,6 @@ public final class com/orange/ouds/core/component/OudsButtonLoader {
 	public final fun getProgress ()Ljava/lang/Float;
 }
 
-public final class com/orange/ouds/core/component/OudsCardDefaults {
-	public static final field $stable I
-	public static final field INSTANCE Lcom/orange/ouds/core/component/OudsCardDefaults;
-	public final fun getAlternativeBackground ()Z
-	public final fun getBackground ()Z
-	public final fun getOnBackgroundColor ()Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
-	public final fun getStyle ()Lcom/orange/ouds/core/component/OudsCardStyle$Filled;
-}
-
 public final class com/orange/ouds/core/component/OudsCardItemDefaults {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/orange/ouds/core/component/OudsCardItemDefaults;
@@ -679,82 +662,42 @@ public final class com/orange/ouds/core/component/OudsCardItemKt {
 	public static final fun OudsCardItem (Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lcom/orange/ouds/core/component/OudsListItemIndicator;Lcom/orange/ouds/core/component/OudsListItemVerticalAlignment;Lcom/orange/ouds/core/component/OudsListItemDecoration;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/orange/ouds/core/component/OudsListItemLeading;Lcom/orange/ouds/core/component/OudsListItemTrailing;Ljava/lang/String;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/runtime/Composer;III)V
 }
 
-public final class com/orange/ouds/core/component/OudsCardKt {
-	public static final fun OudsCard (Landroidx/compose/ui/Modifier;Lcom/orange/ouds/core/component/OudsCardStyle;ZLcom/orange/ouds/core/component/OudsSkeleton;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
-	public static final fun OudsCard (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lcom/orange/ouds/core/component/OudsCardStyle;ZLcom/orange/ouds/core/component/OudsCardLoader;Lcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
-	public static final fun OudsElevatedCard (Landroidx/compose/ui/Modifier;ZLcom/orange/ouds/core/component/OudsCardOnBackgroundColor;ZLcom/orange/ouds/core/component/OudsSkeleton;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
-	public static final fun OudsElevatedCard (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLcom/orange/ouds/core/component/OudsCardOnBackgroundColor;ZLcom/orange/ouds/core/component/OudsCardLoader;Lcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
-	public static final fun OudsOutlinedCard (Landroidx/compose/ui/Modifier;ZLcom/orange/ouds/core/component/OudsSkeleton;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
-	public static final fun OudsOutlinedCard (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLcom/orange/ouds/core/component/OudsCardLoader;Lcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+public final class com/orange/ouds/core/component/OudsChatInputBottomIconButton : com/orange/ouds/core/component/content/OudsComponentIcon {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/graphics/ImageBitmap;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/ImageBitmap;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 }
 
-public final class com/orange/ouds/core/component/OudsCardLoader {
+public final class com/orange/ouds/core/component/OudsChatInputBottomIconButton$ExtraParameters : com/orange/ouds/core/component/content/OudsComponentContent$ExtraParameters {
+	public static final field $stable I
+}
+
+public final class com/orange/ouds/core/component/OudsChatInputKt {
+	public static final fun OudsChatInput (Landroidx/compose/foundation/text/input/TextFieldState;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function3;ZZLcom/orange/ouds/core/component/OudsTextInputLoader;ZLcom/orange/ouds/core/component/common/OudsError;Ljava/lang/String;Lcom/orange/ouds/core/component/OudsTextInputHelperLink;ZLandroidx/compose/foundation/text/KeyboardOptions;Landroidx/compose/foundation/text/input/KeyboardActionHandler;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/text/input/InputTransformation;Landroidx/compose/foundation/text/input/OutputTransformation;Landroidx/compose/foundation/interaction/MutableInteractionSource;ZLcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/runtime/Composer;IIII)V
+}
+
+public final class com/orange/ouds/core/component/OudsChatInputScope {
 	public static final field $stable I
 	public fun <init> ()V
-	public fun <init> (Ljava/lang/Float;)V
-	public synthetic fun <init> (Ljava/lang/Float;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun getProgress ()Ljava/lang/Float;
+	public final fun getState ()Lcom/orange/ouds/core/component/OudsChatInputState;
 }
 
-public final class com/orange/ouds/core/component/OudsCardOnBackgroundColor : java/lang/Enum {
-	public static final field BackgroundInverseHigh Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
-	public static final field BackgroundInverseLow Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
-	public static final field BackgroundPrimary Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
-	public static final field BackgroundSecondary Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
-	public static final field BackgroundTertiary Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
-	public static final field Default Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
-	public static final field OverlayModalSheet Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public final fun getValue (Landroidx/compose/runtime/Composer;I)J
-	public static fun valueOf (Ljava/lang/String;)Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
-	public static fun values ()[Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
-}
-
-public final class com/orange/ouds/core/component/OudsCardScope {
-	public static final field $stable I
-	public fun <init> ()V
-	public final fun getState ()Lcom/orange/ouds/core/component/OudsCardState;
-}
-
-public final class com/orange/ouds/core/component/OudsCardState : java/lang/Enum, com/orange/ouds/core/component/common/OudsComponentState {
-	public static final field Disabled Lcom/orange/ouds/core/component/OudsCardState;
-	public static final field Enabled Lcom/orange/ouds/core/component/OudsCardState;
-	public static final field Focused Lcom/orange/ouds/core/component/OudsCardState;
-	public static final field Hovered Lcom/orange/ouds/core/component/OudsCardState;
-	public static final field Loading Lcom/orange/ouds/core/component/OudsCardState;
-	public static final field Pressed Lcom/orange/ouds/core/component/OudsCardState;
-	public static final field Skeleton Lcom/orange/ouds/core/component/OudsCardState;
+public final class com/orange/ouds/core/component/OudsChatInputState : java/lang/Enum, com/orange/ouds/core/component/common/OudsComponentState {
+	public static final field Disabled Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field Enabled Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field Focused Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field Hovered Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field Loading Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field ReadOnly Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field Skeleton Lcom/orange/ouds/core/component/OudsChatInputState;
 	public fun getAreInteractionsEnabled ()Z
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lcom/orange/ouds/core/component/OudsCardState;
-	public static fun values ()[Lcom/orange/ouds/core/component/OudsCardState;
-}
-
-public abstract class com/orange/ouds/core/component/OudsCardStyle {
-	public static final field $stable I
-}
-
-public final class com/orange/ouds/core/component/OudsCardStyle$Elevated : com/orange/ouds/core/component/OudsCardStyle {
-	public static final field $stable I
-	public fun <init> ()V
-	public fun <init> (ZLcom/orange/ouds/core/component/OudsCardOnBackgroundColor;)V
-	public synthetic fun <init> (ZLcom/orange/ouds/core/component/OudsCardOnBackgroundColor;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun getAlternativeBackground ()Z
-	public final fun getOnBackgroundColor ()Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
-}
-
-public final class com/orange/ouds/core/component/OudsCardStyle$Filled : com/orange/ouds/core/component/OudsCardStyle {
-	public static final field $stable I
-	public fun <init> ()V
-	public fun <init> (ZZ)V
-	public synthetic fun <init> (ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun getBackground ()Z
-	public final fun getDivider ()Z
-}
-
-public final class com/orange/ouds/core/component/OudsCardStyle$Outlined : com/orange/ouds/core/component/OudsCardStyle {
-	public static final field $stable I
-	public static final field INSTANCE Lcom/orange/ouds/core/component/OudsCardStyle$Outlined;
+	public static fun valueOf (Ljava/lang/String;)Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static fun values ()[Lcom/orange/ouds/core/component/OudsChatInputState;
 }
 
 public final class com/orange/ouds/core/component/OudsChatInputBottomIconButton : com/orange/ouds/core/component/content/OudsComponentIcon {
@@ -1392,32 +1335,24 @@ public final class com/orange/ouds/core/component/OudsListItemImageSize : java/l
 
 public abstract interface class com/orange/ouds/core/component/OudsListItemIndicator {
 	public abstract fun getDrawableId (Landroidx/compose/runtime/Composer;I)I
-	public fun getOnClickLabel (Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
-}
-
-public final class com/orange/ouds/core/component/OudsListItemIndicator$DefaultImpls {
-	public static fun getOnClickLabel (Lcom/orange/ouds/core/component/OudsListItemIndicator;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
 }
 
 public final class com/orange/ouds/core/component/OudsListItemIndicator$External : com/orange/ouds/core/component/OudsListItemIndicator {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/orange/ouds/core/component/OudsListItemIndicator$External;
 	public fun getDrawableId (Landroidx/compose/runtime/Composer;I)I
-	public fun getOnClickLabel (Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
 }
 
 public final class com/orange/ouds/core/component/OudsListItemIndicator$Next : com/orange/ouds/core/component/OudsListItemIndicator {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/orange/ouds/core/component/OudsListItemIndicator$Next;
 	public fun getDrawableId (Landroidx/compose/runtime/Composer;I)I
-	public fun getOnClickLabel (Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
 }
 
 public final class com/orange/ouds/core/component/OudsListItemIndicator$Previous : com/orange/ouds/core/component/OudsListItemIndicator {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/orange/ouds/core/component/OudsListItemIndicator$Previous;
 	public fun getDrawableId (Landroidx/compose/runtime/Composer;I)I
-	public fun getOnClickLabel (Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
 }
 
 public final class com/orange/ouds/core/component/OudsListItemKt {
@@ -2938,7 +2873,6 @@ public final class com/orange/ouds/core/theme/OudsColorScheme$Overlay {
 	public final fun getFloating-0d7_KjU ()J
 	public final fun getModal-0d7_KjU ()J
 	public final fun getModalSheet-0d7_KjU ()J
-	public final fun getSticky-0d7_KjU ()J
 	public final fun getTooltip-0d7_KjU ()J
 }
 
@@ -3008,7 +2942,6 @@ public final class com/orange/ouds/core/theme/OudsComponents {
 	public final fun getBulletList ()Lcom/orange/ouds/core/theme/OudsComponents$BulletList;
 	public final fun getButton ()Lcom/orange/ouds/core/theme/OudsComponents$Button;
 	public final fun getButtonMonochrome ()Lcom/orange/ouds/core/theme/OudsComponents$ButtonMonochrome;
-	public final fun getCard ()Lcom/orange/ouds/core/theme/OudsComponents$Card;
 	public final fun getCheckbox ()Lcom/orange/ouds/core/theme/OudsComponents$Checkbox;
 	public final fun getChip ()Lcom/orange/ouds/core/theme/OudsComponents$Chip;
 	public final fun getControlItem ()Lcom/orange/ouds/core/theme/OudsComponents$ControlItem;
@@ -3615,34 +3548,6 @@ public final class com/orange/ouds/core/theme/OudsComponents$ButtonMonochrome$Co
 	public final fun getHover-0d7_KjU ()J
 	public final fun getLoading-0d7_KjU ()J
 	public final fun getPressed-0d7_KjU ()J
-}
-
-public final class com/orange/ouds/core/theme/OudsComponents$Card {
-	public static final field $stable I
-	public final fun getBorder ()Lcom/orange/ouds/core/theme/OudsComponents$Card$Border;
-	public final fun getColor ()Lcom/orange/ouds/core/theme/OudsComponents$Card$Color;
-}
-
-public final class com/orange/ouds/core/theme/OudsComponents$Card$Border {
-	public static final field $stable I
-	public final fun getRadius ()Lcom/orange/ouds/core/theme/OudsComponents$Card$Border$Radius;
-}
-
-public final class com/orange/ouds/core/theme/OudsComponents$Card$Border$Radius {
-	public static final field $stable I
-	public final fun getDefault-D9Ej5fM ()F
-	public final fun getRounded-D9Ej5fM ()F
-}
-
-public final class com/orange/ouds/core/theme/OudsComponents$Card$Color {
-	public static final field $stable I
-	public final fun getBackground ()Lcom/orange/ouds/core/theme/OudsComponents$Card$Color$Background;
-}
-
-public final class com/orange/ouds/core/theme/OudsComponents$Card$Color$Background {
-	public static final field $stable I
-	public final fun getElevatedDisabled-0d7_KjU ()J
-	public final fun getElevatedEnabled-0d7_KjU ()J
 }
 
 public final class com/orange/ouds/core/theme/OudsComponents$Checkbox {
@@ -4310,9 +4215,7 @@ public final class com/orange/ouds/core/theme/OudsComponents$PinCodeInput {
 public final class com/orange/ouds/core/theme/OudsComponents$PinCodeInput$Size {
 	public static final field $stable I
 	public final fun getMaxWidth-D9Ej5fM ()F
-	public final fun getMaxWidthDigitInput-D9Ej5fM ()F
 	public final fun getMinWidth-D9Ej5fM ()F
-	public final fun getMinWidthDigitInput-D9Ej5fM ()F
 }
 
 public final class com/orange/ouds/core/theme/OudsComponents$PinCodeInput$Space {
@@ -4650,7 +4553,6 @@ public final class com/orange/ouds/core/theme/OudsComponents$TextInput$Space$Col
 public final class com/orange/ouds/core/theme/OudsComponents$TextInput$Space$PaddingBlock {
 	public static final field $stable I
 	public final fun getDefault-D9Ej5fM ()F
-	public final fun getHelperText-D9Ej5fM ()F
 	public final fun getTopHelperText-D9Ej5fM ()F
 }
 
@@ -4659,7 +4561,6 @@ public final class com/orange/ouds/core/theme/OudsComponents$TextInput$Space$Pad
 	public final fun getCountrySelectorEnd-D9Ej5fM ()F
 	public final fun getCountrySelectorStart-D9Ej5fM ()F
 	public final fun getDefault-D9Ej5fM ()F
-	public final fun getLeadingTrailingAction-D9Ej5fM ()F
 	public final fun getTrailingAction-D9Ej5fM ()F
 }
 
@@ -4961,12 +4862,10 @@ public final class com/orange/ouds/core/theme/OudsSpaces$ColumnGap {
 	public static final field $stable I
 	public final fun getExtraLarge-D9Ej5fM ()F
 	public final fun getExtraSmall-D9Ej5fM ()F
-	public final fun getFourExtraLarge-D9Ej5fM ()F
 	public final fun getLarge-D9Ej5fM ()F
 	public final fun getMedium-D9Ej5fM ()F
 	public final fun getNone-D9Ej5fM ()F
 	public final fun getSmall-D9Ej5fM ()F
-	public final fun getThreeExtraLarge-D9Ej5fM ()F
 	public final fun getThreeExtraSmall-D9Ej5fM ()F
 	public final fun getTwoExtraLarge-D9Ej5fM ()F
 	public final fun getTwoExtraSmall-D9Ej5fM ()F
