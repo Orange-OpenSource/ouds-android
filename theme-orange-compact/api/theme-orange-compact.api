@@ -53,6 +53,7 @@ public class com/orange/ouds/theme/orangecompact/OrangeCompactTheme : com/orange
 	public fun getMaterialColorTokens ()Lcom/orange/ouds/theme/tokens/material/OudsMaterialColorTokens;
 	public fun getName ()Ljava/lang/String;
 	public fun getOpacityTokens ()Lcom/orange/ouds/theme/tokens/semantic/OudsOpacitySemanticTokens;
+	public final fun getRoundedCornerChatInputs ()Z
 	public fun getSettings ()Lcom/orange/ouds/theme/OudsThemeSettings;
 	public fun getSizeTokens ()Lcom/orange/ouds/theme/tokens/semantic/OudsSizeSemanticTokens;
 	public fun getSpaceTokens ()Lcom/orange/ouds/theme/tokens/semantic/OudsSpaceSemanticTokens;
