@@ -834,6 +834,7 @@ internal fun PreviewOudsCardDisabledWithComponents(theme: OudsThemeContract, dar
                 verticalArrangement = Arrangement.spacedBy(OudsTheme.spaces.fixed.medium)
             ) {
                 OudsHeadingText(text = "Disabled Card")
+                OudsBadge(count = 279)
                 OudsBodyText(text = "All components below should appear disabled.")
                 OudsButton(label = "Button", onClick = {})
                 OudsCard(

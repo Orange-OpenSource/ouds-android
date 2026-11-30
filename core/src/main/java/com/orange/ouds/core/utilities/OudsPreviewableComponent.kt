@@ -667,7 +667,7 @@ interface OudsPreviewableComponent {
         @InternalOudsApi
         object DisabledWithComponents : OudsPreviewableComponent {
 
-            const val PreviewHeightDp = 1230
+            const val PreviewHeightDp = 1330
 
             override val parameters: List<Any> = emptyList()
 
