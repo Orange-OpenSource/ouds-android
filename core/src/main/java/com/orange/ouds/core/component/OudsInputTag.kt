@@ -96,7 +96,7 @@ fun OudsInputTag(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
-    @IntroducedAt("3.0.0-Unreleased") skeleton: OudsSkeleton? = LocalSkeleton.current
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     val enabled = LocalParentEnabled.current && enabled
     val tagTokens = OudsTheme.components.tag

@@ -16,8 +16,8 @@ library core and the theme you want to use in the `dependencies` section of your
 ```kotlin
 dependencies {
     // ...
-    implementation("com.orange.ouds.android:ouds-core:2.3.0")
-    implementation("com.orange.ouds.android:ouds-theme-orange:2.3.0")
+    implementation("com.orange.ouds.android:ouds-core:3.0.0")
+    implementation("com.orange.ouds.android:ouds-theme-orange:3.0.0")
     // ...
 }
 ```
@@ -30,8 +30,8 @@ dependencies {
 ```shell
 dependencies {
     // ...
-    implementation 'com.orange.ouds.android:ouds-core:2.3.0'
-    implementation 'com.orange.ouds.android:ouds-theme-orange:2.3.0'
+    implementation 'com.orange.ouds.android:ouds-core:3.0.0'
+    implementation 'com.orange.ouds.android:ouds-theme-orange:3.0.0'
     // ...
 }
 ```

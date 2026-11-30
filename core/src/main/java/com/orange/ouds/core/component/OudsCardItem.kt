@@ -93,9 +93,9 @@ fun OudsCardItem(
     boldLabel: Boolean = false,
     enabled: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
-    @IntroducedAt("3.0.0-Unreleased") belowTextContent: @Composable (OudsListItemScope.() -> Unit)? = null,
-    @IntroducedAt("3.0.0-Unreleased") bottomContent: @Composable (OudsListItemScope.() -> Unit)? = null,
-    @IntroducedAt("3.0.0-Unreleased") skeleton: OudsSkeleton? = LocalSkeleton.current
+    @IntroducedAt("3.0.0") belowTextContent: @Composable (OudsListItemScope.() -> Unit)? = null,
+    @IntroducedAt("3.0.0") bottomContent: @Composable (OudsListItemScope.() -> Unit)? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsListItem(
         label = label,
@@ -271,9 +271,9 @@ fun OudsCardItem(
     boldLabel: Boolean = false,
     enabled: Boolean = true,
     interactionSource: MutableInteractionSource? = null,
-    @IntroducedAt("3.0.0-Unreleased") belowTextContent: @Composable (OudsListItemScope.() -> Unit)? = null,
-    @IntroducedAt("3.0.0-Unreleased") bottomContent: @Composable (OudsListItemScope.() -> Unit)? = null,
-    @IntroducedAt("3.0.0-Unreleased") skeleton: OudsSkeleton? = LocalSkeleton.current
+    @IntroducedAt("3.0.0") belowTextContent: @Composable (OudsListItemScope.() -> Unit)? = null,
+    @IntroducedAt("3.0.0") bottomContent: @Composable (OudsListItemScope.() -> Unit)? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsListItem(
         label = label,

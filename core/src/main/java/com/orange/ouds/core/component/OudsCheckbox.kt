@@ -108,7 +108,7 @@ fun OudsCheckbox(
     readOnly: Boolean = false,
     error: OudsError? = null,
     interactionSource: MutableInteractionSource? = null,
-    @IntroducedAt("3.0.0-Unreleased") skeleton: OudsSkeleton? = LocalSkeleton.current
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTriStateCheckbox(
         state = ToggleableState(checked),
@@ -171,7 +171,7 @@ fun OudsTriStateCheckbox(
     readOnly: Boolean = false,
     error: OudsError? = null,
     interactionSource: MutableInteractionSource? = null,
-    @IntroducedAt("3.0.0-Unreleased") skeleton: OudsSkeleton? = LocalSkeleton.current
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     val enabled = LocalParentEnabled.current && enabled
     val previewState = getPreviewEnumEntry<OudsControlState>()
