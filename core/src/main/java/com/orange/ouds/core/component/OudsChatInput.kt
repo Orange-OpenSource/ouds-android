@@ -18,6 +18,7 @@ import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import android.content.res.Configuration.UI_MODE_TYPE_NORMAL
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.Interaction
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -62,6 +63,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -92,6 +95,59 @@ import com.orange.ouds.theme.OudsThemeContract
 
 private const val ComponentName = "OudsChatInput"
 
+// TODO Add design guideline link when available
+/**
+ * Chat input is a UI element that enables users to compose and send messages within a conversational interface. It provides a dedicated text entry area,
+ * typically combined with a send action, to facilitate direct communication between users and a support service, or a conversational agent.
+ *
+ * > Design name: Chat Input
+ *
+ * > Design version: 1.0.0
+ *
+ * @param textFieldState The editable text state of the chat input, including both the text itself and position of the cursor or selection.
+ * @param onSend Callback invoked when the send button is clicked.
+ * @param modifier [Modifier] applied to the chat input.
+ * @param label Label of the chat input. It describes the purpose of the input.
+ * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
+ * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options.
+ * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
+ * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
+ *   True by default.
+ * @param readOnly Controls the read-only state of the chat input. When `true`, the text is visible but not editable.
+ *   False by default.
+ * @param loader An optional loading progress indicator displayed in the chat input to indicate an ongoing operation.
+ * @param outlined Controls the style of the chat input. When `true`, it displays a minimalist input with a transparent background and a visible
+ *   stroke outlining the field.
+ * @param error Optional [OudsError] to indicate that the user input does not meet validation rules or expected formatting. Pass `null` if there is no error.
+ * @param helperText An annotated helper text displayed below the chat input. It conveys additional information about the input field, such as how it will be
+ *   used. It should ideally only take up a single line, though it may wrap to multiple lines if required.
+ * @param helperLink An optional helper link displayed below or in place of the helper text.
+ * @param constrainedMaxWidth When `true`, the chat input width is constrained to a maximum value defined by the design system.
+ *   When `false`, no specific width constraint is applied, allowing the component to size itself or follow external modifiers.
+ *   Defaults to `false`.
+ * @param keyboardOptions Software keyboard options that contain configurations such as [KeyboardType] and [ImeAction].
+ * @param onKeyboardAction Called when the user presses the action button in the input method editor (IME), or by pressing the enter key on a hardware keyboard.
+ *   By default, this parameter is null, and would execute the default behavior for a received IME Action e.g., [ImeAction.Done] would close the keyboard,
+ *   [ImeAction.Next] would switch the focus to the next focusable item on the screen.
+ * @param onTextLayout Callback that is executed when the text layout becomes queryable. The callback receives a function that returns a [TextLayoutResult] if
+ *   the layout can be calculated, or null if it cannot. The function reads the layout result from a snapshot state object, and will invalidate its caller when
+ *   the layout result changes. A [TextLayoutResult] object contains paragraph information, size of the text, baselines and other details. The callback can be
+ *   used to add additional decoration or functionality to the text. For example, to draw a cursor or selection around the text. [Density] scope is the one that
+ *   was used while creating the given text layout.
+ * @param inputTransformation An optional [InputTransformation] that will be used to transform changes to the [TextFieldState] made by the user. The transformation
+ *   will be applied to changes made by hardware and software keyboard events, pasting or dropping text, accessibility services, and tests. The transformation
+ *   will _not_ be applied when changing the [textFieldState] programmatically, or when the transformation is changed. If the transformation is changed on an
+ *   existing text field, it will be applied to the next user edit. The transformation will not immediately affect the current [textFieldState].
+ * @param outputTransformation An optional [OutputTransformation] that transforms how the contents of the text field are presented.
+ * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this chat input. Note that if `null`
+ *   is provided, interactions will still happen internally.
+ * @param autoResize Controls the component expansion. When `true`, above one line of text, the field automatically increases in height as the user types their
+ * comment. Otherwise, the height of the field remains fixed even if the text entered by the user exceeds 3 lines.
+ *   True by default.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
+ */
 @Composable
 fun OudsChatInput(
     textFieldState: TextFieldState,
