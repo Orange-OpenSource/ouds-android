@@ -18,16 +18,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import com.orange.ouds.core.extensions.filter
 import com.orange.ouds.core.theme.LocalColorMode
+import com.orange.ouds.core.theme.LocalParentBackgroundColor
 import com.orange.ouds.core.theme.OudsColorMode
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.core.theme.OudsThemeTweak
@@ -40,6 +45,8 @@ import com.orange.ouds.core.utilities.getPreviewTheme
 import com.orange.ouds.foundation.utilities.EnumPreviewParameterProvider
 import com.orange.ouds.theme.OudsThemeContract
 import com.orange.ouds.theme.tokens.OudsColorKeyToken
+
+internal val LocalColoredBoxColor = staticCompositionLocalOf<OudsColoredBoxColor?> { null }
 
 /**
  * Colored box is a [Box] where the content color is automatically adjusted to maximize the contrast with the chosen background [color].
@@ -68,7 +75,11 @@ fun OudsColoredBox(
         exceptionMessage = { "Current theme does not support an OudsColoredBox with color parameter set to ${color.name}." },
         previewMessage = { "${color.name} is not supported by current theme" }
     ) {
-        CompositionLocalProvider(value = LocalColorMode provides color.mode) {
+        CompositionLocalProvider(
+            LocalColorMode provides color.mode,
+            LocalColoredBoxColor provides color,
+            LocalParentBackgroundColor provides if (color.isSupported) color.value else null // Color value resolution must be done before tweak to be correct
+        ) {
             // Filter the background modifiers in order to force the background color
             // We could theoretically apply the background color after the modifier but in practise a hairline is still visible
             val filteredModifier = modifier.filter { it::class.simpleName != "BackgroundElement" }
@@ -121,7 +132,7 @@ enum class OudsColoredBoxColor {
 
     private companion object {
 
-        // These methods are unused but they allows to be notified with a build error if background, overlay or surface key tokens are updated
+        // These methods are unused, but they allow to be notified with a build error if background, overlay or surface key tokens are updated
         fun fromKeyToken(keyToken: OudsColorKeyToken.Background): OudsColoredBoxColor {
             return when (keyToken) {
                 OudsColorKeyToken.Background.InverseHigh -> BackgroundInverseHigh
@@ -270,6 +281,11 @@ internal fun PreviewOudsColoredBox(
             )
             OudsCircularProgressIndicator()
             OudsLinearProgressIndicator()
+            OudsElevatedCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(40.dp)
+            )
         }
     }
 }
