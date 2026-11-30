@@ -90,7 +90,6 @@ private fun ActionCardDemoContent(state: ActionCardDemoState) {
                 onClick = {},
                 modifier = modifier,
                 alternativeBackground = alternativeBackground,
-                onBackgroundColor = onBackgroundColor,
                 enabled = enabled,
                 loader = loader,
                 skeleton = skeleton

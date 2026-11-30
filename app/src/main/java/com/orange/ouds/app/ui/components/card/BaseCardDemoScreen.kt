@@ -181,9 +181,6 @@ fun Code.Builder.baseCardDemoCodeSnippet(state: BaseCardDemoState, cardArguments
                         if (alternativeBackground != OudsCardDefaults.AlternativeBackground) {
                             typedArgument("alternativeBackground", alternativeBackground)
                         }
-                        if (onBackgroundColor != OudsCardDefaults.OnBackgroundColor) {
-                            typedArgument("onBackgroundColor", onBackgroundColor)
-                        }
                     }
                 }
             }
