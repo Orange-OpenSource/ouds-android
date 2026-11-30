@@ -139,6 +139,21 @@ OudsTheme.components.alert.space.rowGapAction
 OudsTheme.components.alert.space.rowGapBullet
 ```
 
+### Layout Components
+
+```kotlin
+// Card tokens
+OudsTheme.components.card.border.radius.default
+OudsTheme.components.card.border.radius.rounded
+OudsTheme.components.card.color.background.elevated.enabled
+OudsTheme.components.card.color.background.elevated.disabled
+
+// Skeleton tokens
+OudsTheme.components.skeleton.color.background
+OudsTheme.components.skeleton.color.gradient.middle
+OudsTheme.components.skeleton.color.gradient.startEnd
+```
+
 ### Control Components
 
 ```kotlin

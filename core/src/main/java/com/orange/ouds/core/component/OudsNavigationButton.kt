@@ -80,7 +80,7 @@ fun OudsNavigationButton(
     loader: OudsButtonLoader? = null,
     appearance: OudsNavigationButtonAppearance = OudsNavigationButtonDefaults.Appearance,
     interactionSource: MutableInteractionSource? = null,
-    @IntroducedAt("3.0.0-Unreleased") skeleton: OudsSkeleton? = LocalSkeleton.current
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     val enabled = LocalParentEnabled.current && enabled
     val drawableResources = LocalDrawableResources.current

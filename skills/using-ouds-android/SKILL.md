@@ -13,13 +13,14 @@ Add the OUDS dependencies to your module's `build.gradle.kts`. Choose the theme 
 ```kotlin
 dependencies {
     // Core components — always required
-    implementation("com.orange.ouds.android:core:<version>")
+    implementation("com.orange.ouds.android:ouds-core:<version>")
 
     // Choose one or more theme modules:
-    implementation("com.orange.ouds.android:theme-orange:<version>")         // Orange brand
-    implementation("com.orange.ouds.android:theme-orange-compact:<version>") // Orange Compact variant
-    implementation("com.orange.ouds.android:theme-sosh:<version>")           // Sosh brand
-    implementation("com.orange.ouds.android:theme-wireframe:<version>")      // Wireframe (dev/prototyping)
+    implementation("com.orange.ouds.android:ouds-theme-orange:<version>")         // Orange brand
+    implementation("com.orange.ouds.android:ouds-theme-orange-compact:<version>") // Orange Compact variant
+    implementation("com.orange.ouds.android:ouds-theme-sosh:<version>")           // Sosh brand
+    implementation("com.orange.ouds.android:ouds-theme-white-label:<version>")    // White Label (customizable)
+    implementation("com.orange.ouds.android:ouds-theme-wireframe:<version>")      // Wireframe (dev/prototyping)
 }
 ```
 
@@ -62,6 +63,7 @@ fun App() {
 | `OrangeTheme`        | Orange         | Requires Helvetica Neue font (bundled or downloadable) |
 | `OrangeCompactTheme` | Orange Compact | Compact size variant of Orange                         |
 | `SoshTheme`          | Sosh           | —                                                      |
+| `WhiteLabelTheme`    | White Label    | Customizable theme for white-labeling (extends Wireframe) |
 | `WireframeTheme`     | Wireframe      | For development and prototyping only                   |
 
 ### OrangeTheme — font options
@@ -104,6 +106,55 @@ OrangeTheme(
     roundedCornerProgressIndicators = true,
     orangeFontFamily = ...,
 )
+```
+
+### WhiteLabelTheme — customization options
+
+The White Label theme extends `WireframeTheme` to provide a customizable foundation for white-labeling applications. Unlike Wireframe, it uses the default font family by default.
+
+```kotlin
+// Default usage (Wireframe appearance with default font)
+OudsTheme(theme = WhiteLabelTheme()) {
+    // Your composables here
+}
+
+// Customized White Label theme
+val customColorScheme = WhiteLabelColorScheme(
+    action = WhiteLabelColorScheme.Action(
+        enabled = OudsLightDarkColor(Color(0xFF1B5E20), Color(0xFF81C784))
+    ),
+    content = WhiteLabelColorScheme.Content(
+        brandPrimary = OudsLightDarkColor(Color(0xFF1B5E20), Color(0xFF81C784))
+    )
+)
+
+val customMaterialColors = WhiteLabelMaterialColorScheme(
+    primary = OudsLightDarkColor(Color(0xFF1B5E20), Color(0xFF81C784)),
+    onPrimary = OudsLightDarkColor(Color.White, Color.Black)
+)
+
+val customBorders = WhiteLabelBorders(
+    radius = WhiteLabelBorders.Radius(default = 12.0.dp)
+)
+
+val customFont = WhiteLabelFontFamily { locale ->
+    FontFamily(
+        Font(R.font.brand_regular, FontWeight.Normal),
+        Font(R.font.brand_bold, FontWeight.Bold)
+    )
+}
+
+OudsTheme(
+    theme = WhiteLabelTheme(
+        identifier = "MyBrand",
+        colorScheme = customColorScheme,
+        materialColorScheme = customMaterialColors,
+        borders = customBorders,
+        whiteLabelFontFamily = customFont
+    )
+) {
+    // Your fully branded app
+}
 ```
 
 ---
@@ -222,6 +273,31 @@ OudsButton(label = "Submit", onClick = { })
 // Correct
 OudsButton(label = stringResource(R.string.submit), onClick = { })
 ```
+
+### Loading states with skeletons
+
+Most OUDS components support skeleton loading states via the `skeleton` parameter (introduced in version 3.0.0). There are three approaches:
+
+```kotlin
+// 1. Atomic skeleton (standalone)
+OudsSkeleton(modifier = Modifier.size(200.dp, 62.dp))
+
+// 2. Component skeleton parameter
+OudsButton(
+    label = "Click me",
+    onClick = {},
+    skeleton = OudsSkeleton(rememberOudsSkeletonState())
+)
+
+// 3. Skeleton provider (for multiple components)
+OudsSkeletonProvider(skeleton = OudsSkeleton(rememberOudsSkeletonState())) {
+    OudsButton(label = "Click me", onClick = {})
+    OudsTag(label = "Tag")
+    OudsTextInput(state = rememberTextFieldState(), label = "Name")
+}
+```
+
+Components supporting `skeleton` parameter include: `OudsButton`, `OudsSmallButton`, `OudsCard`, `OudsCardItem`, `OudsSmallCardItem`, `OudsCheckbox`, `OudsCheckboxItem`, `OudsRadioButton`, `OudsRadioButtonItem`, `OudsSwitch`, `OudsSwitchItem`, `OudsFilterChip`, `OudsSuggestionChip`, `OudsLink`, `OudsTag`, `OudsInputTag`, `OudsTextInput`, `OudsTextArea`, `OudsPasswordInput`, `OudsAlertMessage`, `OudsInlineAlert`, and more.
 
 ---
 

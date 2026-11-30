@@ -148,6 +148,45 @@ OudsCardItem(
     ),
     decoration = OudsListItemDecoration.Outlined
 )
+
+// With custom content slots (v3.0.0+)
+OudsCardItem(
+    label = "Luxury Resort",
+    description = "Beachfront hotel with spa",
+    leading = OudsListItemLeading.Content {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(OudsTheme.spaces.fixed.threeExtraSmall)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Star,
+                contentDescription = "Rating",
+                tint = OudsTheme.colorScheme.content.onStatus.warning.muted
+            )
+            OudsLabelText(text = "4.8", size = OudsLabelTextSize.Medium, weight = OudsTextWeight.Strong)
+        }
+    },
+    trailing = OudsListItemTrailing.Content {
+        OudsLabelText(text = "€299", size = OudsLabelTextSize.Large, weight = OudsTextWeight.Strong)
+    },
+    belowTextContent = {
+        Row(
+            modifier = Modifier.padding(top = OudsTheme.spaces.fixed.twoExtraSmall),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            OudsTag(label = "Pool", status = OudsTagStatus.Info(), size = OudsTagSize.Small)
+            OudsTag(label = "WiFi", status = OudsTagStatus.Info(), size = OudsTagSize.Small)
+        }
+    },
+    bottomContent = {
+        OudsLabelText(
+            text = "Only 2 rooms available",
+            size = OudsLabelTextSize.Small,
+            weight = OudsTextWeight.Strong,
+            color = OudsTheme.colorScheme.content.status.warning
+        )
+    }
+)
 ```
 
 ---
@@ -252,6 +291,43 @@ OudsCard(
         )
     }
 }
+
+// With custom content slots (v3.0.0+)
+OudsListItem(
+    label = "Premium Membership",
+    description = "Unlimited access to all features",
+    leading = OudsListItemLeading.Content {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(OudsTheme.spaces.fixed.threeExtraSmall)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Star,
+                contentDescription = "Rating",
+                tint = OudsTheme.colorScheme.content.onStatus.warning.muted
+            )
+            OudsLabelText(text = "4.9", size = OudsLabelTextSize.Medium, weight = OudsTextWeight.Strong)
+        }
+    },
+    trailing = OudsListItemTrailing.Content {
+        OudsLabelText(text = "€9.99/mo", size = OudsLabelTextSize.Large, weight = OudsTextWeight.Strong)
+    },
+    belowTextContent = {
+        Row(
+            modifier = Modifier.padding(top = OudsTheme.spaces.fixed.twoExtraSmall),
+            horizontalArrangement = Arrangement.spacedBy(OudsTheme.spaces.fixed.twoExtraSmall)
+        ) {
+            OudsTag(label = "Popular", status = OudsTagStatus.Info(), size = OudsTagSize.Small)
+            OudsTag(label = "Save 20%", status = OudsTagStatus.Positive(), size = OudsTagSize.Small)
+        }
+    },
+    bottomContent = {
+        OudsInlineAlert(
+            label = "Limited offer - Ends in 3 days",
+            status = OudsInlineAlertStatus.Warning
+        )
+    }
+)
 ```
 
 ---
