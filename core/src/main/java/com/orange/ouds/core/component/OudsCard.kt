@@ -93,7 +93,7 @@ import com.orange.ouds.theme.OudsThemeContract
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *    structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *    Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
- * @param content The content displayed on the card.
+ * @param content The content displayed on the card. The [OudsCardScope] receiver provides access to the current card state through [OudsCardScope.state].
  *
  * @sample com.orange.ouds.core.component.samples.OudsCardSample
  * @sample com.orange.ouds.core.component.samples.OudsFilledCardSample
@@ -140,7 +140,7 @@ fun OudsCard(
  *    Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this card. Note that if `null`
  *    is provided, interactions will still happen internally.
- * @param content The content displayed on the card.
+ * @param content The content displayed on the card. The [OudsCardScope] receiver provides access to the current card state through [OudsCardScope.state].
  *
  * @sample com.orange.ouds.core.component.samples.OudsFilledActionCardSample
  */
@@ -186,7 +186,7 @@ fun OudsCard(
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *    structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *    Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
- * @param content The content displayed on the card.
+ * @param content The content displayed on the card. The [OudsCardScope] receiver provides access to the current card state through [OudsCardScope.state].
  *
  * @sample com.orange.ouds.core.component.samples.OudsElevatedCardSample
  *
@@ -233,7 +233,7 @@ fun OudsElevatedCard(
  *    Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this card. Note that if `null`
  *    is provided, interactions will still happen internally.
- * @param content The content displayed on the card.
+ * @param content The content displayed on the card. The [OudsCardScope] receiver provides access to the current card state through [OudsCardScope.state].
  *
  * @sample com.orange.ouds.core.component.samples.OudsElevatedActionCardSample
  *
@@ -279,7 +279,7 @@ fun OudsElevatedCard(
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *    structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *    Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
- * @param content The content displayed on the card.
+ * @param content The content displayed on the card. The [OudsCardScope] receiver provides access to the current card state through [OudsCardScope.state].
  *
  * @sample com.orange.ouds.core.component.samples.OudsOutlinedCardSample
  *
@@ -321,7 +321,7 @@ fun OudsOutlinedCard(
  *    Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this card. Note that if `null`
  *    is provided, interactions will still happen internally.
- * @param content The content displayed on the card.
+ * @param content The content displayed on the card. The [OudsCardScope] receiver provides access to the current card state through [OudsCardScope.state].
  *
  * @sample com.orange.ouds.core.component.samples.OudsOutlinedActionCardSample
  *
@@ -494,7 +494,7 @@ enum class OudsCardOnBackgroundColor {
 }
 
 private fun OudsColoredBoxColor.toOnBackgroundColor(): OudsCardOnBackgroundColor? =
-    when(this) {
+    when (this) {
         OudsColoredBoxColor.BackgroundInverseHigh -> OudsCardOnBackgroundColor.BackgroundInverseHigh
         OudsColoredBoxColor.BackgroundInverseLow -> OudsCardOnBackgroundColor.BackgroundInverseLow
         OudsColoredBoxColor.BackgroundPrimary -> OudsCardOnBackgroundColor.BackgroundPrimary
