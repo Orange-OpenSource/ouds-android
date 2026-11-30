@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -31,7 +32,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.orange.ouds.core.extensions.filter
 import com.orange.ouds.core.theme.LocalColorMode
-import com.orange.ouds.core.theme.LocalElevatedCardOnBackgroundColor
+import com.orange.ouds.core.theme.LocalParentBackgroundColor
 import com.orange.ouds.core.theme.OudsColorMode
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.core.theme.OudsThemeTweak
@@ -44,6 +45,8 @@ import com.orange.ouds.core.utilities.getPreviewTheme
 import com.orange.ouds.foundation.utilities.EnumPreviewParameterProvider
 import com.orange.ouds.theme.OudsThemeContract
 import com.orange.ouds.theme.tokens.OudsColorKeyToken
+
+internal val LocalColoredBoxColor = staticCompositionLocalOf<OudsColoredBoxColor?> { null }
 
 /**
  * Colored box is a [Box] where the content color is automatically adjusted to maximize the contrast with the chosen background [color].
@@ -74,7 +77,8 @@ fun OudsColoredBox(
     ) {
         CompositionLocalProvider(
             LocalColorMode provides color.mode,
-            LocalElevatedCardOnBackgroundColor provides color.toCardOnBackgroundColor()
+            LocalColoredBoxColor provides color,
+            LocalParentBackgroundColor provides if (color.isSupported) color.value else null // Color value resolution must be done before tweak to be correct
         ) {
             // Filter the background modifiers in order to force the background color
             // We could theoretically apply the background color after the modifier but in practise a hairline is still visible
@@ -247,22 +251,6 @@ enum class OudsColoredBoxColor {
         }
 }
 
-/**
- * Maps an [OudsColoredBoxColor] to its corresponding [OudsCardOnBackgroundColor].
- * Falls back to [OudsCardOnBackgroundColor.BackgroundPrimary] if no direct mapping exists.
- */
-internal fun OudsColoredBoxColor.toCardOnBackgroundColor(): OudsCardOnBackgroundColor {
-    return when (this) {
-        OudsColoredBoxColor.BackgroundPrimary -> OudsCardOnBackgroundColor.BackgroundPrimary
-        OudsColoredBoxColor.BackgroundSecondary -> OudsCardOnBackgroundColor.BackgroundSecondary
-        OudsColoredBoxColor.BackgroundTertiary -> OudsCardOnBackgroundColor.BackgroundTertiary
-        OudsColoredBoxColor.BackgroundInverseLow -> OudsCardOnBackgroundColor.BackgroundInverseLow
-        OudsColoredBoxColor.BackgroundInverseHigh -> OudsCardOnBackgroundColor.BackgroundInverseHigh
-        OudsColoredBoxColor.OverlayModal -> OudsCardOnBackgroundColor.OverlayModalSheet
-        else -> OudsCardOnBackgroundColor.BackgroundPrimary
-    }
-}
-
 @Suppress("PreviewShouldNotBeCalledRecursively")
 @OudsPreviewLightDark
 @Composable
@@ -297,7 +285,7 @@ internal fun PreviewOudsColoredBox(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(40.dp)
-            ) { }
+            )
         }
     }
 }

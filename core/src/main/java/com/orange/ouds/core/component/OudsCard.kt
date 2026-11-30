@@ -54,7 +54,7 @@ import com.orange.ouds.core.component.common.outerBorder
 import com.orange.ouds.core.extensions.InteractionState
 import com.orange.ouds.core.extensions.collectInteractionStateAsState
 import com.orange.ouds.core.extensions.visible
-import com.orange.ouds.core.theme.LocalElevatedCardOnBackgroundColor
+import com.orange.ouds.core.theme.LocalParentBackgroundColor
 import com.orange.ouds.core.theme.LocalParentEnabled
 import com.orange.ouds.core.theme.LocalSkeleton
 import com.orange.ouds.core.theme.LocalThemeSettings
@@ -69,6 +69,7 @@ import com.orange.ouds.core.utilities.getPreviewEnumEntry
 import com.orange.ouds.core.utilities.getPreviewTheme
 import com.orange.ouds.core.utilities.mapSettings
 import com.orange.ouds.foundation.RestrictedOudsApi
+import com.orange.ouds.foundation.extensions.ifNotNull
 import com.orange.ouds.foundation.extensions.orElse
 import com.orange.ouds.foundation.utilities.BasicPreviewParameterProvider
 import com.orange.ouds.theme.OudsThemeContract
@@ -480,10 +481,28 @@ enum class OudsCardOnBackgroundColor {
                 BackgroundInverseLow -> background.inverseLow
                 BackgroundInverseHigh -> background.inverseHigh
                 OverlayModalSheet -> overlay.modalSheet
-                Default -> LocalElevatedCardOnBackgroundColor.current?.value ?: background.primary
+                Default -> {
+                    val parentBackgroundColor = LocalParentBackgroundColor.current
+                    ifNotNull(LocalColoredBoxColor.current?.toOnBackgroundColor(), parentBackgroundColor) { _, parentBackgroundColor ->
+                        parentBackgroundColor
+                    }.orElse {
+                        background.primary
+                    }
+                }
             }
         }
 }
+
+private fun OudsColoredBoxColor.toOnBackgroundColor(): OudsCardOnBackgroundColor? =
+    when(this) {
+        OudsColoredBoxColor.BackgroundInverseHigh -> OudsCardOnBackgroundColor.BackgroundInverseHigh
+        OudsColoredBoxColor.BackgroundInverseLow -> OudsCardOnBackgroundColor.BackgroundInverseLow
+        OudsColoredBoxColor.BackgroundPrimary -> OudsCardOnBackgroundColor.BackgroundPrimary
+        OudsColoredBoxColor.BackgroundSecondary -> OudsCardOnBackgroundColor.BackgroundSecondary
+        OudsColoredBoxColor.BackgroundTertiary -> OudsCardOnBackgroundColor.BackgroundTertiary
+        OudsColoredBoxColor.OverlayModal -> OudsCardOnBackgroundColor.OverlayModalSheet
+        else -> null
+    }
 
 sealed class OudsCardStyle {
     /**
@@ -818,7 +837,9 @@ internal fun PreviewOudsCardDisabledWithComponents(theme: OudsThemeContract, dar
                 OudsBodyText(text = "All components below should appear disabled.")
                 OudsButton(label = "Button", onClick = {})
                 OudsCard(
-                    modifier = Modifier.fillMaxWidth().height(50.dp)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
                 ) {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         OudsBodyText(text = "Card content")

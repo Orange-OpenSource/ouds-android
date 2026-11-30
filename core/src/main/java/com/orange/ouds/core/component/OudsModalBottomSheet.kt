@@ -33,7 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import com.orange.ouds.core.theme.LocalElevatedCardOnBackgroundColor
+import com.orange.ouds.core.theme.LocalParentBackgroundColor
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.core.utilities.OudsPreview
 import com.orange.ouds.core.utilities.OudsPreviewLightDark
@@ -78,12 +78,13 @@ fun OudsModalBottomSheet(
     properties: ModalBottomSheetProperties = ModalBottomSheetProperties(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val containerColor = OudsTheme.colorScheme.overlay.modalSheet
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
         sheetState = sheetState,
         sheetGesturesEnabled = sheetGesturesEnabled,
-        containerColor = OudsTheme.colorScheme.overlay.modalSheet,
+        containerColor = containerColor,
         contentColor = OudsTheme.colorScheme.content.default,
         scrimColor = OudsTheme.colorScheme.overlay.backdrop,
         dragHandle = if (dragHandle) {
@@ -94,7 +95,7 @@ fun OudsModalBottomSheet(
         contentWindowInsets = contentWindowInsets,
         properties = properties,
         content = {
-            CompositionLocalProvider(LocalElevatedCardOnBackgroundColor provides OudsCardOnBackgroundColor.OverlayModalSheet) {
+            CompositionLocalProvider(LocalParentBackgroundColor provides containerColor) {
                 content()
             }
         }

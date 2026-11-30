@@ -22,13 +22,13 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.core.app.LocaleManagerCompat
 import androidx.core.os.ConfigurationCompat
 import androidx.core.os.LocaleListCompat
-import com.orange.ouds.core.component.OudsCardOnBackgroundColor
 import com.orange.ouds.core.component.OudsSkeleton
 import com.orange.ouds.core.component.OudsSkeletonProvider
 import com.orange.ouds.core.utilities.isHighContrastModeEnabled
@@ -68,7 +68,7 @@ internal val LocalComponents = staticCompositionLocalOf<OudsComponents> { missin
 internal val LocalThemeName = staticCompositionLocalOf<String> { missingCompositionLocalError("LocalThemeName") }
 internal val LocalDeprecatedTokens = staticCompositionLocalOf<OudsDeprecatedTokens> { missingCompositionLocalError("LocalDeprecatedTokens") }
 internal val LocalParentEnabled = staticCompositionLocalOf { true }
-internal val LocalElevatedCardOnBackgroundColor = staticCompositionLocalOf<OudsCardOnBackgroundColor?> { null }
+internal val LocalParentBackgroundColor = staticCompositionLocalOf<Color?> { null }
 
 /**
  * Composition local that provides the current [OudsSkeleton] state to the composable hierarchy.
