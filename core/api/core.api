@@ -106,12 +106,6 @@ public final class com/orange/ouds/core/component/ComposableSingletons$OudsCodeT
 	public final fun getLambda$1238410439$core ()Lkotlin/jvm/functions/Function2;
 }
 
-public final class com/orange/ouds/core/component/ComposableSingletons$OudsColoredBoxKt {
-	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsColoredBoxKt;
-	public fun <init> ()V
-	public final fun getLambda$576939263$core ()Lkotlin/jvm/functions/Function3;
-}
-
 public final class com/orange/ouds/core/component/ComposableSingletons$OudsDisplayTextKt {
 	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsDisplayTextKt;
 	public fun <init> ()V
