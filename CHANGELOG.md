@@ -5,7 +5,51 @@ All notable changes done in OUDS Android library will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.3.0](https://github.com/Orange-OpenSource/ouds-android/compare/2.2.0...2.3.0) (2026-10-23)
+## [3.0.0](https://github.com/Orange-OpenSource/ouds-android/compare/2.3.0...3.0.0) (2026-11-30)
+
+### Breaking changes
+
+- add RestrictedOudsApi and InternalOudsApi annotations to some classes and properties ([#1718](https://github.com/Orange-OpenSource/ouds-android/issues/1718))
+- remove the data modifier on public classes ([#1716](https://github.com/Orange-OpenSource/ouds-android/issues/1716))
+- update minimum Android SDK version to 24 ([#1657](https://github.com/Orange-OpenSource/ouds-android/issues/1657))
+- **skeleton** add OudsSkeleton component ([#1571](https://github.com/Orange-OpenSource/ouds-android/issues/1571))
+
+### Features
+
+- create OudsCard component ([#1697](https://github.com/Orange-OpenSource/ouds-android/issues/1697))
+- add White Label theme ([#1670](https://github.com/Orange-OpenSource/ouds-android/issues/1670))
+- **list-item** update component to version 0.3 adding custom contents, badge and tag as trailing elements ([#1603](https://github.com/Orange-OpenSource/ouds-android/issues/1603))
+
+### Bug Fixes
+
+- **deps** update gradle to v9.5.2 ([#1761](https://github.com/Orange-OpenSource/ouds-android/issues/1761))
+- **deps** update dependency com.android.tools:sdk-common to v32.5.2 ([#1760](https://github.com/Orange-OpenSource/ouds-android/issues/1760))
+- **list-item** add a button role to the navigation list item to respect WCAG 4.1.2 ([#1755](https://github.com/Orange-OpenSource/ouds-android/issues/1755))
+- **deps** update dependency com.google.auth:google-auth-library-oauth2-http to v1.58.0 ([#1750](https://github.com/Orange-OpenSource/ouds-android/issues/1750))
+- **deps** update dependency com.google.firebase:firebase-bom to v35.2.0 ([#1748](https://github.com/Orange-OpenSource/ouds-android/issues/1748))
+- **deps** update dependency com.google.auth:google-auth-library-oauth2-http to v1.57.0 ([#1742](https://github.com/Orange-OpenSource/ouds-android/issues/1742))
+- **deps** update dependency com.android.tools:sdk-common to v32.5.1 ([#1739](https://github.com/Orange-OpenSource/ouds-android/issues/1739))
+- **deps** update gradle to v9.5.1 ([#1740](https://github.com/Orange-OpenSource/ouds-android/issues/1740))
+- **deps** update dokka to v2.3.0 ([#1738](https://github.com/Orange-OpenSource/ouds-android/issues/1738))
+- **password-input** **text-area** **text-input** fix TalkBack reading order of Password Input, Text Area and Text Input ([#1708](https://github.com/Orange-OpenSource/ouds-android/issues/1708))
+- **deps** update haze to v2.1.0 ([#1735](https://github.com/Orange-OpenSource/ouds-android/issues/1735))
+- **checkbox-item** **radio-button-item** **switch-item** **text-input** **pin-code-input** **password-input** **text-area** error message and helper text are not vocalized by Talkback ([#1665](https://github.com/Orange-OpenSource/ouds-android/issues/1665))
+- **top-app-bar** adjust the font size of the title in the small top app bar ([#1734](https://github.com/Orange-OpenSource/ouds-android/issues/1734))
+- **progress-indicator** progress indicator helper text should be read grouped with the component ([#1720](https://github.com/Orange-OpenSource/ouds-android/issues/1720))
+- **link** chevron and external link are wrongly vocalized in link ([#1707](https://github.com/Orange-OpenSource/ouds-android/issues/1707))
+- (link): update the semantic label for the onClick action on OudsLink ([#1703](https://github.com/Orange-OpenSource/ouds-android/issues/1703))
+- update icons pack to version 2.4 ([#1714](https://github.com/Orange-OpenSource/ouds-android/issues/1714))
+- **deps** update dependency com.android.tools:sdk-common to v32.5.0 ([#1724](https://github.com/Orange-OpenSource/ouds-android/issues/1724))
+- **deps** update gradle to v9.5.0 ([#1725](https://github.com/Orange-OpenSource/ouds-android/issues/1725))
+- **deps** update dependency se.bjurr.gitchangelog:git-changelog-lib to v5.0.1 ([#1733](https://github.com/Orange-OpenSource/ouds-android/issues/1733))
+- **deps** update dependency com.google.auth:google-auth-library-oauth2-http to v1.55.0 ([#1719](https://github.com/Orange-OpenSource/ouds-android/issues/1719))
+- **deps** update firebaseappdistribution to v5.3.1 ([#1706](https://github.com/Orange-OpenSource/ouds-android/issues/1706))
+- **deps** update dependency androidx.datastore:datastore-preferences to v1.3.0 ([#1700](https://github.com/Orange-OpenSource/ouds-android/issues/1700))
+- **deps** update dependency com.google.firebase:firebase-bom to v35.1.0 ([#1701](https://github.com/Orange-OpenSource/ouds-android/issues/1701))
+- **deps** update grpc-java monorepo to v1.85.1 ([#1690](https://github.com/Orange-OpenSource/ouds-android/issues/1690))
+- **deps** update dependency com.google.firebase:firebase-bom to v35 ([#1648](https://github.com/Orange-OpenSource/ouds-android/issues/1648))
+
+## [2.3.0](https://github.com/Orange-OpenSource/ouds-android/compare/2.2.0...2.3.0) (2026-10-26)
 
 ### Features
 

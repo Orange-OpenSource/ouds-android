@@ -10,7 +10,10 @@
  * Software description: Android library of reusable graphical components
  */
 
+@file:OptIn(InternalOudsApi::class)
+
 import com.github.mustachejava.DefaultMustacheFactory
+import com.orange.ouds.foundation.InternalOudsApi
 import com.orange.ouds.gradle.Component
 import com.orange.ouds.theme.OudsVersion
 import java.io.FileOutputStream
@@ -23,6 +26,7 @@ private val moduleDocumentationDirectories = listOf(
     "theme-orange",
     "theme-orange-compact",
     "theme-sosh",
+    "theme-white-label",
     "theme-wireframe"
 )
 

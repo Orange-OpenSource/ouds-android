@@ -14,6 +14,7 @@ package com.orange.ouds.theme
 
 import androidx.compose.ui.text.font.FontFamily
 import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
+import com.orange.ouds.theme.tokens.deprecated.OudsDeprecatedTokens
 import com.orange.ouds.theme.tokens.material.OudsMaterialColorTokens
 import com.orange.ouds.theme.tokens.semantic.OudsBorderSemanticTokens
 import com.orange.ouds.theme.tokens.semantic.OudsColorSemanticTokens
@@ -82,7 +83,7 @@ interface OudsThemeContract {
         ReplaceWith("getFontFamily(Locale.getDefault())")
     )
     val fontFamily: FontFamily
-        get() = FontFamily.Default
+        get() = getFontFamily(Locale.getDefault())
 
     /**
      * The font family used in the theme.
@@ -92,8 +93,7 @@ interface OudsThemeContract {
      *
      * @param locale The locale to use for the font family.
      */
-    @Suppress("DEPRECATION")
-    fun getFontFamily(locale: Locale): FontFamily = fontFamily
+    fun getFontFamily(locale: Locale): FontFamily = FontFamily.Default
 
     /**
      * The collection of typography semantic tokens (font sizes, weights, line heights) used in the theme.
@@ -134,4 +134,11 @@ interface OudsThemeContract {
      * Example: If your theme is "LoremIpsum", name resources like `ic_lorem_ipsum_checkbox_selected`, `ic_lorem_ipsum_chip_tick`, etc.
      */
     val drawableResources: OudsDrawableResources
+
+    /**
+     * The collection of deprecated tokens that are being phased out.
+     * For internal use only.
+     */
+    val deprecatedTokens: OudsDeprecatedTokens
+        get() = OudsDeprecatedTokens.Default
 }

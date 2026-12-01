@@ -25,11 +25,15 @@ import com.orange.ouds.app.ui.utilities.composable.DemoScreen
 import com.orange.ouds.app.ui.utilities.nestedName
 import com.orange.ouds.core.component.OudsCardItem
 import com.orange.ouds.core.component.OudsListItemDecoration
+import com.orange.ouds.core.component.OudsSkeleton
 import com.orange.ouds.core.component.OudsSmallCardItem
+import com.orange.ouds.core.component.rememberOudsSkeletonState
 import com.orange.ouds.foundation.ExperimentalOudsApi
+import com.orange.ouds.foundation.InternalOudsApi
 import com.orange.ouds.foundation.extensions.toSentenceCase
 import com.orange.ouds.theme.OudsVersion
 
+@OptIn(InternalOudsApi::class)
 @Composable
 fun CardItemDemoScreen(size: BaseListItemDemoState.Size) {
     val state = rememberCardItemDemoState(size = size)
@@ -77,24 +81,48 @@ internal fun CardItemGeneralCustomizationContent(state: CardItemDemoState) {
 @Composable
 private fun CardItemDemoContent(state: CardItemDemoState) {
     with(state) {
+        val cardItemSkeleton = if (skeleton) OudsSkeleton(rememberOudsSkeletonState()) else null
         if (clickable) {
             when (size) {
                 BaseListItemDemoState.Size.Default ->
-                    OudsCardItem(
-                        onClick = {},
-                        indicator = indicator.toOudsListItemIndicator(),
-                        label = label,
-                        verticalAlignment = verticalAlignment,
-                        overline = overline,
-                        extraLabel = extraLabel,
-                        description = description,
-                        leading = baseListItemDemoLeading(state = state),
-                        trailing = baseListItemDemoTrailing(state = state),
-                        decoration = decoration.toOudsListItemDecoration(divider = divider),
-                        helperText = helperText,
-                        boldLabel = boldLabel,
-                        enabled = enabled,
-                    )
+                    if (labelContent) {
+                        OudsCardItem(
+                            labelContent = getBaseListItemContent(),
+                            onClick = {},
+                            indicator = indicator.toOudsListItemIndicator(),
+                            verticalAlignment = verticalAlignment,
+                            decoration = decoration.toOudsListItemDecoration(divider = divider),
+                            overline = overline,
+                            extraLabel = extraLabel,
+                            description = description,
+                            leading = baseListItemDemoLeading(state = state),
+                            trailing = baseListItemDemoTrailing(state = state),
+                            helperText = helperText,
+                            enabled = enabled,
+                            belowTextContent = getBaseListItemContentOrNull(belowTextContent),
+                            bottomContent = getBaseListItemContentOrNull(bottomContent),
+                            skeleton = cardItemSkeleton
+                        )
+                    } else {
+                        OudsCardItem(
+                            label = label,
+                            onClick = {},
+                            indicator = indicator.toOudsListItemIndicator(),
+                            verticalAlignment = verticalAlignment,
+                            decoration = decoration.toOudsListItemDecoration(divider = divider),
+                            overline = overline,
+                            extraLabel = extraLabel,
+                            description = description,
+                            leading = baseListItemDemoLeading(state = state),
+                            trailing = baseListItemDemoTrailing(state = state),
+                            helperText = helperText,
+                            boldLabel = boldLabel,
+                            enabled = enabled,
+                            belowTextContent = getBaseListItemContentOrNull(belowTextContent),
+                            bottomContent = getBaseListItemContentOrNull(bottomContent),
+                            skeleton = cardItemSkeleton
+                        )
+                    }
                 BaseListItemDemoState.Size.Small ->
                     OudsSmallCardItem(
                         onClick = {},
@@ -108,24 +136,46 @@ private fun CardItemDemoContent(state: CardItemDemoState) {
                         helperText = helperText,
                         boldLabel = boldLabel,
                         enabled = enabled,
+                        skeleton = cardItemSkeleton
                     )
             }
         } else {
             when (size) {
                 BaseListItemDemoState.Size.Default ->
-                    OudsCardItem(
-                        label = label,
-                        verticalAlignment = verticalAlignment,
-                        overline = overline,
-                        extraLabel = extraLabel,
-                        description = description,
-                        leading = baseListItemDemoLeading(state = state),
-                        trailing = baseListItemDemoTrailing(state = state),
-                        decoration = decoration.toOudsListItemDecoration(divider = divider),
-                        helperText = helperText,
-                        boldLabel = boldLabel,
-                        enabled = enabled,
-                    )
+                    if (labelContent) {
+                        OudsCardItem(
+                            labelContent = getBaseListItemContent(),
+                            verticalAlignment = verticalAlignment,
+                            decoration = decoration.toOudsListItemDecoration(divider = divider),
+                            overline = overline,
+                            extraLabel = extraLabel,
+                            description = description,
+                            leading = baseListItemDemoLeading(state = state),
+                            trailing = baseListItemDemoTrailing(state = state),
+                            helperText = helperText,
+                            enabled = enabled,
+                            belowTextContent = getBaseListItemContentOrNull(belowTextContent),
+                            bottomContent = getBaseListItemContentOrNull(bottomContent),
+                            skeleton = cardItemSkeleton
+                        )
+                    } else {
+                        OudsCardItem(
+                            label = label,
+                            verticalAlignment = verticalAlignment,
+                            decoration = decoration.toOudsListItemDecoration(divider = divider),
+                            overline = overline,
+                            extraLabel = extraLabel,
+                            description = description,
+                            leading = baseListItemDemoLeading(state = state),
+                            trailing = baseListItemDemoTrailing(state = state),
+                            helperText = helperText,
+                            boldLabel = boldLabel,
+                            enabled = enabled,
+                            belowTextContent = getBaseListItemContentOrNull(belowTextContent),
+                            bottomContent = getBaseListItemContentOrNull(bottomContent),
+                            skeleton = cardItemSkeleton
+                        )
+                    }
                 BaseListItemDemoState.Size.Small ->
                     OudsSmallCardItem(
                         label = label,
@@ -137,6 +187,7 @@ private fun CardItemDemoContent(state: CardItemDemoState) {
                         helperText = helperText,
                         boldLabel = boldLabel,
                         enabled = enabled,
+                        skeleton = cardItemSkeleton
                     )
             }
         }

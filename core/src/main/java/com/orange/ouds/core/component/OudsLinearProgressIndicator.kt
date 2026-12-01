@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.LayoutDirection
@@ -83,6 +84,7 @@ import com.orange.ouds.theme.OudsThemeContract
  * @sample com.orange.ouds.core.component.samples.OudsLinearProgressIndicatorDeterminateSample
  * @sample com.orange.ouds.core.component.samples.OudsLinearProgressIndicatorDeterminateWithHelperTextStringSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsLinearProgressIndicator(
     progress: () -> Float,
@@ -91,7 +93,7 @@ fun OudsLinearProgressIndicator(
     track: Boolean = true,
     stopIndicator: Boolean = false,
     helperText: String? = null,
-    gapSize: OudsProgressIndicatorGapSize = OudsProgressIndicatorGapSize.Default
+    @IntroducedAt("2.0.0") gapSize: OudsProgressIndicatorGapSize = OudsProgressIndicatorGapSize.Default
 ) {
     OudsLinearProgressIndicator(
         progress = progress,
@@ -158,57 +160,6 @@ fun OudsLinearProgressIndicator(
  * A Linear Progress Indicator shows the progress of a task using a horizontal line. It can show a specific value (determinate) or just that something is in
  * progress (indeterminate). Best used inside layouts to show progress.
  *
- * This version of the linear progress indicator is **determinate**. Use the other signature for an indeterminate progress.
- *
- * > Design guidelines: [unified-design-system.orange.com](https://r.orange.fr/r/S-ouds-doc-linear-progress-indicator)
- *
- * > Design name: Linear Progress Indicator
- *
- * > Design version: 1.1.0
- *
- * @param progress The progress of this indicator, where 0.0 represents no progress and 1.0 represents full progress. Values outside of this range are coerced
- *   into the range.
- * @param modifier The [Modifier] to be applied to this linear progress indicator.
- * @param status The status of the progress indicator. Its color is based on this status. See [OudsProgressIndicatorStatus] for allowed values.
- * @param track Whether the track is displayed or not.
- *   Use `true` when the indicator is shown on its own and needs a clear structure. The track helps define the full range of progress and makes the value
- *   easier to read (for determinate variant).
- *   Use `false` when the indicator is embedded inside another component (e.g. button, tag, toast). Also use it when a more minimal and lightweight
- *   appearance is needed.
- * @param stopIndicator Whether a stop indicator is displayed or not. It allows to identify the end of the track easily. To respect accessibility criteria, it
- *   is required if the track has a contrast below 3:1 with its container or the surface behind the container.
- * @param helperText Optional additional text displayed with the progress indicator. Helper text can provide context about the process or show the current
- *   progress value.
- *
- * @sample com.orange.ouds.core.component.samples.OudsLinearProgressIndicatorDeterminateSample
- */
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsLinearProgressIndicator(
-    progress: () -> Float,
-    modifier: Modifier = Modifier,
-    status: OudsProgressIndicatorStatus = OudsProgressIndicatorDefaults.Status,
-    track: Boolean = true,
-    stopIndicator: Boolean = false,
-    helperText: String? = null
-) {
-    OudsLinearProgressIndicator(
-        progress = progress,
-        modifier = modifier,
-        status = status,
-        track = track,
-        stopIndicator = stopIndicator,
-        helperText = helperText
-    )
-}
-
-/**
- * A Linear Progress Indicator shows the progress of a task using a horizontal line. It can show a specific value (determinate) or just that something is in
- * progress (indeterminate). Best used inside layouts to show progress.
- *
  * This version of the linear progress indicator is **indeterminate**. Use the other signature for a determinate progress.
  *
  * > Design guidelines: [unified-design-system.orange.com](https://r.orange.fr/r/S-ouds-doc-linear-progress-indicator)
@@ -233,6 +184,7 @@ fun OudsLinearProgressIndicator(
  * @sample com.orange.ouds.core.component.samples.OudsLinearProgressIndicatorIndeterminateSample
  * @sample com.orange.ouds.core.component.samples.OudsLinearProgressIndicatorIndeterminateWithHelperTextStringSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsLinearProgressIndicator(
     modifier: Modifier = Modifier,
@@ -240,7 +192,7 @@ fun OudsLinearProgressIndicator(
     track: Boolean = true,
     stopIndicator: Boolean = false,
     helperText: String? = null,
-    gapSize: OudsProgressIndicatorGapSize = OudsProgressIndicatorDefaults.GapSize
+    @IntroducedAt("2.0.0") gapSize: OudsProgressIndicatorGapSize = OudsProgressIndicatorDefaults.GapSize
 ) {
     OudsLinearProgressIndicator(
         nullableProgress = null,
@@ -300,53 +252,6 @@ fun OudsLinearProgressIndicator(
     )
 }
 
-/**
- * A Linear Progress Indicator shows the progress of a task using a horizontal line. It can show a specific value (determinate) or just that something is in
- * progress (indeterminate). Best used inside layouts to show progress.
- *
- * This version of the linear progress indicator is **indeterminate**. Use the other signature for a determinate progress.
- *
- * > Design guidelines: [unified-design-system.orange.com](https://r.orange.fr/r/S-ouds-doc-linear-progress-indicator)
- *
- * > Design name: Linear Progress Indicator
- *
- * > Design version: 1.1.0
- *
- * @param modifier The [Modifier] to be applied to this linear progress indicator.
- * @param status The status of the progress indicator. Its color is based on this status. See [OudsProgressIndicatorStatus] for allowed values.
- * @param track Whether the track is displayed or not.
- *   Use `true` when the indicator is shown on its own and needs a clear structure. The track helps define the full range of progress and makes the value
- *   easier to read (for determinate variant).
- *   Use `false` when the indicator is embedded inside another component (e.g. button, tag, toast). Also use it when a more minimal and lightweight
- *   appearance is needed.
- * @param stopIndicator Whether a stop indicator is displayed or not. It allows to identify the end of the track easily. To respect accessibility criteria, it
- *   is required if the track has a contrast below 3:1 with its container or the surface behind the container.
- * @param helperText Optional additional text displayed with the progress indicator. Helper text can provide context about the process or show the current
- *   progress value.
- *
- * @sample com.orange.ouds.core.component.samples.OudsLinearProgressIndicatorIndeterminateSample
- */
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsLinearProgressIndicator(
-    modifier: Modifier = Modifier,
-    status: OudsProgressIndicatorStatus = OudsProgressIndicatorDefaults.Status,
-    track: Boolean = true,
-    stopIndicator: Boolean = false,
-    helperText: String? = null
-) {
-    OudsLinearProgressIndicator(
-        modifier = modifier,
-        status = status,
-        track = track,
-        stopIndicator = stopIndicator,
-        helperText = helperText
-    )
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun OudsLinearProgressIndicator(
@@ -361,13 +266,14 @@ private fun OudsLinearProgressIndicator(
     val scale = LocalConfiguration.current.fontScale
     with(OudsTheme.components.progressIndicator) {
         Column(
-            modifier = modifier,
+            modifier = modifier.progressIndicatorSemantics(nullableProgress, helperText?.label),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(space.paddingBlock)
         ) {
             val progressIndicatorModifier = Modifier
                 .height(size.linearIndicatorHeight * scale)
                 .fillMaxWidth()
+                .clearAndSetSemantics {}
             val color = progressIndicatorColor(status = status)
             val trackColor = progressIndicatorTrackColor(track = track)
             val gapSizeValue = when (gapSize) {
@@ -402,7 +308,9 @@ private fun OudsLinearProgressIndicator(
             }
 
             helperText?.Content(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clearAndSetSemantics {},
                 extraParameters = OudsLinearProgressIndicatorHelperText.ExtraParameters(nullableProgress)
             )
         }
@@ -465,8 +373,7 @@ open class OudsLinearProgressIndicatorHelperText internal constructor(
     val labelAlignment: Alignment.Horizontal
 ) : OudsComponentContent<OudsLinearProgressIndicatorHelperText.ExtraParameters>(ExtraParameters::class.java) {
 
-    @ConsistentCopyVisibility
-    data class ExtraParameters internal constructor(
+    class ExtraParameters internal constructor(
         internal val progress: (() -> Float)?
     ) : OudsComponentContent.ExtraParameters()
 

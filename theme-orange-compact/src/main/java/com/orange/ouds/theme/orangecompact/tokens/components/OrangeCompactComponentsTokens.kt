@@ -20,6 +20,7 @@ import com.orange.ouds.theme.tokens.components.OudsBarTokens
 import com.orange.ouds.theme.tokens.components.OudsBulletListTokens
 import com.orange.ouds.theme.tokens.components.OudsButtonMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsButtonTokens
+import com.orange.ouds.theme.tokens.components.OudsCardTokens
 import com.orange.ouds.theme.tokens.components.OudsCheckboxTokens
 import com.orange.ouds.theme.tokens.components.OudsChipTokens
 import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
@@ -33,13 +34,14 @@ import com.orange.ouds.theme.tokens.components.OudsPinCodeInputTokens
 import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorTokens
 import com.orange.ouds.theme.tokens.components.OudsRadioButtonTokens
+import com.orange.ouds.theme.tokens.components.OudsSkeletonTokens
 import com.orange.ouds.theme.tokens.components.OudsSwitchTokens
 import com.orange.ouds.theme.tokens.components.OudsTagTokens
 import com.orange.ouds.theme.tokens.components.OudsTextAreaTokens
 import com.orange.ouds.theme.tokens.components.OudsTextInputTokens
 import com.orange.ouds.theme.tokens.components.OudsTypographyTokens
 
-internal data class OrangeCompactComponentsTokens(
+internal class OrangeCompactComponentsTokens(
     override val accordion: OudsAccordionTokens = OrangeCompactAccordionTokens(),
     override val alert: OudsAlertTokens = OrangeCompactAlertTokens(),
     override val alertMessage: OudsAlertMessageTokens = OrangeCompactAlertMessageTokens(),
@@ -48,6 +50,7 @@ internal data class OrangeCompactComponentsTokens(
     override val bulletList: OudsBulletListTokens = OrangeCompactBulletListTokens(),
     override val button: OudsButtonTokens = OrangeCompactButtonTokens(),
     override val buttonMonochrome: OudsButtonMonoTokens = OrangeCompactButtonMonoTokens(),
+    override val card: OudsCardTokens = OrangeCompactCardTokens(),
     override val checkbox: OudsCheckboxTokens = OrangeCompactCheckboxTokens(),
     override val chip: OudsChipTokens = OrangeCompactChipTokens(),
     override val divider: OudsDividerTokens = OrangeCompactDividerTokens(),
@@ -60,6 +63,7 @@ internal data class OrangeCompactComponentsTokens(
     override val progressIndicator: OudsProgressIndicatorTokens = OrangeCompactProgressIndicatorTokens(),
     override val progressIndicatorMonochrome: OudsProgressIndicatorMonoTokens = OrangeCompactProgressIndicatorMonoTokens(),
     override val radioButton: OudsRadioButtonTokens = OrangeCompactRadioButtonTokens(),
+    override val skeleton: OudsSkeletonTokens = OrangeCompactSkeletonTokens(),
     override val switch: OudsSwitchTokens = OrangeCompactSwitchTokens(),
     override val tag: OudsTagTokens = OrangeCompactTagTokens(),
     override val textArea: OudsTextAreaTokens = OrangeCompactTextAreaTokens(),

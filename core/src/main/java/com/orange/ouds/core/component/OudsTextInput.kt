@@ -45,10 +45,8 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -64,9 +62,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.editableText
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.orange.ouds.core.R
+import com.orange.ouds.core.component.common.OudsComponentState
 import com.orange.ouds.core.component.common.OudsError
 import com.orange.ouds.core.component.common.bottomBorder
 import com.orange.ouds.core.component.common.text.OudsAnnotatedHelperText
@@ -87,11 +88,13 @@ import com.orange.ouds.core.component.content.OudsComponentIcon
 import com.orange.ouds.core.extensions.InteractionState
 import com.orange.ouds.core.extensions.collectInteractionStateAsState
 import com.orange.ouds.core.extensions.iconSize
+import com.orange.ouds.core.theme.LocalParentEnabled
+import com.orange.ouds.core.theme.LocalSkeleton
 import com.orange.ouds.core.theme.LocalThemeSettings
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.core.theme.takeUnlessHairline
-import com.orange.ouds.core.theme.value
 import com.orange.ouds.core.utilities.CheckedContent
+import com.orange.ouds.core.utilities.DisabledClickableDecorations
 import com.orange.ouds.core.utilities.OudsPreview
 import com.orange.ouds.core.utilities.OudsPreviewDevice
 import com.orange.ouds.core.utilities.OudsPreviewLightDark
@@ -171,11 +174,15 @@ private const val ComponentName = "OudsTextInput"
  * @param outputTransformation An optional [OutputTransformation] that transforms how the contents of the text field are presented.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this text input. Note that if `null`
  *   is provided, interactions will still happen internally.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextInputStateBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputStateBasedErrorSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputStateBasedWithUntintedLeadingIconSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     textFieldState: TextFieldState,
@@ -199,7 +206,8 @@ fun OudsTextInput(
     onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextInput(
         textFieldState = textFieldState,
@@ -224,7 +232,8 @@ fun OudsTextInput(
         onTextLayout = onTextLayout,
         inputTransformation = inputTransformation,
         outputTransformation = outputTransformation,
-        interactionSource = interactionSource
+        interactionSource = interactionSource,
+        skeleton = skeleton
     )
 }
 
@@ -287,11 +296,15 @@ fun OudsTextInput(
  * @param outputTransformation An optional [OutputTransformation] that transforms how the contents of the text field are presented.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this text input. Note that if `null`
  *   is provided, interactions will still happen internally.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextInputStateBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputStateBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputStateBasedWithAnnotatedHelperTextSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     textFieldState: TextFieldState,
@@ -315,7 +328,8 @@ fun OudsTextInput(
     onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextInput(
         textFieldState = textFieldState,
@@ -340,7 +354,8 @@ fun OudsTextInput(
         onTextLayout = onTextLayout,
         inputTransformation = inputTransformation,
         outputTransformation = outputTransformation,
-        interactionSource = interactionSource
+        interactionSource = interactionSource,
+        skeleton = skeleton
     )
 }
 
@@ -368,11 +383,13 @@ private fun OudsTextInput(
     onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
+    val enabled = LocalParentEnabled.current && enabled
     @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val interactionState by interactionSource.collectInteractionStateAsState()
-    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, interactionState = interactionState)
+    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, skeleton = skeleton, interactionState = interactionState)
 
     val emptyText = textFieldState.text.isEmpty()
 
@@ -383,41 +400,63 @@ private fun OudsTextInput(
         readOnly = readOnly,
         error = error,
         basicTextField = {
-            BasicTextField(
-                modifier = modifier.textInputSemantic(label),
-                state = textFieldState,
-                enabled = textInputEnabled(state = state),
-                readOnly = readOnly,
-                textStyle = textInputTextStyle(state = state),
-                lineLimits = TextFieldLineLimits.SingleLine,
-                cursorBrush = textInputCursorBrush(state = state, error = error != null),
-                keyboardOptions = keyboardOptions,
-                onKeyboardAction = onKeyboardAction,
-                onTextLayout = onTextLayout,
-                inputTransformation = inputTransformation,
-                outputTransformation = outputTransformation,
-                interactionSource = interactionSource,
-                decorator = { innerTextField ->
-                    OudsTextInputDecorator(
-                        innerTextField = innerTextField,
-                        value = textFieldState.text.toString(),
-                        state = state,
-                        label = label,
-                        placeholder = placeholder,
-                        leadingIcon = leadingIcon,
-                        trailingIconButton = trailingIconButton,
-                        prefix = prefix,
-                        suffix = suffix,
-                        loader = loader,
-                        outlined = outlined,
-                        error = error,
-                        helperText = helperText,
-                        annotatedHelperText = annotatedHelperText,
-                        helperLink = helperLink,
-                        constrainedMaxWidth = constrainedMaxWidth
-                    )
-                }
-            )
+            SkeletonLayout(
+                modifier = modifier,
+                componentState = state,
+                state = skeleton?.state,
+                securityMargin = false
+            ) { contentModifier ->
+                val value = textFieldState.text.toString()
+                val visibleContent = getVisibleTextInputContent(
+                    value,
+                    label,
+                    placeholder,
+                    leadingIcon,
+                    trailingIconButton,
+                    prefix,
+                    suffix,
+                    error,
+                    helperText,
+                    annotatedHelperText,
+                    helperLink,
+                    state
+                )
+                BasicTextField(
+                    modifier = contentModifier.textInputSemantics(value, label, placeholder, prefix, suffix, visibleContent),
+                    state = textFieldState,
+                    enabled = state.areInteractionsEnabled,
+                    readOnly = readOnly,
+                    textStyle = textInputTextStyle(state = state),
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                    cursorBrush = textInputCursorBrush(state = state, error = error != null),
+                    keyboardOptions = keyboardOptions,
+                    onKeyboardAction = onKeyboardAction,
+                    onTextLayout = onTextLayout,
+                    inputTransformation = inputTransformation,
+                    outputTransformation = outputTransformation,
+                    interactionSource = interactionSource,
+                    decorator = { innerTextField ->
+                        OudsTextInputDecorator(
+                            innerTextField = innerTextField,
+                            value = value,
+                            state = state,
+                            label = label,
+                            placeholder = placeholder,
+                            leadingIcon = leadingIcon,
+                            trailingIconButton = trailingIconButton,
+                            prefix = prefix,
+                            suffix = suffix,
+                            loader = loader,
+                            outlined = outlined,
+                            error = error,
+                            helperText = helperText,
+                            annotatedHelperText = annotatedHelperText,
+                            helperLink = helperLink,
+                            constrainedMaxWidth = constrainedMaxWidth
+                        )
+                    }
+                )
+            }
         }
     )
 }
@@ -475,11 +514,15 @@ private fun OudsTextInput(
  * @param visualTransformation The visual transformation filter for changing the visual representation of the input. By default, no visual transformation is applied.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this text input. Note that if `null`
  *   is provided, interactions will still happen internally.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedErrorSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedWithUntintedLeadingIconSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     value: String,
@@ -503,7 +546,8 @@ fun OudsTextInput(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextInput(
         value = value,
@@ -528,7 +572,8 @@ fun OudsTextInput(
         keyboardActions = keyboardActions,
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
-        interactionSource = interactionSource
+        interactionSource = interactionSource,
+        skeleton = skeleton
     )
 }
 
@@ -585,11 +630,15 @@ fun OudsTextInput(
  * @param visualTransformation The visual transformation filter for changing the visual representation of the input. By default, no visual transformation is applied.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this text input. Note that if `null`
  *   is provided, interactions will still happen internally.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedWithAnnotatedHelperTextSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     value: String,
@@ -613,7 +662,8 @@ fun OudsTextInput(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextInput(
         value = value,
@@ -638,7 +688,8 @@ fun OudsTextInput(
         keyboardActions = keyboardActions,
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
-        interactionSource = interactionSource
+        interactionSource = interactionSource,
+        skeleton = skeleton
     )
 }
 
@@ -666,11 +717,12 @@ private fun OudsTextInput(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val interactionState by interactionSource.collectInteractionStateAsState()
-    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, interactionState = interactionState)
+    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, skeleton = skeleton, interactionState = interactionState)
 
     val emptyText = value.isEmpty()
 
@@ -681,41 +733,62 @@ private fun OudsTextInput(
         readOnly = readOnly,
         error = error,
         basicTextField = {
-            BasicTextField(
-                modifier = modifier.textInputSemantic(label),
-                value = value,
-                onValueChange = onValueChange,
-                enabled = textInputEnabled(state = state),
-                readOnly = readOnly,
-                textStyle = textInputTextStyle(state = state),
-                singleLine = true,
-                cursorBrush = textInputCursorBrush(state = state, error = error != null),
-                keyboardOptions = keyboardOptions,
-                keyboardActions = keyboardActions,
-                onTextLayout = onTextLayout,
-                visualTransformation = visualTransformation,
-                interactionSource = interactionSource,
-                decorationBox = { innerTextField ->
-                    OudsTextInputDecorator(
-                        innerTextField = innerTextField,
-                        value = value,
-                        state = state,
-                        label = label,
-                        placeholder = placeholder,
-                        leadingIcon = leadingIcon,
-                        trailingIconButton = trailingIconButton,
-                        prefix = prefix,
-                        suffix = suffix,
-                        loader = loader,
-                        outlined = outlined,
-                        error = error,
-                        helperText = helperText,
-                        annotatedHelperText = annotatedHelperText,
-                        helperLink = helperLink,
-                        constrainedMaxWidth = constrainedMaxWidth
-                    )
-                }
-            )
+            SkeletonLayout(
+                modifier = modifier,
+                componentState = state,
+                state = skeleton?.state,
+                securityMargin = false
+            ) { contentModifier ->
+                val visibleContent = getVisibleTextInputContent(
+                    value,
+                    label,
+                    placeholder,
+                    leadingIcon,
+                    trailingIconButton,
+                    prefix,
+                    suffix,
+                    error,
+                    helperText,
+                    annotatedHelperText,
+                    helperLink,
+                    state
+                )
+                BasicTextField(
+                    modifier = contentModifier.textInputSemantics(value, label, placeholder, prefix, suffix, visibleContent),
+                    value = value,
+                    onValueChange = onValueChange,
+                    enabled = state.areInteractionsEnabled,
+                    readOnly = readOnly,
+                    textStyle = textInputTextStyle(state = state),
+                    singleLine = true,
+                    cursorBrush = textInputCursorBrush(state = state, error = error != null),
+                    keyboardOptions = keyboardOptions,
+                    keyboardActions = keyboardActions,
+                    onTextLayout = onTextLayout,
+                    visualTransformation = visualTransformation,
+                    interactionSource = interactionSource,
+                    decorationBox = { innerTextField ->
+                        OudsTextInputDecorator(
+                            innerTextField = innerTextField,
+                            value = value,
+                            state = state,
+                            label = label,
+                            placeholder = placeholder,
+                            leadingIcon = leadingIcon,
+                            trailingIconButton = trailingIconButton,
+                            prefix = prefix,
+                            suffix = suffix,
+                            loader = loader,
+                            outlined = outlined,
+                            error = error,
+                            helperText = helperText,
+                            annotatedHelperText = annotatedHelperText,
+                            helperLink = helperLink,
+                            constrainedMaxWidth = constrainedMaxWidth
+                        )
+                    }
+                )
+            }
         }
     )
 }
@@ -773,10 +846,14 @@ private fun OudsTextInput(
  * @param visualTransformation The visual transformation filter for changing the visual representation of the input. By default, no visual transformation is applied.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this text input. Note that if `null`
  *   is provided, interactions will still happen internally.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedErrorSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     value: TextFieldValue,
@@ -800,7 +877,8 @@ fun OudsTextInput(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextInput(
         value = value,
@@ -825,7 +903,8 @@ fun OudsTextInput(
         keyboardActions = keyboardActions,
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
-        interactionSource = interactionSource
+        interactionSource = interactionSource,
+        skeleton = skeleton
     )
 }
 
@@ -882,11 +961,15 @@ fun OudsTextInput(
  * @param visualTransformation The visual transformation filter for changing the visual representation of the input. By default, no visual transformation is applied.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this text input. Note that if `null`
  *   is provided, interactions will still happen internally.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedWithAnnotatedHelperTextSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     value: TextFieldValue,
@@ -910,7 +993,8 @@ fun OudsTextInput(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextInput(
         value = value,
@@ -935,7 +1019,8 @@ fun OudsTextInput(
         keyboardActions = keyboardActions,
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
-        interactionSource = interactionSource
+        interactionSource = interactionSource,
+        skeleton = skeleton
     )
 }
 
@@ -963,11 +1048,12 @@ private fun OudsTextInput(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val interactionState by interactionSource.collectInteractionStateAsState()
-    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, interactionState = interactionState)
+    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, skeleton = skeleton, interactionState = interactionState)
 
     val emptyText = value.text.isEmpty()
 
@@ -978,47 +1064,169 @@ private fun OudsTextInput(
         readOnly = readOnly,
         error = error,
         basicTextField = {
-            BasicTextField(
-                modifier = modifier.textInputSemantic(label),
-                value = value,
-                onValueChange = onValueChange,
-                enabled = textInputEnabled(state = state),
-                readOnly = readOnly,
-                textStyle = textInputTextStyle(state = state),
-                singleLine = true,
-                cursorBrush = textInputCursorBrush(state = state, error = error != null),
-                keyboardOptions = keyboardOptions,
-                keyboardActions = keyboardActions,
-                onTextLayout = onTextLayout,
-                visualTransformation = visualTransformation,
-                interactionSource = interactionSource,
-                decorationBox = { innerTextField ->
-                    OudsTextInputDecorator(
-                        innerTextField = innerTextField,
-                        value = value.text,
-                        state = state,
-                        label = label,
-                        placeholder = placeholder,
-                        leadingIcon = leadingIcon,
-                        trailingIconButton = trailingIconButton,
-                        prefix = prefix,
-                        suffix = suffix,
-                        loader = loader,
-                        outlined = outlined,
-                        error = error,
-                        helperText = helperText,
-                        annotatedHelperText = annotatedHelperText,
-                        helperLink = helperLink,
-                        constrainedMaxWidth = constrainedMaxWidth
-                    )
-                }
-            )
+            SkeletonLayout(
+                modifier = modifier,
+                componentState = state,
+                state = skeleton?.state,
+                securityMargin = false
+            ) { contentModifier ->
+                val visibleContent = getVisibleTextInputContent(
+                    value.text,
+                    label,
+                    placeholder,
+                    leadingIcon,
+                    trailingIconButton,
+                    prefix,
+                    suffix,
+                    error,
+                    helperText,
+                    annotatedHelperText,
+                    helperLink,
+                    state
+                )
+                BasicTextField(
+                    modifier = contentModifier.textInputSemantics(value.text, label, placeholder, prefix, suffix, visibleContent),
+                    value = value,
+                    onValueChange = onValueChange,
+                    enabled = state.areInteractionsEnabled,
+                    readOnly = readOnly,
+                    textStyle = textInputTextStyle(state = state),
+                    singleLine = true,
+                    cursorBrush = textInputCursorBrush(state = state, error = error != null),
+                    keyboardOptions = keyboardOptions,
+                    keyboardActions = keyboardActions,
+                    onTextLayout = onTextLayout,
+                    visualTransformation = visualTransformation,
+                    interactionSource = interactionSource,
+                    decorationBox = { innerTextField ->
+                        OudsTextInputDecorator(
+                            innerTextField = innerTextField,
+                            value = value.text,
+                            state = state,
+                            label = label,
+                            placeholder = placeholder,
+                            leadingIcon = leadingIcon,
+                            trailingIconButton = trailingIconButton,
+                            prefix = prefix,
+                            suffix = suffix,
+                            loader = loader,
+                            outlined = outlined,
+                            error = error,
+                            helperText = helperText,
+                            annotatedHelperText = annotatedHelperText,
+                            helperLink = helperLink,
+                            constrainedMaxWidth = constrainedMaxWidth
+                        )
+                    }
+                )
+            }
         }
     )
 }
 
-internal fun Modifier.textInputSemantic(label: String?): Modifier = this.semantics {
-    contentDescription = label.orEmpty()
+internal enum class OudsTextInputContent {
+
+    Value, Label, SmallLabel, LeadingIcon, TrailingIconButton, Placeholder, Prefix, Suffix, Loader, ErrorIcon, ErrorMessage, HelperText, HelperLink
+}
+
+internal fun getVisibleTextInputContent(
+    value: String,
+    label: String?,
+    placeholder: String?,
+    leadingIcon: OudsTextInputLeadingIcon?,
+    trailingIconButton: OudsTextInputTrailingIconButton?,
+    prefix: String?,
+    suffix: String?,
+    error: OudsError?,
+    helperText: String?,
+    annotatedHelperText: OudsAnnotatedHelperText?,
+    helperLink: OudsTextInputHelperLink?,
+    state: OudsTextInputState
+): List<OudsTextInputContent> {
+    return buildList {
+        val isSmallLabel = value.isNotEmpty() || !placeholder.isNullOrBlank() || state == OudsTextInputState.Focused
+        if (leadingIcon != null) {
+            add(OudsTextInputContent.LeadingIcon)
+        }
+        if (!label.isNullOrBlank() && isSmallLabel) {
+            add(OudsTextInputContent.SmallLabel)
+        }
+        if (!prefix.isNullOrBlank() && isSmallLabel) {
+            add(OudsTextInputContent.Prefix)
+        }
+        if (value.isNotEmpty()) {
+            add(OudsTextInputContent.Value)
+        }
+        if (value.isEmpty() && !placeholder.isNullOrBlank()) {
+            add(OudsTextInputContent.Placeholder)
+        }
+        if (value.isEmpty() && placeholder.isNullOrBlank() && !label.isNullOrBlank() && !isSmallLabel) {
+            add(OudsTextInputContent.Label)
+        }
+        if (!suffix.isNullOrBlank() && isSmallLabel) {
+            add(OudsTextInputContent.Suffix)
+        }
+        if (error != null) {
+            add(OudsTextInputContent.ErrorIcon)
+        }
+        if (state == OudsTextInputState.Loading) {
+            add(OudsTextInputContent.Loader)
+        }
+        if (trailingIconButton != null && state != OudsTextInputState.Loading) {
+            add(OudsTextInputContent.TrailingIconButton)
+        }
+        if (error != null && error.message.isNotBlank()) {
+            add(OudsTextInputContent.ErrorMessage)
+        }
+        if (error == null && !helperText.orElse { annotatedHelperText?.text }.isNullOrBlank()) {
+            add(OudsTextInputContent.HelperText)
+        }
+        if (helperLink != null) {
+            add(OudsTextInputContent.HelperLink)
+        }
+    }
+}
+
+internal fun Modifier.textInputSemantics(
+    value: String,
+    label: String?,
+    placeholder: String?,
+    prefix: String?,
+    suffix: String?,
+    visibleContent: List<OudsTextInputContent>
+): Modifier {
+    return semantics {
+        editableText = AnnotatedString("") // This removes the default vocalization of the text field value
+        contentDescription = visibleContent
+            .sortedBy {
+                listOf(
+                    OudsTextInputContent.SmallLabel,
+                    OudsTextInputContent.Prefix,
+                    OudsTextInputContent.Value,
+                    OudsTextInputContent.Label,
+                    OudsTextInputContent.Placeholder,
+                    OudsTextInputContent.Suffix
+                ).indexOf(it)
+            }
+            .mapNotNull { content ->
+                when (content) {
+                    OudsTextInputContent.Value -> value
+                    OudsTextInputContent.Label,
+                    OudsTextInputContent.SmallLabel -> label
+                    OudsTextInputContent.Placeholder -> placeholder.takeIf { !visibleContent.contains(OudsTextInputContent.HelperText) }
+                    OudsTextInputContent.Prefix -> prefix.takeIf { visibleContent.contains(OudsTextInputContent.Value) }
+                    OudsTextInputContent.Suffix -> suffix.takeIf { visibleContent.contains(OudsTextInputContent.Value) }
+                    OudsTextInputContent.ErrorMessage,
+                    OudsTextInputContent.HelperText,
+                    OudsTextInputContent.HelperLink,
+                    OudsTextInputContent.ErrorIcon,
+                    OudsTextInputContent.LeadingIcon,
+                    OudsTextInputContent.TrailingIconButton,
+                    OudsTextInputContent.Loader -> null // These elements are vocalized independently
+                }
+            }
+            .joinToString()
+    }
 }
 
 @Composable
@@ -1076,46 +1284,68 @@ internal fun OudsTextInputDecorator(
     helperText: String?,
     annotatedHelperText: OudsAnnotatedHelperText?,
     helperLink: OudsTextInputHelperLink?,
-    constrainedMaxWidth: Boolean,
+    constrainedMaxWidth: Boolean
 ) {
+    val visibleContent = getVisibleTextInputContent(
+        value,
+        label,
+        placeholder,
+        leadingIcon,
+        trailingIconButton,
+        prefix,
+        suffix,
+        error,
+        helperText,
+        annotatedHelperText,
+        helperLink,
+        state
+    )
     val hasError = error != null
-    with(OudsTheme.componentsTokens.textInput) {
+    with(OudsTheme.components.textInput) {
         val borderWidth = borderWidth(state)
         val borderColor = borderColor(state = state, outlined = outlined, error = hasError)
         val backgroundColor = backgroundColor(state = state, outlined = outlined, error = hasError)
 
-        Column {
+        Column(
+            modifier = Modifier.sizeIn(
+                minWidth = size.minWidth,
+                maxWidth = if (constrainedMaxWidth) size.maxWidth else Dp.Unspecified,
+                minHeight = size.minHeight
+            )
+        ) {
             Row(
                 modifier = Modifier
                     .textInputBorder(borderWidth = borderWidth, borderColor = borderColor, state = state, outlined = outlined, error = error)
                     .background(color = backgroundColor, shape = textInputShape)
-                    .sizeIn(minWidth = sizeMinWidth.dp, maxWidth = if (constrainedMaxWidth) sizeMaxWidth.dp else Dp.Unspecified, minHeight = sizeMinHeight.dp)
-                    .padding(vertical = spacePaddingBlockDefault.value)
+                    .sizeIn(minHeight = size.minHeight)
+                    .padding(vertical = space.paddingBlock.default)
                     .padding(
-                        start = spacePaddingInlineDefault.value,
-                        end = if (trailingIconButton != null || hasError || state == OudsTextInputState.Loading) spacePaddingInlineTrailingAction.value else spacePaddingInlineDefault.value
+                        start = space.paddingInline.default,
+                        end = if (trailingIconButton != null || hasError || state == OudsTextInputState.Loading) space.paddingInline.leadingTrailingAction else space.paddingInline.default
                     ),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(spaceColumnGapDefault.value)
+                horizontalArrangement = Arrangement.spacedBy(space.columnGap.default)
             ) {
                 // Leading icon
-                leadingIcon?.Content(
-                    extraParameters = OudsTextInputLeadingIcon.ExtraParameters(tint = decorativeContentColor(state = state)),
-                    modifier = Modifier.iconSize(sizeLeadingIcon.value, leadingIcon.tinted)
-                )
+                if (visibleContent.contains(OudsTextInputContent.LeadingIcon)) {
+                    leadingIcon?.Content(
+                        extraParameters = OudsTextInputLeadingIcon.ExtraParameters(tint = decorativeContentColor(state = state)),
+                        modifier = Modifier.iconSize(size.leadingIcon, leadingIcon.tinted)
+                    )
+                }
 
                 // Central content
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(spaceRowGapLabelInput.value, Alignment.CenterVertically),
+                    verticalArrangement = Arrangement.spacedBy(space.rowGap.labelInput, Alignment.CenterVertically),
                 ) {
                     // Small label on top
-                    if (!label.isNullOrBlank() && (!value.isEmpty() || !placeholder.isNullOrBlank() || state == OudsTextInputState.Focused)) {
+                    if (visibleContent.contains(OudsTextInputContent.SmallLabel)) {
                         Text(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .semantics { hideFromAccessibility() },
-                            text = label,
+                            text = label.orEmpty(),
                             style = OudsTheme.typography.label.small.default,
                             color = labelColor(state = state, error = hasError),
                             maxLines = 1,
@@ -1126,47 +1356,42 @@ internal fun OudsTextInputDecorator(
                     // Prefix + Placeholder Label Value + Suffix
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(spaceColumnGapInlineText.value)
+                        horizontalArrangement = Arrangement.spacedBy(space.columnGap.inlineText)
                     ) {
-                        if (!prefix.isNullOrBlank() && (!value.isEmpty() || !placeholder.isNullOrBlank() || state == OudsTextInputState.Focused)) {
+                        if (visibleContent.contains(OudsTextInputContent.Prefix)) {
                             PrefixSuffixText(
-                                modifier = Modifier.semantics {
-                                    if (value.isEmpty()) hideFromAccessibility()
-                                },
-                                text = prefix,
+                                modifier = Modifier.semantics { hideFromAccessibility() },
+                                text = prefix.orEmpty(),
                                 state = state
                             )
                         }
                         Box(modifier = Modifier.weight(1f)) {
-                            if (value.isEmpty()) {
-                                if (!placeholder.isNullOrBlank()) {
-                                    Text(
-                                        modifier = if (!helperText.isNullOrBlank()) Modifier.semantics { hideFromAccessibility() } else Modifier,
-                                        text = placeholder,
-                                        style = OudsTheme.typography.label.large.default,
-                                        color = decorativeContentColor(state = state),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                } else if (!label.isNullOrBlank() && state != OudsTextInputState.Focused) {
-                                    Text(
-                                        modifier = Modifier.semantics { hideFromAccessibility() },
-                                        text = label,
-                                        style = OudsTheme.typography.label.large.default,
-                                        color = labelColor(state = state, error = hasError),
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
+                            if (visibleContent.contains(OudsTextInputContent.Placeholder)) {
+                                Text(
+                                    modifier = Modifier.semantics { hideFromAccessibility() },
+                                    text = placeholder.orEmpty(),
+                                    style = OudsTheme.typography.label.large.default,
+                                    color = decorativeContentColor(state = state),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            if (visibleContent.contains(OudsTextInputContent.Label)) {
+                                Text(
+                                    modifier = Modifier.semantics { hideFromAccessibility() },
+                                    text = label.orEmpty(),
+                                    style = OudsTheme.typography.label.large.default,
+                                    color = labelColor(state = state, error = hasError),
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                             innerTextField()
                         }
-                        if (!suffix.isNullOrBlank() && (!value.isEmpty() || !placeholder.isNullOrBlank() || state == OudsTextInputState.Focused)) {
+                        if (visibleContent.contains(OudsTextInputContent.Suffix)) {
                             PrefixSuffixText(
-                                modifier = Modifier.semantics {
-                                    if (value.isEmpty()) hideFromAccessibility()
-                                },
-                                text = suffix,
+                                modifier = Modifier.semantics { hideFromAccessibility() },
+                                text = suffix.orEmpty(),
                                 state = state
                             )
                         }
@@ -1174,46 +1399,52 @@ internal fun OudsTextInputDecorator(
                 }
 
                 // Trailing elements
-                if (hasError || state == OudsTextInputState.Loading || trailingIconButton != null) {
-                    val buttonTokens = OudsTheme.componentsTokens.button
+                if (visibleContent.contains(OudsTextInputContent.ErrorIcon)
+                    || visibleContent.contains(OudsTextInputContent.Loader)
+                    || visibleContent.contains(OudsTextInputContent.TrailingIconButton)
+                ) {
+                    val buttonTokens = OudsTheme.components.button
                     val fontScale = LocalConfiguration.current.fontScale
 
                     val trailingContainerModifier = when {
                         state == OudsTextInputState.Loading -> Modifier
-                            .widthIn(min = buttonTokens.sizeMinWidthDefault.value)
-                            .heightIn(min = buttonTokens.sizeMinHeightDefault.value, max = buttonTokens.sizeMaxSizeIconOnlyDefault.value * fontScale)
-                            .padding(all = buttonTokens.spaceInsetIconOnlyDefault.value)
+                            .widthIn(min = buttonTokens.size.minWidthDefault)
+                            .heightIn(min = buttonTokens.size.minHeightDefault, max = buttonTokens.size.maxSizeIconOnlyDefault * fontScale)
+                            .padding(all = buttonTokens.space.inset.iconOnlyDefault)
                         hasError && trailingIconButton == null -> Modifier
-                            .widthIn(min = buttonTokens.sizeMinWidthDefault.value)
-                            .heightIn(min = buttonTokens.sizeMinHeightDefault.value)
-                            .padding(all = buttonTokens.spaceInsetIconOnlyDefault.value)
+                            .widthIn(min = buttonTokens.size.minWidthDefault)
+                            .heightIn(min = buttonTokens.size.minHeightDefault)
+                            .padding(all = buttonTokens.space.inset.iconOnlyDefault)
                         else -> Modifier
                     }
 
                     Row(
                         modifier = trailingContainerModifier,
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(spaceColumnGapTrailingErrorAction.value, Alignment.CenterHorizontally)
+                        horizontalArrangement = Arrangement.spacedBy(space.columnGap.trailingErrorAction, Alignment.CenterHorizontally)
                     ) {
                         // Error icon
-                        if (hasError) {
+                        if (visibleContent.contains(OudsTextInputContent.ErrorIcon)) {
                             Icon(
-                                modifier = Modifier.size(buttonTokens.sizeIconOnlyDefault.value * fontScale),
+                                modifier = Modifier.size(buttonTokens.size.iconOnlyDefault * fontScale),
                                 painter = painterResource(id = OudsTheme.drawableResources.component.alert.importantFill),
-                                contentDescription = if (error.message.isBlank()) stringResource(R.string.core_common_error_a11y) else null,
+                                contentDescription = if (error?.message.orEmpty().isBlank()) stringResource(R.string.core_common_error_a11y) else null,
                                 tint = errorIconColor(state = state)
                             )
                         }
 
                         // Loader
-                        if (state == OudsTextInputState.Loading) {
-                            Box(modifier = Modifier.padding(buttonTokens.spaceInsetProgressIndicatorOnlyDefault.value)) {
+                        if (visibleContent.contains(OudsTextInputContent.Loader)) {
+                            Box(modifier = Modifier.padding(buttonTokens.space.inset.progressIndicatorOnlyDefault)) {
                                 OudsTextInputCircularProgressIndicator(loader)
                             }
-                        } else {
+                        }
+
+                        // Trailing icon button
+                        if (visibleContent.contains(OudsTextInputContent.TrailingIconButton)) {
                             trailingIconButton?.Content(
                                 extraParameters = OudsTextInputTrailingIconButton.ExtraParameters(
-                                    enabled = state !in listOf(OudsTextInputState.Disabled, OudsTextInputState.ReadOnly)
+                                    enabled = state.areInteractionsEnabled
                                 )
                             )
                         }
@@ -1222,12 +1453,13 @@ internal fun OudsTextInputDecorator(
             }
 
             OudsTextInputBottomContent(
-                modifier = Modifier.padding(horizontal = OudsTheme.componentsTokens.textInput.spacePaddingInlineDefault.value),
                 state = state,
                 error = error,
                 helperText = helperText,
                 annotatedHelperText = annotatedHelperText,
-                helperLink = helperLink
+                helperLink = helperLink,
+                horizontalPadding = OudsTheme.components.textInput.space.paddingInline.default,
+                visibleContent = visibleContent
             )
         }
     }
@@ -1257,6 +1489,8 @@ internal fun OudsTextInputCircularProgressIndicator(loader: OudsTextInputLoader?
     }
 }
 
+// Prefer using the horizontalPadding parameter instead of the modifier to apply horizontal padding
+// Otherwise a click on the padding area will trigger a focus on the basic text field
 @Composable
 internal fun OudsTextInputBottomContent(
     state: OudsTextInputState,
@@ -1264,25 +1498,42 @@ internal fun OudsTextInputBottomContent(
     helperText: String?,
     annotatedHelperText: OudsAnnotatedHelperText?,
     helperLink: OudsTextInputHelperLink?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    horizontalPadding: Dp = 0.dp,
+    visibleContent: List<OudsTextInputContent>
 ) {
-    CompositionLocalProvider(LocalRippleConfiguration provides null) {
-        Column(
-            modifier = modifier.clickable {} // Intercept interactions on the basic text field
-        ) {
-            // Helper text / Error description
+    // The clickable modifier should be applied to the root composable in order to intercept interactions on the basic text field
+    // However adding the clickable modifier to the root composable breaks the vocalization of the OudsTextInputHelperTextErrorMessage composable
+    // This is fixed by applying the clickable modifier to the OudsTextInputHelperTextErrorMessage composable after semantics are set
+    // This is why we use horizontalPadding to configure the padding directly on the helper text / error and the helper link
+    Column(modifier = modifier) {
+        // Helper text / Error description
+        if (visibleContent.contains(OudsTextInputContent.ErrorMessage) || visibleContent.contains(OudsTextInputContent.HelperText)) {
             OudsTextInputHelperTextErrorMessage(
+                modifier = Modifier.padding(horizontal = horizontalPadding),
                 enabled = state != OudsTextInputState.Disabled,
                 error = error,
                 helperText = helperText,
                 annotatedHelperText = annotatedHelperText
             )
+        }
 
-            // Helper link
-            helperLink?.Content(extraParameters = OudsTextInputHelperLink.ExtraParameters(state = state))
+        // Helper link
+        if (visibleContent.contains(OudsTextInputContent.HelperLink)) {
+            DisabledClickableDecorations {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {}
+                        .padding(horizontal = horizontalPadding)
+                ) {
+                    EnabledClickableDecorations {
+                        helperLink?.Content(extraParameters = OudsTextInputHelperLink.ExtraParameters(state = state))
+                    }
+                }
+            }
         }
     }
-
 }
 
 @Composable
@@ -1293,26 +1544,32 @@ private fun OudsTextInputHelperTextErrorMessage(
     annotatedHelperText: OudsAnnotatedHelperText?,
     modifier: Modifier = Modifier
 ) {
-    with(OudsTheme.componentsTokens.textInput) {
-        val hasError = error != null
-        val isHelperTextNullOrBlank = annotatedHelperText?.text.orElse { helperText }.isNullOrBlank()
-        if ((!hasError && !isHelperTextNullOrBlank) || (hasError && error.message.isNotBlank())) {
-            val textModifier = modifier
-                .fillMaxWidth()
-                .padding(top = spacePaddingBlockTopHelperText.value)
+    with(OudsTheme.components.textInput) {
+        DisabledClickableDecorations {
+            val hasError = error != null
+            val textModifier = Modifier
                 .clearAndSetSemantics {
                     if (hasError) {
                         error(error.message)
                     } else {
-                        contentDescription = helperText.orEmpty()
+                        contentDescription = annotatedHelperText?.text.orElse { helperText }.orEmpty()
                     }
                 }
+                .clickable {} // Keep clickable after semantics configuration otherwise semantics are not taken into account
+                .fillMaxWidth()
+                .then(modifier)
+                .padding(top = space.paddingBlock.helperText)
             val textStyle = OudsTheme.typography.label.medium.default
             val textColor = if (hasError) OudsTheme.colorScheme.content.status.negative else decorativeContentColor(enabled = enabled)
             val annotatedText = if (hasError) error.annotatedMessage else annotatedHelperText
             val text = if (hasError) error.message else helperText
             if (annotatedText != null) {
-                Text(modifier = textModifier, text = annotatedText.annotatedString(linkAndStrongTextStyle = OudsTheme.typography.label.medium.strong), style = textStyle, color = textColor)
+                Text(
+                    modifier = textModifier,
+                    text = annotatedText.annotatedString(linkAndStrongTextStyle = OudsTheme.typography.label.medium.strong),
+                    style = textStyle,
+                    color = textColor
+                )
             } else if (text != null) {
                 Text(modifier = textModifier, text = text, style = textStyle, color = textColor)
             }
@@ -1321,26 +1578,30 @@ private fun OudsTextInputHelperTextErrorMessage(
 }
 
 @Composable
-internal fun getTextInputState(enabled: Boolean, readOnly: Boolean, loader: OudsTextInputLoader?, interactionState: InteractionState): OudsTextInputState {
+internal fun getTextInputState(
+    enabled: Boolean,
+    readOnly: Boolean,
+    loader: OudsTextInputLoader?,
+    skeleton: OudsSkeleton?,
+    interactionState: InteractionState
+): OudsTextInputState {
     return getPreviewEnumEntry<OudsTextInputState>().orElse {
-        if (loader != null) {
-            OudsTextInputState.Loading
-        } else {
-            when {
-                !enabled -> OudsTextInputState.Disabled
-                readOnly -> OudsTextInputState.ReadOnly
-                interactionState == InteractionState.Hovered -> OudsTextInputState.Hovered
-                interactionState in listOf(InteractionState.Focused, InteractionState.Pressed) -> OudsTextInputState.Focused
-                else -> OudsTextInputState.Enabled
-            }
+        when {
+            skeleton != null -> OudsTextInputState.Skeleton
+            !enabled -> OudsTextInputState.Disabled
+            readOnly -> OudsTextInputState.ReadOnly
+            loader != null -> OudsTextInputState.Loading
+            interactionState == InteractionState.Hovered -> OudsTextInputState.Hovered
+            interactionState in listOf(InteractionState.Focused, InteractionState.Pressed) -> OudsTextInputState.Focused
+            else -> OudsTextInputState.Enabled
         }
     }
 }
 
 @Composable
-internal fun borderWidth(state: OudsTextInputState): Dp? = with(OudsTheme.componentsTokens.textInput) {
-    val borderWidth = if (state == OudsTextInputState.Focused) borderWidthFocus else borderWidthDefault
-    return@with borderWidth.value.takeUnlessHairline
+internal fun borderWidth(state: OudsTextInputState): Dp? = with(OudsTheme.components.textInput) {
+    val borderWidth = if (state == OudsTextInputState.Focused) border.width.focus else border.width.default
+    return@with borderWidth.takeUnlessHairline
 }
 
 @Composable
@@ -1359,8 +1620,9 @@ internal fun backgroundColor(state: OudsTextInputState, outlined: Boolean, error
             OudsTextInputState.Hovered -> OudsTheme.colorScheme.action.support.hover
             OudsTextInputState.Focused -> OudsTheme.colorScheme.action.support.pressed
             OudsTextInputState.Disabled -> OudsTheme.colorScheme.action.support.disabled
-            OudsTextInputState.ReadOnly -> Color.Transparent
             OudsTextInputState.Loading -> OudsTheme.colorScheme.action.support.loading
+            OudsTextInputState.ReadOnly,
+            OudsTextInputState.Skeleton -> Color.Transparent
         }
     }
 }
@@ -1379,6 +1641,7 @@ private fun errorContentColor(state: OudsTextInputState) = when (state) {
     OudsTextInputState.Hovered -> OudsTheme.colorScheme.action.negative.hover
     OudsTextInputState.Focused -> OudsTheme.colorScheme.action.negative.pressed
     OudsTextInputState.Disabled, OudsTextInputState.ReadOnly, OudsTextInputState.Loading -> Color.Unspecified // Not relevant, exception thrown at the beginning of OudsTextInput
+    OudsTextInputState.Skeleton -> Color.Transparent
 }
 
 @Composable
@@ -1387,6 +1650,7 @@ internal fun errorIconColor(state: OudsTextInputState) = when (state) {
     OudsTextInputState.Hovered -> OudsTheme.colorScheme.action.negative.hover
     OudsTextInputState.Focused -> OudsTheme.colorScheme.action.negative.focus
     OudsTextInputState.Disabled, OudsTextInputState.ReadOnly, OudsTextInputState.Loading -> Color.Unspecified // Not relevant, exception thrown at the beginning of OudsTextInput
+    OudsTextInputState.Skeleton -> Color.Transparent
 }
 
 @Composable
@@ -1409,8 +1673,8 @@ internal fun Modifier.textInputBorder(borderWidth: Dp?, borderColor: Color?, sta
 @Composable
 internal fun Modifier.textInputBottomBorder(state: OudsTextInputState, outlined: Boolean, cornerRadius: Dp, error: Boolean): Modifier {
     val width = borderWidth(state)
-    return if (width != null) {
-        val color = borderColor(state = state, outlined = outlined, error = error)
+    val color = borderColor(state = state, outlined = outlined, error = error)
+    return if (width != null && color != null) {
         bottomBorder(width = width, color = color, cornerRadius = cornerRadius)
     } else {
         this
@@ -1418,18 +1682,19 @@ internal fun Modifier.textInputBottomBorder(state: OudsTextInputState, outlined:
 }
 
 @Composable
-internal fun borderColor(state: OudsTextInputState, outlined: Boolean, error: Boolean): Color {
+internal fun borderColor(state: OudsTextInputState, outlined: Boolean, error: Boolean): Color? {
     return if (error) {
         errorContentColor(state = state)
     } else {
-        with(OudsTheme.componentsTokens.textInput) {
+        with(OudsTheme.components.textInput) {
             when (state) {
-                OudsTextInputState.Enabled -> colorBorderEnabled.value
-                OudsTextInputState.Hovered -> colorBorderHover.value
-                OudsTextInputState.Focused -> colorBorderFocus.value
+                OudsTextInputState.Enabled -> color.border.enabled
+                OudsTextInputState.Hovered -> color.border.hover
+                OudsTextInputState.Focused -> color.border.focus
                 OudsTextInputState.Disabled -> OudsTheme.colorScheme.action.disabled
-                OudsTextInputState.Loading -> colorBorderLoading.value
-                OudsTextInputState.ReadOnly -> if (outlined) Color.Unspecified else OudsTheme.colorScheme.border.muted
+                OudsTextInputState.Loading -> color.border.loading
+                OudsTextInputState.ReadOnly -> if (outlined) null else OudsTheme.colorScheme.border.muted
+                OudsTextInputState.Skeleton -> null
             }
         }
     }
@@ -1453,22 +1718,18 @@ internal fun decorativeContentColor(state: OudsTextInputState) = decorativeConte
 @Composable
 internal fun textInputTextStyle(state: OudsTextInputState) = OudsTheme.typography.label.large.moderate.copy(color = contentColor(state))
 
-@Composable
-internal fun textInputEnabled(state: OudsTextInputState) =
-    state != OudsTextInputState.Disabled && state != OudsTextInputState.ReadOnly && state != OudsTextInputState.Loading
-
 internal val textInputBorderRadius: Dp
     @Composable
-    get() = with(OudsTheme.componentsTokens.textInput) {
-        if (LocalThemeSettings.current.roundedCornerTextInputs == true) borderRadiusRounded else borderRadiusDefault
-    }.value
+    get() = with(OudsTheme.components.textInput) {
+        if (LocalThemeSettings.current.roundedCornerTextInputs == true) border.radius.rounded else border.radius.default
+    }
 
 internal val textInputShape: Shape
     @Composable
     get() = RoundedCornerShape(textInputBorderRadius)
 
-internal enum class OudsTextInputState {
-    Enabled, Hovered, Disabled, Focused, ReadOnly, Loading
+internal enum class OudsTextInputState : OudsComponentState {
+    Enabled, Hovered, Disabled, Focused, ReadOnly, Loading, Skeleton
 }
 
 /**
@@ -1477,13 +1738,12 @@ internal enum class OudsTextInputState {
  * @param text The text to display in the link.
  * @param onClick Callback invoked when the link is clicked.
  */
-data class OudsTextInputHelperLink(
+class OudsTextInputHelperLink(
     val text: String,
     val onClick: () -> Unit
 ) : OudsComponentContent<OudsTextInputHelperLink.ExtraParameters>(ExtraParameters::class.java) {
 
-    @ConsistentCopyVisibility
-    data class ExtraParameters internal constructor(
+    class ExtraParameters internal constructor(
         internal val state: OudsTextInputState
     ) : OudsComponentContent.ExtraParameters()
 
@@ -1508,7 +1768,7 @@ data class OudsTextInputHelperLink(
  *   Values outside of this range are coerced into the range.
  *   Set this value to `null` to display a circular indeterminate progress indicator.
  */
-data class OudsTextInputLoader(val progress: Float?)
+class OudsTextInputLoader(val progress: Float?)
 
 /**
  * A leading icon in an [OudsTextInput].
@@ -1520,8 +1780,7 @@ class OudsTextInputLeadingIcon private constructor(
     override val tinted: Boolean
 ) : OudsComponentIcon<OudsTextInputLeadingIcon.ExtraParameters, OudsTextInputLeadingIcon>(ExtraParameters::class.java, graphicsObject, contentDescription) {
 
-    @ConsistentCopyVisibility
-    data class ExtraParameters internal constructor(
+    class ExtraParameters internal constructor(
         internal val tint: Color
     ) : OudsComponentContent.ExtraParameters()
 
@@ -1589,8 +1848,7 @@ class OudsTextInputTrailingIconButton private constructor(
     onClick
 ) {
 
-    @ConsistentCopyVisibility
-    data class ExtraParameters internal constructor(
+    class ExtraParameters internal constructor(
         internal val enabled: Boolean
     ) : OudsComponentContent.ExtraParameters()
 
@@ -1734,6 +1992,8 @@ internal fun PreviewOudsTextInputConstrainedMaxWidth(
         textFieldState = rememberTextFieldState(),
         label = "Label",
         placeholder = "Placeholder",
+        helperText = "Helper text",
+        helperLink = OudsTextInputHelperLink("Helper link") {},
         constrainedMaxWidth = constrainedMaxWidth
     )
 }

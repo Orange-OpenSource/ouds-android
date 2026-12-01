@@ -10,6 +10,8 @@
  * Software description: Android library of reusable graphical components
  */
 
+@file:OptIn(RestrictedOudsApi::class)
+
 package com.orange.ouds.core.component
 
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -26,13 +28,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import com.orange.ouds.core.extensions.iconSize
+import com.orange.ouds.core.theme.LocalSkeleton
 import com.orange.ouds.core.theme.OudsTheme
-import com.orange.ouds.core.theme.value
 import com.orange.ouds.core.utilities.OudsPreview
 import com.orange.ouds.core.utilities.OudsPreviewLightDark
 import com.orange.ouds.core.utilities.PreviewFlowRow
 import com.orange.ouds.core.utilities.getPreviewTheme
 import com.orange.ouds.core.utilities.rememberRainbowHeartPainter
+import com.orange.ouds.foundation.RestrictedOudsApi
 import com.orange.ouds.foundation.utilities.BasicPreviewParameterProvider
 import com.orange.ouds.theme.OudsThemeContract
 
@@ -58,6 +61,9 @@ import com.orange.ouds.theme.OudsThemeContract
  *   [OudsInlineAlertStatus.Warning], [OudsInlineAlertStatus.Negative], [OudsInlineAlertStatus.Info].
  *   These alerts follow strict semantic conventions for icon, color, and tone — ensuring clear, accessible communication across all digital products.
  *   Each type has a dedicated, standardized icon that expresses its meaning clearly.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsInlineAlertNonFunctionalStatusSample
  *
@@ -65,35 +71,42 @@ import com.orange.ouds.theme.OudsThemeContract
  *
  * @sample com.orange.ouds.core.component.samples.OudsInlineAlertNonFunctionalWithUntintedIconSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsInlineAlert(
     label: String,
     modifier: Modifier = Modifier,
-    status: OudsInlineAlertStatus = OudsInlineAlertDefaults.Status
+    status: OudsInlineAlertStatus = OudsInlineAlertDefaults.Status,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
-    with(OudsTheme.componentsTokens.alert) {
+    with(OudsTheme.components.alert) {
         val scale = LocalConfiguration.current.fontScale
-        Row(
-            modifier = modifier.semantics(mergeDescendants = true) {},
-            horizontalArrangement = Arrangement.spacedBy(spaceColumnGap.value)
-        ) {
-            status.icon.Content(
-                modifier = Modifier.iconSize(sizeAsset.value * scale, status.icon.tinted),
-                extraParameters = OudsAlertIcon.ExtraParameters(
-                    tint = status.assetColor,
-                    status = status.value
+        SkeletonLayout(
+            modifier = modifier,
+            skeleton = skeleton,
+            securityMargin = true
+        ) { contentModifier ->
+            Row(
+                modifier = contentModifier.semantics(mergeDescendants = true) {},
+                horizontalArrangement = Arrangement.spacedBy(space.columnGap)
+            ) {
+                status.icon.Content(
+                    modifier = Modifier.iconSize(size.asset * scale, status.icon.tinted),
+                    extraParameters = OudsAlertIcon.ExtraParameters(
+                        tint = status.assetColor,
+                        status = status.value
+                    )
                 )
-            )
-            Text(
-                modifier = Modifier.widthIn(max = OudsTheme.sizes.maxWidth.label.large),
-                text = label,
-                color = status.textColor,
-                style = OudsTheme.typography.label.large.moderate
-            )
+                Text(
+                    modifier = Modifier.widthIn(max = OudsTheme.sizes.maxWidth.label.large),
+                    text = label,
+                    color = status.textColor,
+                    style = OudsTheme.typography.label.large.moderate
+                )
+            }
         }
     }
 }
-
 
 /**
  * Default values for [OudsInlineAlert].
@@ -250,6 +263,25 @@ internal fun PreviewOudsInlineAlertWithUntintedIcon(theme: OudsThemeContract) = 
             status = status
         )
     }
+}
+
+@OudsPreviewLightDark
+@Composable
+@Suppress("PreviewShouldNotBeCalledRecursively")
+private fun PreviewOudsInlineAlertSkeleton() {
+    PreviewOudsInlineAlertSkeleton(theme = getPreviewTheme(), darkThemeEnabled = isSystemInDarkTheme())
+}
+
+@Composable
+internal fun PreviewOudsInlineAlertSkeleton(
+    theme: OudsThemeContract,
+    darkThemeEnabled: Boolean
+) = OudsPreview(theme = theme, darkThemeEnabled = darkThemeEnabled) {
+    OudsInlineAlert(
+        label = "Very long label that needs more than one line to be displayed.",
+        status = OudsInlineAlertStatus.Negative,
+        skeleton = OudsSkeleton(rememberOudsSkeletonState())
+    )
 }
 
 internal class OudsInlineAlertPreviewParameterProvider :

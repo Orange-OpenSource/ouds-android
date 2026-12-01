@@ -29,6 +29,7 @@
 
     <!-- Change theme dialog -->
     <string name="app_themeDialog_label">تغيير السمة</string>
+    <string name="app_themeDialog_whiteLabelExample_label">%s مثال</string>
 
     <!-- Change theme settings dialog -->
     <string name="app_themeSettingsDialog_apply_label">تطبيق</string>
@@ -36,6 +37,7 @@
     <string name="app_themeSettingsDialog_label">تغيير إعدادات السمة</string>
     <string name="app_themeSettingsDialog_roundedCornerAlertMessages_label">رسائل التنبيه بزوايا مستديرة</string>
     <string name="app_themeSettingsDialog_roundedCornerButtons_label">زر بزوايا مستديرة</string>
+    <string name="app_themeSettingsDialog_roundedCornerCards_label">بطاقات ذات زوايا مستديرة</string>
     <string name="app_themeSettingsDialog_roundedCornerCardItems_label">عناصر بطاقات ذات زوايا مستديرة</string>
     <string name="app_themeSettingsDialog_roundedCornerProgressIndicators_label">مؤشرات التقدم ذات الزوايا المستديرة</string>
     <string name="app_themeSettingsDialog_roundedCornerTextInputs_label">حقول إدخال نص بزوايا مستديرة</string>
@@ -131,6 +133,13 @@
     <!-- Components: button -->
     <string name="app_components_button_description_text">Button هو عنصر واجهة مستخدم يُستخدم لتحفيز إجراء أو حدث، ويستخدم لبدء المهام أو تأكيد إجراء معين.</string>
 
+    <!-- Components: card -->
+    <string name="app_components_card_description_text">البطاقة (Card) هي عنصر واجهة مستخدم يشبه السطح، وتعمل على تجميع المعلومات ذات الصلة ضمن مساحة واحدة.</string>
+    <string name="app_components_card_card_description_text">Content card هي عنصر واجهة مستخدم يشبه السطح، يجمع المعلومات ذات الصلة ضمن مساحة واحدة غير تفاعلية، يمكن أن تتضمن بداخلها عناصر أخرى قابلة للتفاعل بشكل مستقل.</string>
+    <string name="app_components_card_actionCard_description_text">Action card هي عنصر من عناصر واجهة المستخدم الرسومية، يجمع المعلومات ذات الصلة ضمن مساحة تفاعلية، مما يتيح للمستخدم تنفيذ إجراء رئيسي واحد أو الانتقال إلى وجهة محددة.</string>
+    <string name="app_components_card_contentExampleTagLabel_label">جديد</string>
+    <string name="app_components_card_contentExampleButtonLabel_label">أمر</string>
+
     <!-- Components: checkbox -->
     <string name="app_components_checkbox_description_text">Checkbox هو عنصر واجهة مستخدم يسمح باختيار خيارات متعددة من مجموعة من الخيارات غير الحصرية.</string>
     <string name="app_components_checkbox_checkbox_a11y">وصف محتوى مربع الاختيار %s</string>
@@ -159,6 +168,9 @@
     <string name="app_components_listItem_description_text">List item عبارة عن صف أفقي يُستخدم لعرض وحدة معلوماتية ضمن قائمة. وتُرتَّب عناصر القائمة بشكل عمودي لتنظيم المحتوى المترابط وتسهيل المسح البصري السريع والتفاعل؛ حيث يمكن أن يشتمل كل عنصر على مكونات -مثل التسمية والنص التوضيحي والأيقونات والصور- وذلك حسب السياق.</string>
     <string name="app_components_listItem_icon_a11y">وصف الأيقونة</string>
     <string name="app_components_listItem_image_a11y">وصف الصورة</string>
+    <string name="app_components_listItem_settingsAlertMessageLabel_label">مثال %1$s</string>
+    <string name="app_components_listItem_componentSettingsAlertMessageDescription_text">يرجى الاطلاع على إعدادات المكون المحددة للحصول على خيارات التكوين الكاملة.</string>
+    <string name="app_components_listItem_contentSettingsAlertMessageDescription_text">استخدم عنصر "Content" للمحتوى المخصص الذي لا يمكن تمثيله بواسطة أي عنصر آخر موجود؛ إذ يوفر هذا العنصر مرونةً لتلبية متطلبات محددة للمنتج، ولكن ينبغي استخدامه كاستثناء وليس كحلٍ افتراضي.</string>
 
     <!-- Components: navigation bar -->
     <string name="app_components_navigationBar_description_text">Navigation bars يوفر الوصول إلى الوجهات الرئيسية للتطبيق باستخدام 3 إلى 5 علامات تبويب دائمة. يتم تمثيل كل وجهة بواسطة أيقونة وعلامة نصية اختيارية.</string>
@@ -187,6 +199,9 @@
     <string name="app_components_radioButton_description_text">Radio button هو عنصر واجهة مستخدم يسمح باختيار خيار واحد فقط من مجموعة من الخيارات المتعارضة.</string>
     <string name="app_components_radioButton_radioButton_a11y">وصف محتوى زر الاختيار %s</string>
     <string name="app_components_radioButtonItem_annotatedErrorMessage_text"><![CDATA[يرجى اختيار <b>طريقة اتصال واحدة</b> للمتابعة.]]></string>
+
+    <!-- Components: skeleton -->
+    <string name="app_components_skeleton_description_text">الـ Skeleton هو عنصر في واجهة المستخدم يشير إلى أن المحتوى قيد التحميل.</string>
 
     <!-- Components: switch -->
     <string name="app_components_switch_description_text">Switch هو عنصر واجهة مستخدم يسمح بالتبديل بين حالتين، عادةً "تشغيل" و "إيقاف"، ويستخدم لتمكين أو تعطيل الميزات أو الخيارات أو الإعدادات.</string>

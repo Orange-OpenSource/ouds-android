@@ -41,6 +41,7 @@ fun rememberCardItemDemoState(
     overline: String? = null,
     extraLabel: String? = null,
     description: String? = null,
+    belowTextContent: Boolean = false,
     leading: BaseListItemDemoState.Leading = BaseListItemDemoState.Leading.None,
     leadingIconSize: OudsListItemIconSize = OudsListItemDefaults.IconSize,
     leadingIconTint: BaseListItemDemoState.IconTint = BaseListItemDemoState.IconTint.Tinted,
@@ -58,10 +59,13 @@ fun rememberCardItemDemoState(
     trailingTextLabel: String = stringResource(id = R.string.app_components_common_label_label),
     trailingTextExtraLabel: String? = null,
     trailingTextStyle: OudsListItemTextStyle = OudsListItemTextStyle.Label,
+    bottomContent: Boolean = false,
     divider: Boolean = true,
     helperText: String? = null,
     boldLabel: Boolean = false,
-    enabled: Boolean = true
+    labelContent: Boolean = false,
+    enabled: Boolean = true,
+    skeleton: Boolean = false
 ): CardItemDemoState {
     val state = rememberSaveable(
         decoration,
@@ -74,6 +78,7 @@ fun rememberCardItemDemoState(
         overline,
         extraLabel,
         description,
+        belowTextContent,
         leading,
         leadingIconSize,
         leadingIconTint,
@@ -91,10 +96,13 @@ fun rememberCardItemDemoState(
         trailingTextLabel,
         trailingTextExtraLabel,
         trailingTextStyle,
+        bottomContent,
         divider,
         helperText,
         boldLabel,
+        labelContent,
         enabled,
+        skeleton,
         saver = CardItemDemoState.Saver
     ) {
         CardItemDemoState(
@@ -108,6 +116,7 @@ fun rememberCardItemDemoState(
             overline,
             extraLabel,
             description,
+            belowTextContent,
             leading,
             leadingIconSize,
             leadingIconTint,
@@ -125,10 +134,13 @@ fun rememberCardItemDemoState(
             trailingTextLabel,
             trailingTextExtraLabel,
             trailingTextStyle,
+            bottomContent,
             divider,
             helperText,
             boldLabel,
+            labelContent,
             enabled,
+            skeleton
         )
     }
 
@@ -150,6 +162,7 @@ class CardItemDemoState(
     overline: String?,
     extraLabel: String?,
     description: String?,
+    belowTextContent: Boolean,
     leading: Leading,
     leadingIconSize: OudsListItemIconSize,
     leadingIconTint: IconTint,
@@ -167,10 +180,13 @@ class CardItemDemoState(
     trailingTextLabel: String,
     trailingTextExtraLabel: String?,
     trailingTextStyle: OudsListItemTextStyle,
+    bottomContent: Boolean,
     divider: Boolean,
     helperText: String?,
     boldLabel: Boolean,
+    labelContent: Boolean,
     enabled: Boolean,
+    skeleton: Boolean,
 ) : BaseListItemDemoState(
     size,
     selectedTabIndex,
@@ -181,6 +197,7 @@ class CardItemDemoState(
     overline,
     extraLabel,
     description,
+    belowTextContent,
     leading,
     leadingIconSize,
     leadingIconTint,
@@ -198,10 +215,13 @@ class CardItemDemoState(
     trailingTextLabel,
     trailingTextExtraLabel,
     trailingTextStyle,
+    bottomContent,
     divider,
     helperText,
     boldLabel,
-    enabled
+    labelContent,
+    enabled,
+    skeleton
 ) {
     companion object {
 
@@ -228,6 +248,7 @@ class CardItemDemoState(
                         overline,
                         extraLabel,
                         description,
+                        belowTextContent,
                         leading,
                         leadingIconSize,
                         leadingIconTint,
@@ -245,10 +266,13 @@ class CardItemDemoState(
                         trailingTextLabel,
                         trailingTextExtraLabel,
                         trailingTextStyle,
+                        bottomContent,
                         divider,
                         helperText,
                         boldLabel,
-                        enabled
+                        labelContent,
+                        enabled,
+                        skeleton
                     )
                 }
             }

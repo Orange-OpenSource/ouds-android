@@ -25,6 +25,7 @@ interface OudsComponentsTokens {
     val bulletList: OudsBulletListTokens
     val button: OudsButtonTokens
     val buttonMonochrome: OudsButtonMonoTokens
+    val card: OudsCardTokens
     val checkbox: OudsCheckboxTokens
     val chip: OudsChipTokens
     val divider: OudsDividerTokens
@@ -37,6 +38,7 @@ interface OudsComponentsTokens {
     val progressIndicator: OudsProgressIndicatorTokens
     val progressIndicatorMonochrome: OudsProgressIndicatorMonoTokens
     val radioButton: OudsRadioButtonTokens
+    val skeleton: OudsSkeletonTokens
     val switch: OudsSwitchTokens
     val tag: OudsTagTokens
     val textArea: OudsTextAreaTokens

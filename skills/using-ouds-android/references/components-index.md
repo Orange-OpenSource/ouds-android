@@ -78,8 +78,12 @@ All user-visible strings must use `stringResource(R.string.*)` — never hardcod
 
 [→ See full documentation](layout-components.md)
 
+- [OudsCard](layout-components.md#card) — Content container and action card
+- [OudsElevatedCard](layout-components.md#elevatedcard) — Elevated variant of card
+- [OudsOutlinedCard](layout-components.md#outlinedcard) — Outlined variant of card
 - [OudsColoredBox](layout-components.md#coloredbox) — Colored surface container
 - [OudsDivider](layout-components.md#divider) — Horizontal and vertical dividers
+- [OudsSkeleton](layout-components.md#skeleton) — Loading placeholder indicator
 
 ### Navigation Components
 

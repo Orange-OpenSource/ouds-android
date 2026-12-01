@@ -10,6 +10,8 @@
  * Software description: Android library of reusable graphical components 
  */
 
+@file:OptIn(RestrictedOudsApi::class)
+
 package com.orange.ouds.core.component
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
@@ -26,7 +28,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
@@ -69,8 +70,9 @@ import com.orange.ouds.core.R
 import com.orange.ouds.core.component.common.OudsError
 import com.orange.ouds.core.component.common.text.OudsAnnotatedHelperText
 import com.orange.ouds.core.extensions.collectInteractionStateAsState
+import com.orange.ouds.core.theme.LocalParentEnabled
+import com.orange.ouds.core.theme.LocalSkeleton
 import com.orange.ouds.core.theme.OudsTheme
-import com.orange.ouds.core.theme.value
 import com.orange.ouds.core.utilities.OudsPreview
 import com.orange.ouds.core.utilities.OudsPreviewDevice
 import com.orange.ouds.core.utilities.OudsPreviewLightDark
@@ -81,6 +83,7 @@ import com.orange.ouds.core.utilities.buildPreviewAnnotatedErrorMessage
 import com.orange.ouds.core.utilities.buildPreviewAnnotatedHelperText
 import com.orange.ouds.core.utilities.getPreviewTheme
 import com.orange.ouds.core.utilities.mapSettings
+import com.orange.ouds.foundation.RestrictedOudsApi
 import com.orange.ouds.foundation.utilities.BasicPreviewParameterProvider
 import com.orange.ouds.theme.OudsThemeContract
 import com.orange.ouds.theme.OudsThemeSettings
@@ -144,10 +147,14 @@ private const val ComponentName = "OudsTextArea"
  *   is provided, interactions will still happen internally.
  * @param autoResize Controls the height behavior of the text area. When `true`, the text area expands vertically to accommodate content up to its maximum height.
  *   When `false`, the height is fixed and will not expand as text is entered. Defaults to `true`.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaStateBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaStateBasedErrorSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     textFieldState: TextFieldState,
@@ -168,7 +175,8 @@ fun OudsTextArea(
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true
+    @IntroducedAt("1.6.0") autoResize: Boolean = true,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextArea(
         textFieldState = textFieldState,
@@ -190,56 +198,8 @@ fun OudsTextArea(
         inputTransformation = inputTransformation,
         outputTransformation = outputTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize
-    )
-}
-
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsTextArea(
-    textFieldState: TextFieldState,
-    modifier: Modifier = Modifier,
-    label: String? = null,
-    placeholder: String? = null,
-    enabled: Boolean = true,
-    readOnly: Boolean = false,
-    loader: OudsTextInputLoader? = null,
-    outlined: Boolean = false,
-    error: OudsError? = null,
-    helperText: String? = null,
-    helperLink: OudsTextInputHelperLink? = null,
-    constrainedMaxWidth: Boolean = false,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    onKeyboardAction: KeyboardActionHandler? = null,
-    onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
-    inputTransformation: InputTransformation? = null,
-    outputTransformation: OutputTransformation? = null,
-    interactionSource: MutableInteractionSource? = null
-) {
-    OudsTextArea(
-        textFieldState = textFieldState,
-        modifier = modifier,
-        label = label,
-        placeholder = placeholder,
-        enabled = enabled,
-        readOnly = readOnly,
-        loader = loader,
-        outlined = outlined,
-        error = error,
-        helperText = helperText,
-        annotatedHelperText = null,
-        helperLink = helperLink,
-        constrainedMaxWidth = constrainedMaxWidth,
-        keyboardOptions = keyboardOptions,
-        onKeyboardAction = onKeyboardAction,
-        onTextLayout = onTextLayout,
-        inputTransformation = inputTransformation,
-        outputTransformation = outputTransformation,
-        interactionSource = interactionSource,
-        autoResize = true
+        autoResize = autoResize,
+        skeleton = skeleton
     )
 }
 
@@ -300,11 +260,15 @@ fun OudsTextArea(
  *   is provided, interactions will still happen internally.
  * @param autoResize Controls the height behavior of the text area. When `true`, the text area expands vertically to accommodate content up to its maximum height.
  *   When `false`, the height is fixed and will not expand as text is entered. Defaults to `true`.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaStateBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaStateBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaStateBasedWithAnnotatedHelperTextSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     textFieldState: TextFieldState,
@@ -325,7 +289,8 @@ fun OudsTextArea(
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true
+    @IntroducedAt("1.6.0") autoResize: Boolean = true,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextArea(
         textFieldState = textFieldState,
@@ -347,56 +312,8 @@ fun OudsTextArea(
         inputTransformation = inputTransformation,
         outputTransformation = outputTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize
-    )
-}
-
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsTextArea(
-    textFieldState: TextFieldState,
-    modifier: Modifier = Modifier,
-    label: String? = null,
-    placeholder: String? = null,
-    enabled: Boolean = true,
-    readOnly: Boolean = false,
-    loader: OudsTextInputLoader? = null,
-    outlined: Boolean = false,
-    error: OudsError? = null,
-    helperText: OudsAnnotatedHelperText,
-    helperLink: OudsTextInputHelperLink? = null,
-    constrainedMaxWidth: Boolean = false,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    onKeyboardAction: KeyboardActionHandler? = null,
-    onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
-    inputTransformation: InputTransformation? = null,
-    outputTransformation: OutputTransformation? = null,
-    interactionSource: MutableInteractionSource? = null
-) {
-    OudsTextArea(
-        textFieldState = textFieldState,
-        modifier = modifier,
-        label = label,
-        placeholder = placeholder,
-        enabled = enabled,
-        readOnly = readOnly,
-        loader = loader,
-        outlined = outlined,
-        error = error,
-        helperText = null,
-        annotatedHelperText = helperText,
-        helperLink = helperLink,
-        constrainedMaxWidth = constrainedMaxWidth,
-        keyboardOptions = keyboardOptions,
-        onKeyboardAction = onKeyboardAction,
-        onTextLayout = onTextLayout,
-        inputTransformation = inputTransformation,
-        outputTransformation = outputTransformation,
-        interactionSource = interactionSource,
-        autoResize = true
+        autoResize = autoResize,
+        skeleton = skeleton
     )
 }
 
@@ -421,11 +338,13 @@ private fun OudsTextArea(
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true
+    autoResize: Boolean = true,
+    skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
+    val enabled = LocalParentEnabled.current && enabled
     @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val interactionState by interactionSource.collectInteractionStateAsState()
-    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, interactionState = interactionState)
+    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, skeleton = skeleton, interactionState = interactionState)
 
     val emptyText = textFieldState.text.isEmpty()
 
@@ -438,39 +357,61 @@ private fun OudsTextArea(
         readOnly = readOnly,
         error = error,
         basicTextField = {
-            BasicTextField(
-                modifier = modifier.textInputSemantic(label),
-                state = textFieldState,
-                enabled = textInputEnabled(state = state),
-                readOnly = readOnly,
-                textStyle = textInputTextStyle(state = state),
-                lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = minLines, maxHeightInLines = if (autoResize) maxLines else minLines),
-                cursorBrush = textInputCursorBrush(state = state, error = error != null),
-                keyboardOptions = keyboardOptions,
-                onKeyboardAction = onKeyboardAction,
-                onTextLayout = onTextLayout,
-                inputTransformation = inputTransformation,
-                outputTransformation = outputTransformation,
-                interactionSource = interactionSource,
-                decorator = { innerTextField ->
-                    OudsTextAreaDecorator(
-                        innerTextField = innerTextField,
-                        value = textFieldState.text.toString(),
-                        state = state,
-                        label = label,
-                        placeholder = placeholder,
-                        loader = loader,
-                        outlined = outlined,
-                        error = error,
-                        helperText = helperText,
-                        annotatedHelperText = annotatedHelperText,
-                        helperLink = helperLink,
-                        constrainedMaxWidth = constrainedMaxWidth,
-                        scrollState = scrollState,
-                    )
-                },
-                scrollState = scrollState
-            )
+            SkeletonLayout(
+                modifier = modifier,
+                componentState = state,
+                state = skeleton?.state,
+                securityMargin = false
+            ) { contentModifier ->
+                val value = textFieldState.text.toString()
+                val visibleContent = getVisibleTextInputContent(
+                    value,
+                    label,
+                    placeholder,
+                    null,
+                    null,
+                    null,
+                    null,
+                    error,
+                    helperText,
+                    annotatedHelperText,
+                    helperLink,
+                    state
+                )
+                BasicTextField(
+                    modifier = contentModifier.textInputSemantics(value, label, placeholder, null, null, visibleContent),
+                    state = textFieldState,
+                    enabled = state.areInteractionsEnabled,
+                    readOnly = readOnly,
+                    textStyle = textInputTextStyle(state = state),
+                    lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = minLines, maxHeightInLines = if (autoResize) maxLines else minLines),
+                    cursorBrush = textInputCursorBrush(state = state, error = error != null),
+                    keyboardOptions = keyboardOptions,
+                    onKeyboardAction = onKeyboardAction,
+                    onTextLayout = onTextLayout,
+                    inputTransformation = inputTransformation,
+                    outputTransformation = outputTransformation,
+                    interactionSource = interactionSource,
+                    decorator = { innerTextField ->
+                        OudsTextAreaDecorator(
+                            innerTextField = innerTextField,
+                            value = value,
+                            state = state,
+                            label = label,
+                            placeholder = placeholder,
+                            loader = loader,
+                            outlined = outlined,
+                            error = error,
+                            helperText = helperText,
+                            annotatedHelperText = annotatedHelperText,
+                            helperLink = helperLink,
+                            constrainedMaxWidth = constrainedMaxWidth,
+                            scrollState = scrollState,
+                        )
+                    },
+                    scrollState = scrollState
+                )
+            }
         }
     )
 }
@@ -527,10 +468,14 @@ private fun OudsTextArea(
  *   is provided, interactions will still happen internally.
  * @param autoResize Controls the height behavior of the text area. When `true`, the text area expands vertically to accommodate content up to its maximum height.
  *   When `false`, the height is fixed and will not expand as text is entered. Defaults to `true`.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedErrorSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     value: String,
@@ -551,7 +496,8 @@ fun OudsTextArea(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true
+    @IntroducedAt("1.6.0") autoResize: Boolean = true,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextArea(
         value = value,
@@ -573,56 +519,8 @@ fun OudsTextArea(
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize
-    )
-}
-
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsTextArea(
-    value: String,
-    onValueChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    label: String? = null,
-    placeholder: String? = null,
-    enabled: Boolean = true,
-    readOnly: Boolean = false,
-    loader: OudsTextInputLoader? = null,
-    outlined: Boolean = false,
-    error: OudsError? = null,
-    helperText: String? = null,
-    helperLink: OudsTextInputHelperLink? = null,
-    constrainedMaxWidth: Boolean = false,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
-    onTextLayout: (TextLayoutResult) -> Unit = {},
-    visualTransformation: VisualTransformation = VisualTransformation.None,
-    interactionSource: MutableInteractionSource? = null
-) {
-    OudsTextArea(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = modifier,
-        label = label,
-        placeholder = placeholder,
-        enabled = enabled,
-        readOnly = readOnly,
-        loader = loader,
-        outlined = outlined,
-        error = error,
-        helperText = helperText,
-        annotatedHelperText = null,
-        helperLink = helperLink,
-        constrainedMaxWidth = constrainedMaxWidth,
-        keyboardOptions = keyboardOptions,
-        keyboardActions = keyboardActions,
-        onTextLayout = onTextLayout,
-        visualTransformation = visualTransformation,
-        interactionSource = interactionSource,
-        autoResize = true
+        autoResize = autoResize,
+        skeleton = skeleton
     )
 }
 
@@ -678,11 +576,15 @@ fun OudsTextArea(
  *   is provided, interactions will still happen internally.
  * @param autoResize Controls the height behavior of the text area. When `true`, the text area expands vertically to accommodate content up to its maximum height.
  *   When `false`, the height is fixed and will not expand as text is entered. Defaults to `true`.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedWithAnnotatedHelperTextSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     value: String,
@@ -703,7 +605,8 @@ fun OudsTextArea(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true
+    @IntroducedAt("1.6.0") autoResize: Boolean = true,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextArea(
         value = value,
@@ -725,57 +628,8 @@ fun OudsTextArea(
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize
-    )
-}
-
-
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsTextArea(
-    value: String,
-    onValueChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    label: String? = null,
-    placeholder: String? = null,
-    enabled: Boolean = true,
-    readOnly: Boolean = false,
-    loader: OudsTextInputLoader? = null,
-    outlined: Boolean = false,
-    error: OudsError? = null,
-    helperText: OudsAnnotatedHelperText,
-    helperLink: OudsTextInputHelperLink? = null,
-    constrainedMaxWidth: Boolean = false,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
-    onTextLayout: (TextLayoutResult) -> Unit = {},
-    visualTransformation: VisualTransformation = VisualTransformation.None,
-    interactionSource: MutableInteractionSource? = null
-) {
-    OudsTextArea(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = modifier,
-        label = label,
-        placeholder = placeholder,
-        enabled = enabled,
-        readOnly = readOnly,
-        loader = loader,
-        outlined = outlined,
-        error = error,
-        helperText = null,
-        annotatedHelperText = helperText,
-        helperLink = helperLink,
-        constrainedMaxWidth = constrainedMaxWidth,
-        keyboardOptions = keyboardOptions,
-        keyboardActions = keyboardActions,
-        onTextLayout = onTextLayout,
-        visualTransformation = visualTransformation,
-        interactionSource = interactionSource,
-        autoResize = true
+        autoResize = autoResize,
+        skeleton = skeleton
     )
 }
 
@@ -800,11 +654,12 @@ private fun OudsTextArea(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true
+    autoResize: Boolean = true,
+    skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val interactionState by interactionSource.collectInteractionStateAsState()
-    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, interactionState = interactionState)
+    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, skeleton = skeleton, interactionState = interactionState)
 
     val emptyText = value.isEmpty()
 
@@ -815,38 +670,59 @@ private fun OudsTextArea(
         readOnly = readOnly,
         error = error,
         basicTextField = {
-            BasicTextField(
-                modifier = modifier.textInputSemantic(label),
-                value = value,
-                onValueChange = onValueChange,
-                enabled = textInputEnabled(state = state),
-                readOnly = readOnly,
-                textStyle = textInputTextStyle(state = state),
-                minLines = minLines,
-                maxLines = if (autoResize) maxLines else minLines,
-                cursorBrush = textInputCursorBrush(state = state, error = error != null),
-                keyboardOptions = keyboardOptions,
-                keyboardActions = keyboardActions,
-                onTextLayout = onTextLayout,
-                visualTransformation = visualTransformation,
-                interactionSource = interactionSource,
-                decorationBox = { innerTextField ->
-                    OudsTextAreaDecorator(
-                        innerTextField = innerTextField,
-                        value = value,
-                        state = state,
-                        label = label,
-                        placeholder = placeholder,
-                        loader = loader,
-                        outlined = outlined,
-                        error = error,
-                        helperText = helperText,
-                        annotatedHelperText = annotatedHelperText,
-                        helperLink = helperLink,
-                        constrainedMaxWidth = constrainedMaxWidth
-                    )
-                }
-            )
+            SkeletonLayout(
+                modifier = modifier,
+                componentState = state,
+                state = skeleton?.state,
+                securityMargin = false
+            ) { contentModifier ->
+                val visibleContent = getVisibleTextInputContent(
+                    value,
+                    label,
+                    placeholder,
+                    null,
+                    null,
+                    null,
+                    null,
+                    error,
+                    helperText,
+                    annotatedHelperText,
+                    helperLink,
+                    state
+                )
+                BasicTextField(
+                    modifier = contentModifier.textInputSemantics(value, label, placeholder, null, null, visibleContent),
+                    value = value,
+                    onValueChange = onValueChange,
+                    enabled = state.areInteractionsEnabled,
+                    readOnly = readOnly,
+                    textStyle = textInputTextStyle(state = state),
+                    minLines = minLines,
+                    maxLines = if (autoResize) maxLines else minLines,
+                    cursorBrush = textInputCursorBrush(state = state, error = error != null),
+                    keyboardOptions = keyboardOptions,
+                    keyboardActions = keyboardActions,
+                    onTextLayout = onTextLayout,
+                    visualTransformation = visualTransformation,
+                    interactionSource = interactionSource,
+                    decorationBox = { innerTextField ->
+                        OudsTextAreaDecorator(
+                            innerTextField = innerTextField,
+                            value = value,
+                            state = state,
+                            label = label,
+                            placeholder = placeholder,
+                            loader = loader,
+                            outlined = outlined,
+                            error = error,
+                            helperText = helperText,
+                            annotatedHelperText = annotatedHelperText,
+                            helperLink = helperLink,
+                            constrainedMaxWidth = constrainedMaxWidth
+                        )
+                    }
+                )
+            }
         }
     )
 }
@@ -903,10 +779,14 @@ private fun OudsTextArea(
  *   is provided, interactions will still happen internally.
  * @param autoResize Controls the height behavior of the text area. When `true`, the text area expands vertically to accommodate content up to its maximum height.
  *   When `false`, the height is fixed and will not expand as text is entered. Defaults to `true`.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedErrorSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     value: TextFieldValue,
@@ -927,7 +807,8 @@ fun OudsTextArea(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true
+    @IntroducedAt("1.6.0") autoResize: Boolean = true,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextArea(
         value = value,
@@ -949,56 +830,8 @@ fun OudsTextArea(
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize
-    )
-}
-
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsTextArea(
-    value: TextFieldValue,
-    onValueChange: (TextFieldValue) -> Unit,
-    modifier: Modifier = Modifier,
-    label: String? = null,
-    placeholder: String? = null,
-    enabled: Boolean = true,
-    readOnly: Boolean = false,
-    loader: OudsTextInputLoader? = null,
-    outlined: Boolean = false,
-    error: OudsError? = null,
-    helperText: String? = null,
-    helperLink: OudsTextInputHelperLink? = null,
-    constrainedMaxWidth: Boolean = false,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
-    onTextLayout: (TextLayoutResult) -> Unit = {},
-    visualTransformation: VisualTransformation = VisualTransformation.None,
-    interactionSource: MutableInteractionSource? = null
-) {
-    OudsTextArea(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = modifier,
-        label = label,
-        placeholder = placeholder,
-        enabled = enabled,
-        readOnly = readOnly,
-        loader = loader,
-        outlined = outlined,
-        error = error,
-        helperText = helperText,
-        annotatedHelperText = null,
-        helperLink = helperLink,
-        constrainedMaxWidth = constrainedMaxWidth,
-        keyboardOptions = keyboardOptions,
-        keyboardActions = keyboardActions,
-        onTextLayout = onTextLayout,
-        visualTransformation = visualTransformation,
-        interactionSource = interactionSource,
-        autoResize = true
+        autoResize = autoResize,
+        skeleton = skeleton
     )
 }
 
@@ -1054,11 +887,15 @@ fun OudsTextArea(
  *   is provided, interactions will still happen internally.
  * @param autoResize Controls the height behavior of the text area. When `true`, the text area expands vertically to accommodate content up to its maximum height.
  *   When `false`, the height is fixed and will not expand as text is entered. Defaults to `true`.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedWithAnnotatedHelperTextSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     value: TextFieldValue,
@@ -1079,7 +916,8 @@ fun OudsTextArea(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true
+    @IntroducedAt("1.6.0") autoResize: Boolean = true,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTextArea(
         value = value,
@@ -1101,56 +939,8 @@ fun OudsTextArea(
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize
-    )
-}
-
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsTextArea(
-    value: TextFieldValue,
-    onValueChange: (TextFieldValue) -> Unit,
-    modifier: Modifier = Modifier,
-    label: String? = null,
-    placeholder: String? = null,
-    enabled: Boolean = true,
-    readOnly: Boolean = false,
-    loader: OudsTextInputLoader? = null,
-    outlined: Boolean = false,
-    error: OudsError? = null,
-    helperText: OudsAnnotatedHelperText,
-    helperLink: OudsTextInputHelperLink? = null,
-    constrainedMaxWidth: Boolean = false,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
-    onTextLayout: (TextLayoutResult) -> Unit = {},
-    visualTransformation: VisualTransformation = VisualTransformation.None,
-    interactionSource: MutableInteractionSource? = null
-) {
-    OudsTextArea(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = modifier,
-        label = label,
-        placeholder = placeholder,
-        enabled = enabled,
-        readOnly = readOnly,
-        loader = loader,
-        outlined = outlined,
-        error = error,
-        helperText = null,
-        annotatedHelperText = helperText,
-        helperLink = helperLink,
-        constrainedMaxWidth = constrainedMaxWidth,
-        keyboardOptions = keyboardOptions,
-        keyboardActions = keyboardActions,
-        onTextLayout = onTextLayout,
-        visualTransformation = visualTransformation,
-        interactionSource = interactionSource,
-        autoResize = true
+        autoResize = autoResize,
+        skeleton = skeleton
     )
 }
 
@@ -1175,11 +965,12 @@ private fun OudsTextArea(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true
+    autoResize: Boolean = true,
+    skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val interactionState by interactionSource.collectInteractionStateAsState()
-    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, interactionState = interactionState)
+    val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, skeleton = skeleton, interactionState = interactionState)
 
     val emptyText = value.text.isEmpty()
 
@@ -1190,38 +981,59 @@ private fun OudsTextArea(
         readOnly = readOnly,
         error = error,
         basicTextField = {
-            BasicTextField(
-                modifier = modifier.textInputSemantic(label),
-                value = value,
-                onValueChange = onValueChange,
-                enabled = textInputEnabled(state = state),
-                readOnly = readOnly,
-                textStyle = textInputTextStyle(state = state),
-                minLines = minLines,
-                maxLines = if (autoResize) maxLines else minLines,
-                cursorBrush = textInputCursorBrush(state = state, error = error != null),
-                keyboardOptions = keyboardOptions,
-                keyboardActions = keyboardActions,
-                onTextLayout = onTextLayout,
-                visualTransformation = visualTransformation,
-                interactionSource = interactionSource,
-                decorationBox = { innerTextField ->
-                    OudsTextAreaDecorator(
-                        innerTextField = innerTextField,
-                        value = value.text,
-                        state = state,
-                        label = label,
-                        placeholder = placeholder,
-                        loader = loader,
-                        outlined = outlined,
-                        error = error,
-                        helperText = helperText,
-                        annotatedHelperText = annotatedHelperText,
-                        helperLink = helperLink,
-                        constrainedMaxWidth = constrainedMaxWidth,
-                    )
-                }
-            )
+            SkeletonLayout(
+                modifier = modifier,
+                componentState = state,
+                state = skeleton?.state,
+                securityMargin = false
+            ) { contentModifier ->
+                val visibleContent = getVisibleTextInputContent(
+                    value.text,
+                    label,
+                    placeholder,
+                    null,
+                    null,
+                    null,
+                    null,
+                    error,
+                    helperText,
+                    annotatedHelperText,
+                    helperLink,
+                    state
+                )
+                BasicTextField(
+                    modifier = contentModifier.textInputSemantics(value.text, label, placeholder, null, null, visibleContent),
+                    value = value,
+                    onValueChange = onValueChange,
+                    enabled = state.areInteractionsEnabled,
+                    readOnly = readOnly,
+                    textStyle = textInputTextStyle(state = state),
+                    minLines = minLines,
+                    maxLines = if (autoResize) maxLines else minLines,
+                    cursorBrush = textInputCursorBrush(state = state, error = error != null),
+                    keyboardOptions = keyboardOptions,
+                    keyboardActions = keyboardActions,
+                    onTextLayout = onTextLayout,
+                    visualTransformation = visualTransformation,
+                    interactionSource = interactionSource,
+                    decorationBox = { innerTextField ->
+                        OudsTextAreaDecorator(
+                            innerTextField = innerTextField,
+                            value = value.text,
+                            state = state,
+                            label = label,
+                            placeholder = placeholder,
+                            loader = loader,
+                            outlined = outlined,
+                            error = error,
+                            helperText = helperText,
+                            annotatedHelperText = annotatedHelperText,
+                            helperLink = helperLink,
+                            constrainedMaxWidth = constrainedMaxWidth,
+                        )
+                    }
+                )
+            }
         }
     )
 }
@@ -1233,7 +1045,7 @@ private fun OudsTextArea(
  */
 private val minLines: Int
     @Composable
-    get() = (OudsTheme.componentsTokens.textArea.sizeMinHeightInput / textInputTextStyle(OudsTextInputState.Enabled).lineHeight.value).toInt()
+    get() = (OudsTheme.components.textArea.size.minHeightInput.value / textInputTextStyle(OudsTextInputState.Enabled).lineHeight.value).toInt()
 
 
 /**
@@ -1243,7 +1055,7 @@ private val minLines: Int
  */
 private val maxLines: Int
     @Composable
-    get() = (OudsTheme.componentsTokens.textArea.sizeMaxHeightInput / textInputTextStyle(OudsTextInputState.Enabled).lineHeight.value).toInt()
+    get() = (OudsTheme.components.textArea.size.maxHeightInput.value / textInputTextStyle(OudsTextInputState.Enabled).lineHeight.value).toInt()
 
 @Composable
 internal fun OudsTextAreaDecorator(
@@ -1261,40 +1073,41 @@ internal fun OudsTextAreaDecorator(
     constrainedMaxWidth: Boolean,
     scrollState: ScrollState = rememberScrollState(),
 ) {
+    val visibleContent =
+        getVisibleTextInputContent(value, label, placeholder, null, null, null, null, error, helperText, annotatedHelperText, helperLink, state)
     val hasError = error != null
-    val textInputTokens = OudsTheme.componentsTokens.textInput
-    val textAreaTokens = OudsTheme.componentsTokens.textArea
+    val textInputTokens = OudsTheme.components.textInput
+    val textAreaTokens = OudsTheme.components.textArea
     with(textInputTokens) {
         val borderWidth = borderWidth(state)
         val borderColor = borderColor(state = state, outlined = outlined, error = hasError)
         val backgroundColor = backgroundColor(state = state, outlined = outlined, error = hasError)
 
-        Column(modifier = Modifier.sizeIn(minWidth = sizeMinWidth.dp)) {
-            val isSmallLabel = !value.isEmpty() || !placeholder.isNullOrBlank() || state == OudsTextInputState.Focused
+        Column(modifier = Modifier.widthIn(min = size.minWidth, max = if (constrainedMaxWidth) textAreaTokens.size.maxWidth else Dp.Unspecified)) {
+            val isSmallLabel = visibleContent.contains(OudsTextInputContent.SmallLabel)
             Row(
                 modifier = Modifier
                     .textInputBorder(borderWidth = borderWidth, borderColor = borderColor, state = state, outlined = outlined, error = error)
                     .background(color = backgroundColor, shape = textInputShape)
-                    .widthIn(max = if (constrainedMaxWidth) textAreaTokens.sizeMaxWidth.dp else Dp.Unspecified)
-                    .padding(top = if (isSmallLabel) textAreaTokens.spacePaddingBlock.value else textAreaTokens.spacePaddingBlockTopEmpty.value)
-                    .padding(bottom = if (isSmallLabel) textAreaTokens.spacePaddingBlock.value else 0.dp)
-                    .padding(start = spacePaddingInlineDefault.value, end = spacePaddingInlineTrailingAction.value)
+                    .padding(top = if (isSmallLabel) textAreaTokens.space.paddingBlock else textAreaTokens.space.paddingBlockTopEmpty)
+                    .padding(bottom = if (isSmallLabel) textAreaTokens.space.paddingBlock else 0.dp)
+                    .padding(start = space.paddingInline.default, end = space.paddingInline.leadingTrailingAction)
                     .verticalScrollBar(scrollState = scrollState),
                 verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.spacedBy(spaceColumnGapDefault.value)
+                horizontalArrangement = Arrangement.spacedBy(space.columnGap.default)
             ) {
                 // Central content
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(spaceRowGapLabelInput.value),
+                    verticalArrangement = Arrangement.spacedBy(space.rowGap.labelInput),
                 ) {
                     // Label
-                    if (!label.isNullOrBlank()) {
+                    if (visibleContent.contains(OudsTextInputContent.Label) || isSmallLabel) {
                         Text(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .semantics { hideFromAccessibility() },
-                            text = label,
+                            text = label.orEmpty(),
                             style = if (isSmallLabel) OudsTheme.typography.label.small.default else OudsTheme.typography.label.large.default,
                             color = labelColor(state = state, error = hasError)
                         )
@@ -1302,16 +1115,14 @@ internal fun OudsTextAreaDecorator(
 
                     // Placeholder or value
                     Box(modifier = Modifier.fillMaxWidth()) {
-                        if (value.isEmpty()) {
-                            if (!placeholder.isNullOrBlank()) {
-                                Text(
-                                    modifier = if (!helperText.isNullOrBlank()) Modifier.semantics { hideFromAccessibility() } else Modifier,
-                                    text = placeholder,
-                                    style = OudsTheme.typography.label.large.default,
-                                    color = decorativeContentColor(state = state),
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
+                        if (visibleContent.contains(OudsTextInputContent.Placeholder)) {
+                            Text(
+                                modifier = Modifier.semantics { hideFromAccessibility() },
+                                text = placeholder.orEmpty(),
+                                style = OudsTheme.typography.label.large.default,
+                                color = decorativeContentColor(state = state),
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                         innerTextField()
                     }
@@ -1320,43 +1131,44 @@ internal fun OudsTextAreaDecorator(
                 // Trailing elements (error icon or loader)
                 Box(
                     modifier = Modifier
-                        .widthIn(min = OudsTheme.componentsTokens.button.sizeMinWidthDefault.value)
+                        .widthIn(min = OudsTheme.components.button.size.minWidthDefault)
                         .padding(
-                            horizontal = OudsTheme.componentsTokens.button.spaceInsetIconOnlyDefault.value,
+                            horizontal = OudsTheme.components.button.space.inset.iconOnlyDefault,
                             vertical = if (isSmallLabel) {
-                                textAreaTokens.spacePaddingBlockTrailingContainer.value
+                                textAreaTokens.space.paddingBlockTrailingContainer
                             } else {
-                                textAreaTokens.spacePaddingBlockEmptyTrailingContainer.value
+                                textAreaTokens.space.paddingBlockEmptyTrailingContainer
                             }
                         )
                 ) {
-                    val buttonTokens = OudsTheme.componentsTokens.button
+                    val buttonTokens = OudsTheme.components.button
 
                     // Error icon
-                    if (hasError) {
+                    if (visibleContent.contains(OudsTextInputContent.ErrorIcon)) {
                         val fontScale = LocalConfiguration.current.fontScale
                         Icon(
-                            modifier = Modifier.size(buttonTokens.sizeIconOnlyDefault.value * fontScale),
+                            modifier = Modifier.size(buttonTokens.size.iconOnlyDefault * fontScale),
                             painter = painterResource(id = OudsTheme.drawableResources.component.alert.importantFill),
-                            contentDescription = if (error.message.isBlank()) stringResource(R.string.core_common_error_a11y) else null,
+                            contentDescription = if (error?.message.orEmpty().isBlank()) stringResource(R.string.core_common_error_a11y) else null,
                             tint = errorIconColor(state = state)
                         )
                     }
 
                     // Loader
-                    if (state == OudsTextInputState.Loading) {
+                    if (visibleContent.contains(OudsTextInputContent.Loader)) {
                         OudsTextInputCircularProgressIndicator(loader)
                     }
                 }
             }
 
             OudsTextInputBottomContent(
-                modifier = Modifier.padding(horizontal = OudsTheme.componentsTokens.textInput.spacePaddingInlineDefault.value),
                 state = state,
                 error = error,
                 helperText = helperText,
                 annotatedHelperText = annotatedHelperText,
-                helperLink = helperLink
+                helperLink = helperLink,
+                horizontalPadding = OudsTheme.components.textInput.space.paddingInline.default,
+                visibleContent = visibleContent
             )
         }
     }
@@ -1458,6 +1270,8 @@ internal fun PreviewOudsTextAreaConstrainedMaxWidth(
         textFieldState = rememberTextFieldState(),
         label = "Label",
         placeholder = "Placeholder",
+        helperText = "Helper text",
+        helperLink = OudsTextInputHelperLink("Helper link") {},
         constrainedMaxWidth = constrainedMaxWidth
     )
 }

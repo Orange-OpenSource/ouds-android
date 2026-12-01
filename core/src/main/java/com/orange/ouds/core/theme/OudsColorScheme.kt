@@ -24,6 +24,7 @@ import com.orange.ouds.theme.tokens.OudsColorKeyToken
 import com.orange.ouds.theme.tokens.OudsLightDarkColorKeyToken
 import com.orange.ouds.theme.tokens.material.OudsMaterialColorTokens
 import com.orange.ouds.theme.tokens.semantic.OudsColorSemanticTokens
+import com.orange.ouds.theme.tokens.semantic.deprecated.OudsDeprecatedColorSemanticTokens
 
 /**
  * Holds all the colour-related properties defined in the OUDS theme.
@@ -42,8 +43,7 @@ import com.orange.ouds.theme.tokens.semantic.OudsColorSemanticTokens
  * @property overlay Colors used for overlay elements like modals or tooltips.
  * @property surface Colors used for surface elements like cards or banners.
  */
-@ConsistentCopyVisibility
-data class OudsColorScheme internal constructor(
+class OudsColorScheme internal constructor(
     val action: Action,
     val ai: Ai,
     val always: Always,
@@ -73,8 +73,7 @@ data class OudsColorScheme internal constructor(
      * @property support Colors for supportive or secondary actions.
      * @property visited Color for visited links.
      */
-    @ConsistentCopyVisibility
-    data class Action internal constructor(
+    class Action internal constructor(
         val disabled: Color,
         val enabled: Color,
         val focus: Color,
@@ -98,8 +97,7 @@ data class OudsColorScheme internal constructor(
          * @property loading Color for loading state in negative actions.
          * @property pressed Color for pressed negative actions.
          */
-        @ConsistentCopyVisibility
-        data class Negative internal constructor(
+        class Negative internal constructor(
             val enabled: Color,
             val focus: Color,
             val hover: Color,
@@ -113,8 +111,7 @@ data class OudsColorScheme internal constructor(
          * @property primary Primary read-only color.
          * @property secondary Secondary read-only color.
          */
-        @ConsistentCopyVisibility
-        data class ReadOnly internal constructor(
+        class ReadOnly internal constructor(
             val primary: Color,
             val secondary: Color
         )
@@ -129,8 +126,7 @@ data class OudsColorScheme internal constructor(
          * @property loading Color for loading state in supportive actions.
          * @property pressed Color for pressed supportive actions.
          */
-        @ConsistentCopyVisibility
-        data class Support internal constructor(
+        class Support internal constructor(
             val disabled: Color,
             val enabled: Color,
             val focus: Color,
@@ -148,8 +144,7 @@ data class OudsColorScheme internal constructor(
      * @property tertiary Tertiary AI color.
      * @property quaternary Quaternary AI color.
      */
-    @ConsistentCopyVisibility
-    data class Ai internal constructor(
+    class Ai internal constructor(
         val primary: Color,
         val secondary: Color,
         val tertiary: Color,
@@ -164,8 +159,7 @@ data class OudsColorScheme internal constructor(
      * @property onWhite Content color on white background.
      * @property white Absolute white.
      */
-    @ConsistentCopyVisibility
-    data class Always internal constructor(
+    class Always internal constructor(
         val black: Color,
         val onBlack: Color,
         val onWhite: Color,
@@ -181,8 +175,7 @@ data class OudsColorScheme internal constructor(
      * @property secondary Secondary background color.
      * @property tertiary Tertiary background color.
      */
-    @ConsistentCopyVisibility
-    data class Background internal constructor(
+    class Background internal constructor(
         val inverseHigh: Color,
         val inverseLow: Color,
         val primary: Color,
@@ -205,8 +198,7 @@ data class OudsColorScheme internal constructor(
      * @property onBrand Border colors used specifically on brand backgrounds.
      * @property status Border colors associated with specific statuses.
      */
-    @ConsistentCopyVisibility
-    data class Border internal constructor(
+    class Border internal constructor(
         val brandPrimary: Color,
         val brandSecondary: Color,
         val brandTertiary: Color,
@@ -226,8 +218,7 @@ data class OudsColorScheme internal constructor(
          * @property secondary Secondary border on brand background.
          * @property tertiary Tertiary border on brand background.
          */
-        @ConsistentCopyVisibility
-        data class OnBrand internal constructor(
+        class OnBrand internal constructor(
             val primary: Color,
             val secondary: Color,
             val tertiary: Color
@@ -242,8 +233,7 @@ data class OudsColorScheme internal constructor(
          * @property positive Positive/Success status border.
          * @property warning Warning status border.
          */
-        @ConsistentCopyVisibility
-        data class Status internal constructor(
+        class Status internal constructor(
             val accent: Color,
             val info: Color,
             val negative: Color,
@@ -268,8 +258,7 @@ data class OudsColorScheme internal constructor(
      * @property onStatus Content colors displayed on top of status backgrounds.
      * @property status Content colors representing statuses directly (e.g. colored text).
      */
-    @ConsistentCopyVisibility
-    data class Content internal constructor(
+    class Content internal constructor(
         val brandPrimary: Color,
         val brandSecondary: Color,
         val brandTertiary: Color,
@@ -294,8 +283,7 @@ data class OudsColorScheme internal constructor(
          * @property pressed On-action color for pressed state.
          * @property selected On-action color for selected state.
          */
-        @ConsistentCopyVisibility
-        data class OnAction internal constructor(
+        class OnAction internal constructor(
             val disabled: Color,
             val enabled: Color,
             val focus: Color,
@@ -313,8 +301,7 @@ data class OudsColorScheme internal constructor(
          * @property secondary Secondary content on brand background.
          * @property tertiary Tertiary content on brand background.
          */
-        @ConsistentCopyVisibility
-        data class OnBrand internal constructor(
+        class OnBrand internal constructor(
             val primary: Color,
             val secondary: Color,
             val tertiary: Color
@@ -329,8 +316,7 @@ data class OudsColorScheme internal constructor(
          * @property negative Content on negative status background.
          * @property accent Content on accent status background.
          */
-        @ConsistentCopyVisibility
-        data class OnStatus internal constructor(
+        class OnStatus internal constructor(
             val positive: Positive,
             val info: Info,
             val warning: Warning,
@@ -343,8 +329,7 @@ data class OudsColorScheme internal constructor(
              * @property emphasized Emphasized content color on positive status.
              * @property muted Muted content color on positive status.
              */
-            @ConsistentCopyVisibility
-            data class Positive internal constructor(
+            class Positive internal constructor(
                 val emphasized: Color,
                 val muted: Color
             )
@@ -355,8 +340,7 @@ data class OudsColorScheme internal constructor(
              * @property emphasized Emphasized content color on info status.
              * @property muted Muted content color on info status.
              */
-            @ConsistentCopyVisibility
-            data class Info internal constructor(
+            class Info internal constructor(
                 val emphasized: Color,
                 val muted: Color
             )
@@ -367,8 +351,7 @@ data class OudsColorScheme internal constructor(
              * @property emphasized Emphasized content color on warning status.
              * @property muted Muted content color on warning status.
              */
-            @ConsistentCopyVisibility
-            data class Warning internal constructor(
+            class Warning internal constructor(
                 val emphasized: Color,
                 val muted: Color
             )
@@ -379,8 +362,7 @@ data class OudsColorScheme internal constructor(
              * @property emphasized Emphasized content color on negative status.
              * @property muted Muted content color on negative status.
              */
-            @ConsistentCopyVisibility
-            data class Negative internal constructor(
+            class Negative internal constructor(
                 val emphasized: Color,
                 val muted: Color
             )
@@ -391,8 +373,7 @@ data class OudsColorScheme internal constructor(
              * @property emphasized Emphasized content color on accent status.
              * @property muted Muted content color on accent status.
              */
-            @ConsistentCopyVisibility
-            data class Accent internal constructor(
+            class Accent internal constructor(
                 val emphasized: Color,
                 val muted: Color
             )
@@ -407,10 +388,11 @@ data class OudsColorScheme internal constructor(
          * @property positive Positive/Success status content color.
          * @property warning Warning status content color.
          */
-        @ConsistentCopyVisibility
-        data class Status internal constructor(
+        class Status internal constructor(
             val accent: Color,
             val info: Color,
+            @Deprecated("These tokens are no longer used in OUDS.")
+            @Suppress("DEPRECATION")
             val inverse: Inverse,
             val negative: Color,
             val positive: Color,
@@ -425,11 +407,15 @@ data class OudsColorScheme internal constructor(
              * @property positive Inverse positive status content color.
              * @property warning Inverse warning status content color.
              */
-            @ConsistentCopyVisibility
-            data class Inverse internal constructor(
+            @Deprecated("These tokens are no longer used in OUDS.")
+            class Inverse internal constructor(
+                @Deprecated("This token is no longer used in OUDS.")
                 val info: Color,
+                @Deprecated("This token is no longer used in OUDS.")
                 val negative: Color,
+                @Deprecated("This token is no longer used in OUDS.")
                 val positive: Color,
+                @Deprecated("This token is no longer used in OUDS.")
                 val warning: Color
             )
         }
@@ -443,9 +429,9 @@ data class OudsColorScheme internal constructor(
      * @property lowest Very high transparency.
      * @property lower High transparency.
      */
-    @ConsistentCopyVisibility
-    data class Opacity internal constructor(
+    class Opacity internal constructor(
         val transparent: Color,
+        @Deprecated("This token is no longer used in OUDS.")
         val transparentInverse: Color,
         val lowest: Color,
         val lower: Color
@@ -460,24 +446,26 @@ data class OudsColorScheme internal constructor(
      * @property floating Background color for floating elements.
      * @property modal Background color for modal dialogs.
      * @property modalSheet Background color for sheets.
+     * @property sticky Background color for sticky elements.
      * @property tooltip Background color for tooltips.
      */
-    @ConsistentCopyVisibility
-    data class Overlay internal constructor(
+    class Overlay internal constructor(
         val backdrop: Color,
         val dropdown: Color,
         val drag: Color,
+        @Deprecated("Please use sticky instead.", ReplaceWith("OudsTheme.colorScheme.overlay.sticky"))
         val floating: Color,
-        @Deprecated("Token renamed to 'modalSheet'", replaceWith = ReplaceWith("modalSheet"))
+        @Deprecated("Please use modalSheet instead.", ReplaceWith("OudsTheme.colorScheme.overlay.modalSheet"))
         val modal: Color,
         val modalSheet: Color,
+        val sticky: Color,
         val tooltip: Color
     )
 
     /**
      * @suppress
      */
-    internal data class Repository(
+    internal class Repository(
         val accent: Accent,
         val info: Info,
         val negative: Negative,
@@ -489,7 +477,7 @@ data class OudsColorScheme internal constructor(
         val tertiary: Tertiary,
         val warning: Warning
     ) {
-        data class Accent(
+        class Accent(
             val high: Color,
             val higher: Color,
             val highest: Color,
@@ -499,7 +487,7 @@ data class OudsColorScheme internal constructor(
             val medium: Color
         )
 
-        data class Info(
+        class Info(
             val high: Color,
             val higher: Color,
             val highest: Color,
@@ -509,7 +497,7 @@ data class OudsColorScheme internal constructor(
             val medium: Color
         )
 
-        data class Negative(
+        class Negative(
             val high: Color,
             val higher: Color,
             val highest: Color,
@@ -519,11 +507,11 @@ data class OudsColorScheme internal constructor(
             val medium: Color
         )
 
-        data class Neutral(
+        class Neutral(
             val emphasized: Emphasized,
             val muted: Muted
         ) {
-            data class Emphasized(
+            class Emphasized(
                 val black: Color,
                 val high: Color,
                 val higher: Color,
@@ -534,7 +522,7 @@ data class OudsColorScheme internal constructor(
                 val medium: Color
             )
 
-            data class Muted(
+            class Muted(
                 val high: Color,
                 val higher: Color,
                 val highest: Color,
@@ -546,7 +534,7 @@ data class OudsColorScheme internal constructor(
             )
         }
 
-        data class Opacity(
+        class Opacity(
             val accent: Accent,
             val black: Black,
             val info: Info,
@@ -556,12 +544,12 @@ data class OudsColorScheme internal constructor(
             val warning: Warning,
             val white: White
         ) {
-            data class Accent(
+            class Accent(
                 val low: Color,
                 val medium: Color,
             )
 
-            data class Black(
+            class Black(
                 val high: Color,
                 val higher: Color,
                 val highest: Color,
@@ -574,22 +562,22 @@ data class OudsColorScheme internal constructor(
                 val transparent: Color
             )
 
-            data class Info(
+            class Info(
                 val low: Color,
                 val medium: Color,
             )
 
-            data class Negative(
+            class Negative(
                 val low: Color,
                 val medium: Color,
             )
 
-            data class Positive(
+            class Positive(
                 val low: Color,
                 val medium: Color,
             )
 
-            data class Primary(
+            class Primary(
                 val high: Color,
                 val higher: Color,
                 val highest: Color,
@@ -600,12 +588,12 @@ data class OudsColorScheme internal constructor(
                 val transparent: Color
             )
 
-            data class Warning(
+            class Warning(
                 val low: Color,
                 val medium: Color,
             )
 
-            data class White(
+            class White(
                 val high: Color,
                 val higher: Color,
                 val highest: Color,
@@ -618,7 +606,7 @@ data class OudsColorScheme internal constructor(
             )
         }
 
-        data class Positive(
+        class Positive(
             val high: Color,
             val higher: Color,
             val highest: Color,
@@ -628,7 +616,7 @@ data class OudsColorScheme internal constructor(
             val medium: Color
         )
 
-        data class Primary(
+        class Primary(
             val high: Color,
             val higher: Color,
             val highest: Color,
@@ -638,9 +626,9 @@ data class OudsColorScheme internal constructor(
             val medium: Color
         )
 
-        data class Secondary(
+        class Secondary(
             val high: Color,
-            @Deprecated("Replaced by 'higherHigh' and 'higherLow' tokens")
+            @Deprecated("Please use higherHigh or higherLow instead.")
             val higher: Color,
             val higherHigh: Color,
             val higherLow: Color,
@@ -651,7 +639,7 @@ data class OudsColorScheme internal constructor(
             val medium: Color
         )
 
-        data class Tertiary(
+        class Tertiary(
             val high: Color,
             val higher: Color,
             val highest: Color,
@@ -661,7 +649,7 @@ data class OudsColorScheme internal constructor(
             val medium: Color
         )
 
-        data class Warning(
+        class Warning(
             val high: Color,
             val higher: Color,
             val highest: Color,
@@ -683,8 +671,7 @@ data class OudsColorScheme internal constructor(
      * @property status Surfaces using status colors.
      * @property tertiary Tertiary surface color.
      */
-    @ConsistentCopyVisibility
-    data class Surface internal constructor(
+    class Surface internal constructor(
         val brand: Brand,
         val inverseHigh: Color,
         val inverseLow: Color,
@@ -700,8 +687,7 @@ data class OudsColorScheme internal constructor(
          * @property secondary Secondary brand surface.
          * @property tertiary Tertiary brand surface.
          */
-        @ConsistentCopyVisibility
-        data class Brand internal constructor(
+        class Brand internal constructor(
             val primary: Color,
             val secondary: Color,
             val tertiary: Color
@@ -716,8 +702,7 @@ data class OudsColorScheme internal constructor(
          * @property positive Positive/Success status surface colors.
          * @property warning Warning status surface colors.
          */
-        @ConsistentCopyVisibility
-        data class Status internal constructor(
+        class Status internal constructor(
             val accent: Accent,
             val info: Info,
             val negative: Negative,
@@ -730,8 +715,7 @@ data class OudsColorScheme internal constructor(
              * @property emphasized Emphasized content color on accent status.
              * @property muted Muted content color on accent status.
              */
-            @ConsistentCopyVisibility
-            data class Accent internal constructor(
+            class Accent internal constructor(
                 val emphasized: Color,
                 val muted: Color
             )
@@ -742,8 +726,7 @@ data class OudsColorScheme internal constructor(
              * @property emphasized Emphasized content color on info status.
              * @property muted Muted content color on info status.
              */
-            @ConsistentCopyVisibility
-            data class Info internal constructor(
+            class Info internal constructor(
                 val emphasized: Color,
                 val muted: Color
             )
@@ -754,8 +737,7 @@ data class OudsColorScheme internal constructor(
              * @property emphasized Emphasized content color on negative status.
              * @property muted Muted content color on negative status.
              */
-            @ConsistentCopyVisibility
-            data class Negative internal constructor(
+            class Negative internal constructor(
                 val emphasized: Color,
                 val muted: Color
             )
@@ -766,8 +748,7 @@ data class OudsColorScheme internal constructor(
              * @property emphasized Emphasized content color on positive status.
              * @property muted Muted content color on positive status.
              */
-            @ConsistentCopyVisibility
-            data class Positive internal constructor(
+            class Positive internal constructor(
                 val emphasized: Color,
                 val muted: Color
             )
@@ -778,15 +759,14 @@ data class OudsColorScheme internal constructor(
              * @property emphasized Emphasized content color on warning status.
              * @property muted Muted content color on warning status.
              */
-            @ConsistentCopyVisibility
-            data class Warning internal constructor(
+            class Warning internal constructor(
                 val emphasized: Color,
                 val muted: Color
             )
         }
     }
 
-    internal data class Modes(
+    internal class Modes(
         val navigationBar: OudsColorMode,
         val onBackground: OnBackground,
         val onBrand: OnBrand,
@@ -795,7 +775,7 @@ data class OudsColorScheme internal constructor(
         val onSurface: OnSurface,
     ) {
 
-        data class OnBackground(
+        class OnBackground(
             val inverseHigh: OudsColorMode,
             val inverseLow: OudsColorMode,
             val primary: OudsColorMode,
@@ -803,52 +783,52 @@ data class OudsColorScheme internal constructor(
             val tertiary: OudsColorMode
         )
 
-        data class OnBrand(
+        class OnBrand(
             val primary: OudsColorMode,
             val secondary: OudsColorMode,
             val tertiary: OudsColorMode
         )
 
-        data class OnOverlay(
+        class OnOverlay(
             val dropdown: OudsColorMode,
             val modal: OudsColorMode,
             val tooltip: OudsColorMode
         )
 
-        data class OnStatus(
+        class OnStatus(
             val accent: Accent,
             val info: Info,
             val negative: Negative,
             val positive: Positive,
             val warning: Warning
         ) {
-            data class Accent(
+            class Accent(
                 val emphasized: OudsColorMode,
                 val muted: OudsColorMode
             )
 
-            data class Info(
+            class Info(
                 val emphasized: OudsColorMode,
                 val muted: OudsColorMode
             )
 
-            data class Negative(
+            class Negative(
                 val emphasized: OudsColorMode,
                 val muted: OudsColorMode
             )
 
-            data class Positive(
+            class Positive(
                 val emphasized: OudsColorMode,
                 val muted: OudsColorMode
             )
 
-            data class Warning(
+            class Warning(
                 val emphasized: OudsColorMode,
                 val muted: OudsColorMode
             )
         }
 
-        data class OnSurface(
+        class OnSurface(
             val inverseHigh: OudsColorMode,
             val inverseLow: OudsColorMode,
             val primary: OudsColorMode,
@@ -858,8 +838,8 @@ data class OudsColorScheme internal constructor(
     }
 }
 
-internal val OudsColorSemanticTokens.lightColorScheme: OudsColorScheme
-    get() = OudsColorScheme(
+internal fun OudsColorSemanticTokens.getLightColorScheme(deprecated: OudsDeprecatedColorSemanticTokens): OudsColorScheme {
+    return OudsColorScheme(
         action = with(actionColorTokens) {
             OudsColorScheme.Action(
                 disabled = actionDisabledLight,
@@ -984,12 +964,14 @@ internal val OudsColorSemanticTokens.lightColorScheme: OudsColorScheme
                 status = OudsColorScheme.Content.Status(
                     accent = contentStatusAccentLight,
                     info = contentStatusInfoLight,
-                    inverse = OudsColorScheme.Content.Status.Inverse(
-                        info = contentStatusInverseInfoLight,
-                        negative = contentStatusInverseNegativeLight,
-                        positive = contentStatusInversePositiveLight,
-                        warning = contentStatusInverseWarningLight,
-                    ),
+                    inverse = with(deprecated.content) {
+                        @Suppress("DEPRECATION") OudsColorScheme.Content.Status.Inverse(
+                            info = contentStatusInverseInfoLight,
+                            negative = contentStatusInverseNegativeLight,
+                            positive = contentStatusInversePositiveLight,
+                            warning = contentStatusInverseWarningLight,
+                        )
+                    },
                     negative = contentStatusNegativeLight,
                     positive = contentStatusPositiveLight,
                     warning = contentStatusWarningLight,
@@ -999,7 +981,7 @@ internal val OudsColorSemanticTokens.lightColorScheme: OudsColorScheme
         opacity = with(opacityColorTokens) {
             OudsColorScheme.Opacity(
                 transparent = opacityTransparentLight,
-                transparentInverse = opacityTransparentInverseLight,
+                transparentInverse = @Suppress("DEPRECATION") deprecated.opacity.opacityTransparentInverseLight,
                 lowest = opacityLowestLight,
                 lower = opacityLowerLight,
             )
@@ -1009,9 +991,10 @@ internal val OudsColorSemanticTokens.lightColorScheme: OudsColorScheme
                 backdrop = overlayBackdropLight,
                 dropdown = overlayDropdownLight,
                 drag = overlayDragLight,
-                floating = overlayFloatingLight,
+                floating = overlayStickyLight,
                 modal = overlayModalSheetLight,
                 modalSheet = overlayModalSheetLight,
+                sticky = overlayStickyLight,
                 tooltip = overlayTooltipLight
             )
         },
@@ -1104,9 +1087,10 @@ internal val OudsColorSemanticTokens.lightColorScheme: OudsColorScheme
             )
         }
     )
+}
 
-internal val OudsColorSemanticTokens.darkColorScheme: OudsColorScheme
-    get() = OudsColorScheme(
+internal fun OudsColorSemanticTokens.getDarkColorScheme(deprecated: OudsDeprecatedColorSemanticTokens): OudsColorScheme {
+    return OudsColorScheme(
         action = with(actionColorTokens) {
             OudsColorScheme.Action(
                 disabled = actionDisabledDark,
@@ -1231,12 +1215,14 @@ internal val OudsColorSemanticTokens.darkColorScheme: OudsColorScheme
                 status = OudsColorScheme.Content.Status(
                     accent = contentStatusAccentDark,
                     info = contentStatusInfoDark,
-                    inverse = OudsColorScheme.Content.Status.Inverse(
-                        info = contentStatusInverseInfoDark,
-                        negative = contentStatusInverseNegativeDark,
-                        positive = contentStatusInversePositiveDark,
-                        warning = contentStatusInverseWarningDark,
-                    ),
+                    inverse = with(deprecated.content) {
+                        @Suppress("DEPRECATION") OudsColorScheme.Content.Status.Inverse(
+                            info = contentStatusInverseInfoDark,
+                            negative = contentStatusInverseNegativeDark,
+                            positive = contentStatusInversePositiveDark,
+                            warning = contentStatusInverseWarningDark,
+                        )
+                    },
                     negative = contentStatusNegativeDark,
                     positive = contentStatusPositiveDark,
                     warning = contentStatusWarningDark,
@@ -1246,7 +1232,7 @@ internal val OudsColorSemanticTokens.darkColorScheme: OudsColorScheme
         opacity = with(opacityColorTokens) {
             OudsColorScheme.Opacity(
                 transparent = opacityTransparentDark,
-                transparentInverse = opacityTransparentInverseDark,
+                transparentInverse = @Suppress("DEPRECATION") deprecated.opacity.opacityTransparentInverseDark,
                 lowest = opacityLowestDark,
                 lower = opacityLowerDark,
             )
@@ -1256,9 +1242,10 @@ internal val OudsColorSemanticTokens.darkColorScheme: OudsColorScheme
                 backdrop = overlayBackdropDark,
                 dropdown = overlayDropdownDark,
                 drag = overlayDragDark,
-                floating = overlayFloatingDark,
+                floating = overlayStickyDark,
                 modal = overlayModalSheetDark,
                 modalSheet = overlayModalSheetDark,
+                sticky = overlayStickyDark,
                 tooltip = overlayTooltipDark,
             )
         },
@@ -1352,6 +1339,7 @@ internal val OudsColorSemanticTokens.darkColorScheme: OudsColorScheme
             )
         }
     )
+}
 
 // Always colors are the same in Light & Dark modes
 private val OudsColorSemanticTokens.alwaysColorScheme: OudsColorScheme.Always
@@ -1648,10 +1636,6 @@ private fun OudsColorScheme.fromToken(token: OudsColorKeyToken.Content): Color {
             OudsColorKeyToken.Content.OnStatus.Accent.Muted -> onStatus.accent.muted
             OudsColorKeyToken.Content.Status.Accent -> status.accent
             OudsColorKeyToken.Content.Status.Info -> status.info
-            OudsColorKeyToken.Content.Status.Inverse.Info -> status.inverse.info
-            OudsColorKeyToken.Content.Status.Inverse.Negative -> status.inverse.negative
-            OudsColorKeyToken.Content.Status.Inverse.Positive -> status.inverse.positive
-            OudsColorKeyToken.Content.Status.Inverse.Warning -> status.inverse.warning
             OudsColorKeyToken.Content.Status.Negative -> status.negative
             OudsColorKeyToken.Content.Status.Positive -> status.positive
             OudsColorKeyToken.Content.Status.Warning -> status.warning
@@ -1810,7 +1794,6 @@ private fun OudsColorScheme.fromToken(token: OudsColorKeyToken.Opacity): Color {
             OudsColorKeyToken.Opacity.Lower -> lower
             OudsColorKeyToken.Opacity.Lowest -> lowest
             OudsColorKeyToken.Opacity.Transparent -> transparent
-            OudsColorKeyToken.Opacity.TransparentInverse -> transparentInverse
         }
     }
 }
@@ -1822,8 +1805,8 @@ private fun OudsColorScheme.fromToken(token: OudsColorKeyToken.Overlay): Color {
             OudsColorKeyToken.Overlay.Backdrop -> backdrop
             OudsColorKeyToken.Overlay.Drag -> drag
             OudsColorKeyToken.Overlay.Dropdown -> dropdown
-            OudsColorKeyToken.Overlay.Floating -> floating
             OudsColorKeyToken.Overlay.ModalSheet -> modalSheet
+            OudsColorKeyToken.Overlay.Sticky -> sticky
             OudsColorKeyToken.Overlay.Tooltip -> tooltip
         }
     }
@@ -1930,4 +1913,5 @@ val OudsColorKeyToken.value: Color
         is OudsColorKeyToken.Repository -> OudsTheme.colorScheme.fromToken(this)
         is OudsColorKeyToken.Surface -> OudsTheme.colorScheme.fromToken(this)
         is OudsLightDarkColorKeyToken -> if (isOudsInDarkTheme()) dark.value else light.value
+        OudsColorKeyToken.Unspecified -> Color.Unspecified
     }

@@ -16,8 +16,8 @@
 package com.orange.ouds.theme.sosh.tokens.material
 
 import androidx.compose.ui.graphics.Color
-import com.orange.ouds.theme.tokens.material.OudsMaterialColorTokens
 import com.orange.ouds.theme.sosh.tokens.raw.SoshColorRawTokens
+import com.orange.ouds.theme.tokens.material.OudsMaterialColorTokens
 import com.orange.ouds.tokens.raw.OudsColorRawTokens
 
 internal data class SoshMaterialColorTokens(

@@ -29,6 +29,7 @@
 
     <!-- Change theme dialog -->
     <string name="app_themeDialog_label">Changer le thème</string>
+    <string name="app_themeDialog_whiteLabelExample_label">Exemple %s</string>
 
     <!-- Change theme settings dialog -->
     <string name="app_themeSettingsDialog_apply_label">Appliquer</string>
@@ -36,6 +37,7 @@
     <string name="app_themeSettingsDialog_label">Changer les réglages du thème</string>
     <string name="app_themeSettingsDialog_roundedCornerAlertMessages_label">Alert messages avec coins arrondis</string>
     <string name="app_themeSettingsDialog_roundedCornerButtons_label">Buttons avec coins arrondis</string>
+    <string name="app_themeSettingsDialog_roundedCornerCards_label">Cards avec coins arrondis</string>
     <string name="app_themeSettingsDialog_roundedCornerCardItems_label">Card items avec coins arrondis</string>
     <string name="app_themeSettingsDialog_roundedCornerProgressIndicators_label">Progress indicators avec coins arrondis</string>
     <string name="app_themeSettingsDialog_roundedCornerTextInputs_label">Text inputs avec coins arrondis</string>
@@ -46,7 +48,7 @@
     <string name="app_bottomBar_about_label">À propos</string>
 
     <!-- Tokens -->
-    <string name="app_tokens_common_viewCodeExample_label">Voir un example d\'utilisation</string>
+    <string name="app_tokens_common_viewCodeExample_label">Voir un exemple d\'utilisation</string>
 
     <!-- Tokens: border -->
     <string name="app_tokens_border_description_text">Les bordures servent à définir la couleur des traits dans les composants, ainsi que la couleur des lignes de séparation des composants tels que les tableaux.</string>
@@ -129,6 +131,13 @@
     <!-- Components: button -->
     <string name="app_components_button_description_text">Un Button (ou bouton) est un élément d\'interface utilisateur qui déclenche une action ou un événement, et sert à lancer des tâches ou à confirmer une action.</string>
 
+    <!-- Components: card -->
+    <string name="app_components_card_description_text">Une Card (ou carte) est un élément d\'interface qui s\'apparente à une surface et qui regroupe des informations connexes au sein d\'un même espace.</string>
+    <string name="app_components_card_card_description_text">Une Content card est un élément d\'interface graphique qui regroupe des informations connexes au sein d\'une surface unique, non interactive, pouvant elle-même contenir des éléments interactifs indépendants.</string>
+    <string name="app_components_card_actionCard_description_text">Une Action card est un élément d\'interface graphique qui regroupe des informations connexes au sein d\'une surface interactive et permet à l\'utilisateur d\'effectuer une action principale unique ou de naviguer vers une destination.</string>
+    <string name="app_components_card_contentExampleTagLabel_label">Nouveau</string>
+    <string name="app_components_card_contentExampleButtonLabel_label">Commander</string>
+
     <!-- Components: checkbox -->
     <string name="app_components_checkbox_description_text">Une Checkbox (ou case à cocher) est un élément d\'interface utilisateur qui permet de sélectionner plusieurs options parmi un ensemble de choix non exclusifs.</string>
     <string name="app_components_checkbox_checkbox_a11y">Description du contenu de la Checkbox %s</string>
@@ -157,6 +166,9 @@
     <string name="app_components_listItem_description_text">Un List item (ou élément de liste) est un élément construit horizontalement et utilisé pour afficher une entité d\'information au sein d\'une liste. Ces éléments sont empilés verticalement pour organiser les contenus associés et faciliter une lecture rapide ainsi que l\'interaction. Chaque élément peut contenir, selon le contexte, des composants tels qu\'une étiquette, un texte d\'accompagnement, des icônes ou des images.</string>
     <string name="app_components_listItem_icon_a11y">Description de l\'icône</string>
     <string name="app_components_listItem_image_a11y">Description de l\'image</string>
+    <string name="app_components_listItem_settingsAlertMessageLabel_label">Exemple de %1$s</string>
+    <string name="app_components_listItem_componentSettingsAlertMessageDescription_text">Veuillez consulter les paramètres spécifiques du composant pour connaître toutes les options de configuration.</string>
+    <string name="app_components_listItem_contentSettingsAlertMessageDescription_text">Utilisez "Content" pour du contenu personnalisé ne pouvant être représenté par aucun autre élément existant.\nCet élément offre de la flexibilité pour répondre à des besoins spécifiques liés aux produits, mais il doit être utilisé à titre d\'exception plutôt que comme solution par défaut.</string>
 
     <!-- Components: navigation bar -->
     <string name="app_components_navigationBar_description_text">Une Navigation bar (ou barre de navigation) permet d\'accéder aux principales destinations d\'une application grâce à 3 à 5 onglets permanents. Chaque destination est représentée par une icône et, éventuellement, par un libellé textuel.</string>
@@ -185,6 +197,9 @@
     <string name="app_components_radioButton_description_text">Un Radio button (ou bouton radio) est un élément d\'interface utilisateur qui permet de sélectionner une seule option parmi un ensemble de choix mutuellement exclusifs.</string>
     <string name="app_components_radioButton_radioButton_a11y">Description du contenu du bouton radio %s</string>
     <string name="app_components_radioButtonItem_annotatedErrorMessage_text"><![CDATA[Veuillez sélectionner <b>un moyen de contact</b> pour continuer.]]></string>
+
+    <!-- Components: skeleton -->
+    <string name="app_components_skeleton_description_text">Un Skeleton est un élément d\'interface utilisateur qui indique que le contenu est en cours de chargement.</string>
 
     <!-- Components: switch -->
     <string name="app_components_switch_description_text">Un Switch (ou interrupteur) est un élément d\'interface utilisateur qui permet de basculer entre deux états, généralement « Marche » et « Arrêt », et qui sert à activer ou désactiver des fonctionnalités, des options ou des paramètres.</string>

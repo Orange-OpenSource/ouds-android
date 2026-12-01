@@ -20,6 +20,7 @@ import com.orange.ouds.theme.tokens.components.OudsBarTokens
 import com.orange.ouds.theme.tokens.components.OudsBulletListTokens
 import com.orange.ouds.theme.tokens.components.OudsButtonMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsButtonTokens
+import com.orange.ouds.theme.tokens.components.OudsCardTokens
 import com.orange.ouds.theme.tokens.components.OudsCheckboxTokens
 import com.orange.ouds.theme.tokens.components.OudsChipTokens
 import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
@@ -33,13 +34,14 @@ import com.orange.ouds.theme.tokens.components.OudsPinCodeInputTokens
 import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorTokens
 import com.orange.ouds.theme.tokens.components.OudsRadioButtonTokens
+import com.orange.ouds.theme.tokens.components.OudsSkeletonTokens
 import com.orange.ouds.theme.tokens.components.OudsSwitchTokens
 import com.orange.ouds.theme.tokens.components.OudsTagTokens
 import com.orange.ouds.theme.tokens.components.OudsTextAreaTokens
 import com.orange.ouds.theme.tokens.components.OudsTextInputTokens
 import com.orange.ouds.theme.tokens.components.OudsTypographyTokens
 
-internal data class OrangeComponentsTokens(
+internal class OrangeComponentsTokens(
     override val accordion: OudsAccordionTokens = OrangeAccordionTokens(),
     override val alert: OudsAlertTokens = OrangeAlertTokens(),
     override val alertMessage: OudsAlertMessageTokens = OrangeAlertMessageTokens(),
@@ -48,6 +50,7 @@ internal data class OrangeComponentsTokens(
     override val bulletList: OudsBulletListTokens = OrangeBulletListTokens(),
     override val button: OudsButtonTokens = OrangeButtonTokens(),
     override val buttonMonochrome: OudsButtonMonoTokens = OrangeButtonMonoTokens(),
+    override val card: OudsCardTokens = OrangeCardTokens(),
     override val checkbox: OudsCheckboxTokens = OrangeCheckboxTokens(),
     override val chip: OudsChipTokens = OrangeChipTokens(),
     override val divider: OudsDividerTokens = OrangeDividerTokens(),
@@ -60,6 +63,7 @@ internal data class OrangeComponentsTokens(
     override val progressIndicator: OudsProgressIndicatorTokens = OrangeProgressIndicatorTokens(),
     override val progressIndicatorMonochrome: OudsProgressIndicatorMonoTokens = OrangeProgressIndicatorMonoTokens(),
     override val radioButton: OudsRadioButtonTokens = OrangeRadioButtonTokens(),
+    override val skeleton: OudsSkeletonTokens = OrangeSkeletonTokens(),
     override val switch: OudsSwitchTokens = OrangeSwitchTokens(),
     override val tag: OudsTagTokens = OrangeTagTokens(),
     override val textArea: OudsTextAreaTokens = OrangeTextAreaTokens(),

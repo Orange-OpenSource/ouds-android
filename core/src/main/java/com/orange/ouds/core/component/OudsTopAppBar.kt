@@ -10,6 +10,8 @@
  * Software description: Android library of reusable graphical components 
  */
 
+@file:OptIn(RestrictedOudsApi::class)
+
 package com.orange.ouds.core.component
 
 import androidx.compose.foundation.background
@@ -49,21 +51,22 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.orange.ouds.core.R
 import com.orange.ouds.core.component.content.OudsComponentContent
 import com.orange.ouds.core.component.content.OudsComponentIcon
 import com.orange.ouds.core.component.content.OudsPolymorphicComponentContent
 import com.orange.ouds.core.component.content.PolymorphicContent
-import com.orange.ouds.core.extensions.value
 import com.orange.ouds.core.theme.OudsTheme
-import com.orange.ouds.core.theme.value
 import com.orange.ouds.core.utilities.CheckerboardPainter
 import com.orange.ouds.core.utilities.OudsPreview
 import com.orange.ouds.core.utilities.OudsPreviewLightDark
 import com.orange.ouds.core.utilities.PreviewEnumEntries
 import com.orange.ouds.core.utilities.getPreviewTheme
 import com.orange.ouds.core.utilities.rememberRainbowHeartPainter
+import com.orange.ouds.foundation.RestrictedOudsApi
 import com.orange.ouds.foundation.utilities.BasicPreviewParameterProvider
 import com.orange.ouds.theme.OudsThemeContract
 
@@ -817,13 +820,17 @@ fun OudsLargeTopAppBar(
 private fun Title(title: String, topAppBarSize: OudsTopAppBarSize, centerAligned: Boolean) {
     Column(horizontalAlignment = if (centerAligned) Alignment.CenterHorizontally else Alignment.Start) {
         val maxLines = if (topAppBarSize == OudsTopAppBarSize.Small) 1 else Int.MAX_VALUE
+        val fontSize = if (topAppBarSize == OudsTopAppBarSize.Small) 18.sp else TextUnit.Unspecified
+        val lineHeight = if (topAppBarSize == OudsTopAppBarSize.Small) 22.sp else TextUnit.Unspecified
         Text(
             modifier = Modifier.semantics { heading() },
             text = title,
             maxLines = maxLines,
             overflow = TextOverflow.Ellipsis,
             color = OudsTheme.colorScheme.content.default,
-            fontFamily = OudsTheme.typography.fontFamily
+            fontFamily = OudsTheme.typography.fontFamily,
+            fontSize = fontSize,
+            lineHeight = lineHeight
         )
     }
 }
@@ -831,8 +838,8 @@ private fun Title(title: String, topAppBarSize: OudsTopAppBarSize, centerAligned
 @Composable
 private fun colors(background: OudsTopAppBarBackground): TopAppBarColors {
     val backgroundColor = when (background) {
-        OudsTopAppBarBackground.Opaque -> OudsTheme.componentsTokens.bar.colorBgOpaque.value
-        OudsTopAppBarBackground.Translucent -> OudsTheme.componentsTokens.bar.colorBgTranslucent.value
+        OudsTopAppBarBackground.Opaque -> OudsTheme.components.bar.color.background.opaque
+        OudsTopAppBarBackground.Translucent -> OudsTheme.components.bar.color.background.translucent
         OudsTopAppBarBackground.Transparent -> Color.Transparent
     }
     return TopAppBarDefaults.topAppBarColors(
@@ -968,7 +975,7 @@ sealed interface OudsTopAppBarAction : OudsPolymorphicComponentContent {
                 OudsButtonIconBadge(
                     contentDescription = badge.contentDescription,
                     count = badge.count,
-                    borderColor = OudsTheme.componentsTokens.bar.colorBorderBadge.value
+                    borderColor = OudsTheme.components.bar.color.border.badge
                 )
             }
 
@@ -1128,7 +1135,7 @@ sealed interface OudsTopAppBarAction : OudsPolymorphicComponentContent {
  * @property contentDescription Content description of the badge, needed for accessibility support (vocalized by Talkback).
  * @property count Optional number displayed in the badge. If not null, the badge has an [OudsBadgeSize.Medium] size. Otherwise, it has an [OudsBadgeSize.ExtraSmall] size.
  */
-data class OudsTopAppBarActionBadge(val contentDescription: String, val count: Int? = null)
+class OudsTopAppBarActionBadge(val contentDescription: String, val count: Int? = null)
 
 private enum class OudsTopAppBarSize {
 

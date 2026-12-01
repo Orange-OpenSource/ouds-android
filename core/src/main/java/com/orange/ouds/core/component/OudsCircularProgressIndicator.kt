@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -86,15 +86,16 @@ import kotlin.math.PI
  * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorDeterminateSample
  * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorDeterminateWithHelperTextSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsCircularProgressIndicator(
     progress: () -> Float,
     modifier: Modifier = Modifier,
     status: OudsProgressIndicatorStatus = OudsProgressIndicatorDefaults.Status,
     track: Boolean = true,
-    gapSize: OudsProgressIndicatorGapSize = OudsProgressIndicatorGapSize.Default,
-    helperText: OudsDeterminateCircularProgressIndicatorHelperText? = null,
-    indicatorSize: Dp = OudsProgressIndicatorDefaults.CircularSize
+    @IntroducedAt("2.0.0") gapSize: OudsProgressIndicatorGapSize = OudsProgressIndicatorGapSize.Default,
+    @IntroducedAt("2.2.0") helperText: OudsDeterminateCircularProgressIndicatorHelperText? = null,
+    @IntroducedAt("2.2.0") indicatorSize: Dp = OudsProgressIndicatorDefaults.CircularSize
 ) {
     OudsCircularProgressIndicator(
         nullableProgress = progress,
@@ -104,101 +105,6 @@ fun OudsCircularProgressIndicator(
         gapSize = gapSize,
         helperText = helperText,
         indicatorSize = indicatorSize
-    )
-}
-
-/**
- * A Circular Progress Indicator shows the progress of a task using a circle. Useful when you need more visual focus or when space is limited.
- *
- * This version of the circular progress indicator is **determinate**. Use the other signature for an indeterminate progress.
- *
- * The component automatically scales all dimensions (stroke width, gap size) proportionally based on its effective size
- * (after applying the modifier). A scale factor is calculated by dividing the actual size by the default size from tokens,
- * then this scale is applied to all dimensions to maintain consistent proportions.
- *
- * > Design guidelines: [unified-design-system.orange.com](https://r.orange.fr/r/S-ouds-doc-circular-progress-indicator)
- *
- * > Design name: Circular Progress Indicator
- *
- * > Design version: 1.2.0
- *
- * @param progress The progress of this indicator, where 0.0 represents no progress and 1.0 represents full progress. Values outside of this range are coerced
- *   into the range.
- * @param modifier The [Modifier] to be applied to this circular progress indicator.
- * @param status The status of the progress indicator. Its color is based on this status. See [OudsProgressIndicatorStatus] for allowed values.
- * @param track Whether the track is displayed or not.
- *   Use `true` when the indicator is shown on its own and needs a clear structure. The track helps define the full range of progress and makes the value
- *   easier to read (for determinate variant).
- *   Use `false` when the indicator is embedded inside another component (e.g. button, tag, toast). Also use it when a more minimal and lightweight
- *   appearance is needed.
- * @param gapSize The size of the gap between the progress indicator and the track.
- *
- * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorDeterminateSample
- */
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsCircularProgressIndicator(
-    progress: () -> Float,
-    modifier: Modifier = Modifier,
-    status: OudsProgressIndicatorStatus = OudsProgressIndicatorDefaults.Status,
-    track: Boolean = true,
-    gapSize: OudsProgressIndicatorGapSize = OudsProgressIndicatorGapSize.Default
-) {
-    OudsCircularProgressIndicator(
-        progress = progress,
-        modifier = modifier,
-        status = status,
-        track = track,
-        gapSize = gapSize
-    )
-}
-
-/**
- * A Circular Progress Indicator shows the progress of a task using a circle. Useful when you need more visual focus or when space is limited.
- *
- * This version of the circular progress indicator is **determinate**. Use the other signature for an indeterminate progress.
- *
- * The component automatically scales all dimensions (stroke width, gap size) proportionally based on its effective size
- * (after applying the modifier). A scale factor is calculated by dividing the actual size by the default size from tokens,
- * then this scale is applied to all dimensions to maintain consistent proportions.
- *
- * > Design guidelines: [unified-design-system.orange.com](https://r.orange.fr/r/S-ouds-doc-circular-progress-indicator)
- *
- * > Design name: Circular Progress Indicator
- *
- * > Design version: 1.2.0
- *
- * @param progress The progress of this indicator, where 0.0 represents no progress and 1.0 represents full progress. Values outside of this range are coerced
- *   into the range.
- * @param modifier The [Modifier] to be applied to this circular progress indicator.
- * @param status The status of the progress indicator. Its color is based on this status. See [OudsProgressIndicatorStatus] for allowed values.
- * @param track Whether the track is displayed or not.
- *   Use `true` when the indicator is shown on its own and needs a clear structure. The track helps define the full range of progress and makes the value
- *   easier to read (for determinate variant).
- *   Use `false` when the indicator is embedded inside another component (e.g. button, tag, toast). Also use it when a more minimal and lightweight
- *   appearance is needed.
- *
- * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorDeterminateSample
- */
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsCircularProgressIndicator(
-    progress: () -> Float,
-    modifier: Modifier = Modifier,
-    status: OudsProgressIndicatorStatus = OudsProgressIndicatorDefaults.Status,
-    track: Boolean = true
-) {
-    OudsCircularProgressIndicator(
-        progress = progress,
-        modifier = modifier,
-        status = status,
-        track = track
     )
 }
 
@@ -232,14 +138,15 @@ fun OudsCircularProgressIndicator(
  * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorIndeterminateSample
  * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorIndeterminateWithHelperTextSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsCircularProgressIndicator(
     modifier: Modifier = Modifier,
     status: OudsProgressIndicatorStatus = OudsProgressIndicatorDefaults.Status,
     track: Boolean = true,
-    gapSize: OudsProgressIndicatorGapSize = OudsProgressIndicatorDefaults.GapSize,
-    helperText: String? = null,
-    indicatorSize: Dp = OudsProgressIndicatorDefaults.CircularSize
+    @IntroducedAt("2.0.0") gapSize: OudsProgressIndicatorGapSize = OudsProgressIndicatorDefaults.GapSize,
+    @IntroducedAt("2.2.0") helperText: String? = null,
+    @IntroducedAt("2.2.0") indicatorSize: Dp = OudsProgressIndicatorDefaults.CircularSize
 ) {
     OudsCircularProgressIndicator(
         nullableProgress = null,
@@ -252,94 +159,6 @@ fun OudsCircularProgressIndicator(
     )
 }
 
-/**
- * A Circular Progress Indicator shows the progress of a task using a circle. Useful when you need more visual focus or when space is limited.
- *
- * This version of the circular progress indicator is **indeterminate**. Use the other signature for a determinate progress.
- *
- * The component automatically scales all dimensions (stroke width, gap size) proportionally based on its effective size
- * (after applying the modifier). A scale factor is calculated by dividing the actual size by the default size from tokens,
- * then this scale is applied to all dimensions to maintain consistent proportions.
- *
- * > Design guidelines: [unified-design-system.orange.com](https://r.orange.fr/r/S-ouds-doc-circular-progress-indicator)
- *
- * > Design name: Circular Progress Indicator
- *
- * > Design version: 1.2.0
- *
- * @param modifier The [Modifier] to be applied to this circular progress indicator.
- * @param status The status of the progress indicator. Its color is based on this status. See [OudsProgressIndicatorStatus] for allowed values.
- * @param track Whether the track is displayed or not.
- *   Use `true` when the indicator is shown on its own and needs a clear structure. The track helps define the full range of progress and makes the value
- *   easier to read (for determinate variant).
- *   Use `false` when the indicator is embedded inside another component (e.g. button, tag, toast). Also use it when a more minimal and lightweight
- *   appearance is needed.
- * @param gapSize The size of the gap between the progress indicator and the track.
- *
- * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorIndeterminateSample
- */
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsCircularProgressIndicator(
-    modifier: Modifier = Modifier,
-    status: OudsProgressIndicatorStatus = OudsProgressIndicatorDefaults.Status,
-    track: Boolean = true,
-    gapSize: OudsProgressIndicatorGapSize = OudsProgressIndicatorDefaults.GapSize
-) {
-    OudsCircularProgressIndicator(
-        modifier = modifier,
-        status = status,
-        track = track,
-        gapSize = gapSize
-    )
-}
-
-/**
- * A Circular Progress Indicator shows the progress of a task using a circle. Useful when you need more visual focus or when space is limited.
- *
- * This version of the circular progress indicator is **indeterminate**. Use the other signature for a determinate progress.
- *
- * The component automatically scales all dimensions (stroke width, gap size) proportionally based on its effective size
- * (after applying the modifier). A scale factor is calculated by dividing the actual size by the default size from tokens,
- * then this scale is applied to all dimensions to maintain consistent proportions.
- *
- * > Design guidelines: [unified-design-system.orange.com](https://r.orange.fr/r/S-ouds-doc-circular-progress-indicator)
- *
- * > Design name: Circular Progress Indicator
- *
- * > Design version: 1.2.0
- *
- * @param modifier The [Modifier] to be applied to this circular progress indicator.
- * @param status The status of the progress indicator. Its color is based on this status. See [OudsProgressIndicatorStatus] for allowed values.
- * @param track Whether the track is displayed or not.
- *   Use `true` when the indicator is shown on its own and needs a clear structure. The track helps define the full range of progress and makes the value
- *   easier to read (for determinate variant).
- *   Use `false` when the indicator is embedded inside another component (e.g. button, tag, toast). Also use it when a more minimal and lightweight
- *   appearance is needed.
- *
- * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorIndeterminateSample
- */
-@Deprecated(
-    "Maintained for binary compatibility. Use overload with additional parameters.",
-    level = DeprecationLevel.HIDDEN
-)
-@Composable
-fun OudsCircularProgressIndicator(
-    modifier: Modifier = Modifier,
-    status: OudsProgressIndicatorStatus = OudsProgressIndicatorDefaults.Status,
-    track: Boolean = true
-) {
-    OudsCircularProgressIndicator(
-        modifier = modifier,
-        status = status,
-        track = track
-    )
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun OudsCircularProgressIndicator(
     nullableProgress: (() -> Float)?,
@@ -353,7 +172,7 @@ internal fun OudsCircularProgressIndicator(
 ) {
     with(OudsTheme.components.progressIndicator) {
         Column(
-            modifier = modifier,
+            modifier = modifier.progressIndicatorSemantics(nullableProgress, helperText?.label),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(space.paddingBlock, alignment = Alignment.CenterVertically)
         ) {
@@ -373,7 +192,9 @@ internal fun OudsCircularProgressIndicator(
                 val strokeCap = if (borderRadius > 0.dp) StrokeCap.Round else StrokeCap.Butt
                 val circularProgressIndicatorColor = color.orElse { progressIndicatorColor(status = status) }
                 val trackColor = progressIndicatorTrackColor(track = track)
-                val progressIndicatorModifier = Modifier.size(maxWidth, maxHeight)
+                val progressIndicatorModifier = Modifier
+                    .size(maxWidth, maxHeight)
+                    .clearAndSetSemantics {}
 
                 if (nullableProgress != null || LocalInspectionMode.current) {
                     CircularProgressIndicator(
@@ -397,7 +218,10 @@ internal fun OudsCircularProgressIndicator(
                 }
             }
 
-            helperText?.Content(extraParameters = OudsCircularProgressIndicatorHelperText.ExtraParameters(nullableProgress))
+            helperText?.Content(
+                modifier = Modifier.clearAndSetSemantics {},
+                extraParameters = OudsCircularProgressIndicatorHelperText.ExtraParameters(nullableProgress)
+            )
         }
     }
 }
@@ -426,8 +250,7 @@ open class OudsCircularProgressIndicatorHelperText internal constructor(
     val label: String?
 ) : OudsComponentContent<OudsCircularProgressIndicatorHelperText.ExtraParameters>(ExtraParameters::class.java) {
 
-    @ConsistentCopyVisibility
-    data class ExtraParameters internal constructor(
+    class ExtraParameters internal constructor(
         internal val progress: (() -> Float)?
     ) : OudsComponentContent.ExtraParameters()
 

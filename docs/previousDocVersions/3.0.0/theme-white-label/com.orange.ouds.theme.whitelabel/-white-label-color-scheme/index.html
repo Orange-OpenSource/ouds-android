@@ -1,0 +1,459 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>WhiteLabelColorScheme</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script>
+<link href="../../../images/logo-icon.svg">
+<link href="../../../images/banner.png">
+<link href="../../../styles/orange-style.css" rel="Stylesheet"></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    OUDS Android
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+<dokka-template-command data="{&quot;@class&quot;:&quot;org.jetbrains.dokka.base.templating.ReplaceVersionsCommand&quot;,&quot;location&quot;:&quot;com.orange.ouds.theme.whitelabel/-white-label-color-scheme/index.html&quot;}"><div class="dropdown versions-dropdown" data-role="dropdown">
+  <div class="button button_dropdown versions-dropdown-button" role="combobox" data-role="dropdown-toggle" aria-controls="versions-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Select version" tabindex="0" title="3.0.0"><span class="versions-dropdown-button-text">3.0.0</span></div>
+  <div class="dropdown--list dropdown--list_positioned_left versions-dropdown-data" role="listbox" data-role="dropdown-listbox" aria-label="Versions" id="versions-listbox">
+    <div class="dropdown--header" data-remove-style="true" style="display: none"><span>Select version</span><button class="button" data-role="dropdown-toggle" aria-label="Close versions selection"><i class="ui-kit-icon ui-kit-icon_cross"></i></button></div>
+<a href="index.html" class="dropdown--option dropdown--option_active dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="3.0.0"><span class="dropdown--option-icon dropdown--option-icon_selected"></span><span class="dropdown--option-text">3.0.0</span></a><a href="../../../not-found-version.html?v=2.3.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="2.3.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">2.3.0</span></a><a href="../../../not-found-version.html?v=2.2.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="2.2.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">2.2.0</span></a><a href="../../../not-found-version.html?v=2.1.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="2.1.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">2.1.0</span></a><a href="../../../not-found-version.html?v=2.0.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="2.0.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">2.0.0</span></a><a href="../../../not-found-version.html?v=1.7.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="1.7.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">1.7.0</span></a><a href="../../../not-found-version.html?v=1.6.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="1.6.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">1.6.0</span></a><a href="../../../not-found-version.html?v=1.5.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="1.5.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">1.5.0</span></a><a href="../../../not-found-version.html?v=1.4.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="1.4.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">1.4.0</span></a><a href="../../../not-found-version.html?v=1.3.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="1.3.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">1.3.0</span></a><a href="../../../not-found-version.html?v=1.2.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="1.2.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">1.2.0</span></a><a href="../../../not-found-version.html?v=1.1.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="1.1.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">1.1.0</span></a><a href="../../../not-found-version.html?v=1.0.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="1.0.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">1.0.0</span></a><a href="../../../not-found-version.html?v=0.4.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.4.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.4.0</span></a><a href="../../../not-found-version.html?v=0.3.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.3.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.3.0</span></a><a href="../../../not-found-version.html?v=0.2.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.2.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.2.0</span></a><a href="../../../not-found-version.html?v=0.1.0" class="dropdown--option dropdown--option-link" style="display: block; padding: 5px; color: #fff" data-remove-style="true" role="option" title="0.1.0"><span class="dropdown--option-icon"></span><span class="dropdown--option-text">0.1.0</span></a></div>
+  <div class="dropdown--overlay"></div>
+</div>
+</dokka-template-command>        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":theme-white-label/release">release</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":theme-white-label/release" data-filter=":theme-white-label/release">
+                                <span class="checkbox--icon"></span>
+                                release
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    OUDS Android
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="theme-white-label::com.orange.ouds.theme.whitelabel/WhiteLabelColorScheme///PointingToDeclaration//-127043074">
+  <div class="breadcrumbs"><a href="../../index.html">theme-white-label</a><span class="delimiter">/</span><a href="../index.html">com.orange.ouds.theme.whitelabel</a><span class="delimiter">/</span><span class="current">WhiteLabelColorScheme</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>White</span><wbr><span>Label</span><wbr><span>Color</span><wbr><span><span>Scheme</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">WhiteLabelColorScheme</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>action<span class="token operator">: </span><a href="-action/index.html">WhiteLabelColorScheme.Action</a><span class="token operator"> = </span>Action()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>ai<span class="token operator">: </span><a href="-ai/index.html">WhiteLabelColorScheme.Ai</a><span class="token operator"> = </span>Ai()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>always<span class="token operator">: </span><a href="-always/index.html">WhiteLabelColorScheme.Always</a><span class="token operator"> = </span>Always()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>background<span class="token operator">: </span><a href="-background/index.html">WhiteLabelColorScheme.Background</a><span class="token operator"> = </span>Background()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>border<span class="token operator">: </span><a href="-border/index.html">WhiteLabelColorScheme.Border</a><span class="token operator"> = </span>Border()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>content<span class="token operator">: </span><a href="-content/index.html">WhiteLabelColorScheme.Content</a><span class="token operator"> = </span>Content()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>opacity<span class="token operator">: </span><a href="-opacity/index.html">WhiteLabelColorScheme.Opacity</a><span class="token operator"> = </span>Opacity()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>overlay<span class="token operator">: </span><a href="-overlay/index.html">WhiteLabelColorScheme.Overlay</a><span class="token operator"> = </span>Overlay()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>repository<span class="token operator">: </span><a href="-repository/index.html">WhiteLabelColorScheme.Repository</a><span class="token operator"> = </span>Repository()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>surface<span class="token operator">: </span><a href="-surface/index.html">WhiteLabelColorScheme.Surface</a><span class="token operator"> = </span>Surface()</span></span><span class="token punctuation">)</span></div><p class="paragraph">Customizable color scheme for White Label theme.</p><p class="paragraph">This class allows customization of semantic colors used throughout OUDS components. Any unspecified color (set to <code class="lang-kotlin">OudsLightDarkColor.Unspecified</code> or <code class="lang-kotlin">Color.Unspecified</code>) will automatically fall back to the corresponding WireframeTheme color.</p><h2 class="">Color Categories</h2><p class="paragraph">The color scheme is organized into these categories:</p><ul><li><p class="paragraph"><code class="lang-kotlin">action</code> - Interactive states (enabled, hover, pressed, focus, loading, disabled, selected)</p></li><li><p class="paragraph"><code class="lang-kotlin">ai</code> - AI-specific feature colors</p></li><li><p class="paragraph"><code class="lang-kotlin">always</code> - Theme-invariant colors (black, white, onBlack, onWhite)</p></li><li><p class="paragraph"><code class="lang-kotlin">background</code> - Background surfaces (primary, secondary, tertiary, inverse)</p></li><li><p class="paragraph"><code class="lang-kotlin">border</code> - Borders and outlines (default, emphasized, brand, status, focus)</p></li><li><p class="paragraph"><code class="lang-kotlin">content</code> - Text and icons (default, muted, brand, status, onAction, onBrand, onStatus)</p></li><li><p class="paragraph"><code class="lang-kotlin">opacity</code> - Transparent overlays</p></li><li><p class="paragraph"><code class="lang-kotlin">overlay</code> - Overlay surfaces (backdrop, dropdown, tooltip, modal, floating)</p></li><li><p class="paragraph"><code class="lang-kotlin">repository</code> - Raw color repository for building custom semantic tokens</p></li><li><p class="paragraph"><code class="lang-kotlin">surface</code> - Container surfaces (brand, status)</p></li></ul><h2 class="">Usage Example</h2><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val customColorScheme = WhiteLabelColorScheme(<br>    action = WhiteLabelColorScheme.Action(<br>        enabled = OudsLightDarkColor(Color(0xFF1B5E20), Color(0xFF81C784)),<br>        pressed = OudsLightDarkColor(Color(0xFF0D3D11), Color(0xFFC8E6C9)),<br>        hover = OudsLightDarkColor(Color(0xFF2E7D32), Color(0xFF66BB6A))<br>    ),<br>    content = WhiteLabelColorScheme.Content(<br>        brandPrimary = OudsLightDarkColor(Color(0xFF1B5E20), Color(0xFF81C784)),<br>        onBrand = WhiteLabelColorScheme.Content.OnBrand(<br>            primary = OudsLightDarkColor(Color.White, Color.Black)<br>        )<br>    ),<br>    surface = WhiteLabelColorScheme.Surface(<br>        brand = WhiteLabelColorScheme.Surface.Brand(<br>            primary = OudsLightDarkColor(Color(0xFF1B5E20), Color(0xFF81C784))<br>        )<br>    )<br>)<br><br>OudsTheme(theme = WhiteLabelTheme(colorScheme = customColorScheme)) {<br>    // Your branded app UI<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>action</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Action colors for interactive states.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>ai</span></span></u></div></span></div><div><div class="title"><p class="paragraph">AI-specific feature colors.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>always</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Colors that remain constant regardless of theme mode.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>background</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Background colors for surfaces.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>border</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Border and outline colors.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>content</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Content colors for text and icons.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>opacity</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Opacity and transparency colors.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>overlay</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Overlay surface colors.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>repository</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Raw color repository.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>surface</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Surface colors for containers.</p></div></div></div></div></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-1337840432%2FConstructors%2F-127043074" anchor-label="WhiteLabelColorScheme" id="-1337840432%2FConstructors%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-white-label-color-scheme.html"><span>White</span><wbr><span>Label</span><wbr><span>Color</span><wbr><span><span>Scheme</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1337840432%2FConstructors%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">action<span class="token operator">: </span><a href="-action/index.html">WhiteLabelColorScheme.Action</a><span class="token operator"> = </span>Action()<span class="token punctuation">, </span></span><span class="parameter ">ai<span class="token operator">: </span><a href="-ai/index.html">WhiteLabelColorScheme.Ai</a><span class="token operator"> = </span>Ai()<span class="token punctuation">, </span></span><span class="parameter ">always<span class="token operator">: </span><a href="-always/index.html">WhiteLabelColorScheme.Always</a><span class="token operator"> = </span>Always()<span class="token punctuation">, </span></span><span class="parameter ">background<span class="token operator">: </span><a href="-background/index.html">WhiteLabelColorScheme.Background</a><span class="token operator"> = </span>Background()<span class="token punctuation">, </span></span><span class="parameter ">border<span class="token operator">: </span><a href="-border/index.html">WhiteLabelColorScheme.Border</a><span class="token operator"> = </span>Border()<span class="token punctuation">, </span></span><span class="parameter ">content<span class="token operator">: </span><a href="-content/index.html">WhiteLabelColorScheme.Content</a><span class="token operator"> = </span>Content()<span class="token punctuation">, </span></span><span class="parameter ">opacity<span class="token operator">: </span><a href="-opacity/index.html">WhiteLabelColorScheme.Opacity</a><span class="token operator"> = </span>Opacity()<span class="token punctuation">, </span></span><span class="parameter ">overlay<span class="token operator">: </span><a href="-overlay/index.html">WhiteLabelColorScheme.Overlay</a><span class="token operator"> = </span>Overlay()<span class="token punctuation">, </span></span><span class="parameter ">repository<span class="token operator">: </span><a href="-repository/index.html">WhiteLabelColorScheme.Repository</a><span class="token operator"> = </span>Repository()<span class="token punctuation">, </span></span><span class="parameter ">surface<span class="token operator">: </span><a href="-surface/index.html">WhiteLabelColorScheme.Surface</a><span class="token operator"> = </span>Surface()</span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-490512911%2FClasslikes%2F-127043074" anchor-label="Action" id="-490512911%2FClasslikes%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-action/index.html"><span><span>Action</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-490512911%2FClasslikes%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-action/index.html">Action</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>disabled<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>enabled<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focus<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>highlighted<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>hover<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>loading<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>negative<span class="token operator">: </span><a href="-action/-negative/index.html">WhiteLabelColorScheme.Action.Negative</a><span class="token operator"> = </span>Negative()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>pressed<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>readOnly<span class="token operator">: </span><a href="-action/-read-only/index.html">WhiteLabelColorScheme.Action.ReadOnly</a><span class="token operator"> = </span>ReadOnly()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>selected<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>support<span class="token operator">: </span><a href="-action/-support/index.html">WhiteLabelColorScheme.Action.Support</a><span class="token operator"> = </span>Support()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>visited<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Action colors for interactive states like buttons, links, and selections.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1234636607%2FClasslikes%2F-127043074" anchor-label="Ai" id="1234636607%2FClasslikes%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-ai/index.html"><span><span>Ai</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1234636607%2FClasslikes%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-ai/index.html">Ai</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>primary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>secondary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>tertiary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>quaternary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">AI-specific feature colors for AI-powered components.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="614867000%2FClasslikes%2F-127043074" anchor-label="Always" id="614867000%2FClasslikes%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-always/index.html"><span><span>Always</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="614867000%2FClasslikes%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-always/index.html">Always</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>black<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>onBlack<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>onWhite<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>white<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Colors that remain constant regardless of theme mode.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1955446023%2FClasslikes%2F-127043074" anchor-label="Background" id="-1955446023%2FClasslikes%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-background/index.html"><span><span>Background</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1955446023%2FClasslikes%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-background/index.html">Background</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>inverseHigh<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>inverseLow<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>primary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>secondary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>tertiary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Background colors for surfaces at different elevations.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1018566469%2FClasslikes%2F-127043074" anchor-label="Border" id="-1018566469%2FClasslikes%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-border/index.html"><span><span>Border</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1018566469%2FClasslikes%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-border/index.html">Border</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>brandPrimary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>brandSecondary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>brandTertiary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>default<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>emphasized<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focus<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focusInset<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>minimal<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>muted<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>onBrand<span class="token operator">: </span><a href="-border/-on-brand/index.html">WhiteLabelColorScheme.Border.OnBrand</a><span class="token operator"> = </span>OnBrand()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>status<span class="token operator">: </span><a href="-border/-status/index.html">WhiteLabelColorScheme.Border.Status</a><span class="token operator"> = </span>Status()</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Border and outline colors for component edges and focus indicators.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-668052126%2FClasslikes%2F-127043074" anchor-label="Content" id="-668052126%2FClasslikes%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-content/index.html"><span><span>Content</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-668052126%2FClasslikes%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-content/index.html">Content</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>brandPrimary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>brandSecondary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>brandTertiary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>default<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>disabled<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>inverse<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>muted<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>onAction<span class="token operator">: </span><a href="-content/-on-action/index.html">WhiteLabelColorScheme.Content.OnAction</a><span class="token operator"> = </span>OnAction()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>onBrand<span class="token operator">: </span><a href="-content/-on-brand/index.html">WhiteLabelColorScheme.Content.OnBrand</a><span class="token operator"> = </span>OnBrand()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>onStatus<span class="token operator">: </span><a href="-content/-on-status/index.html">WhiteLabelColorScheme.Content.OnStatus</a><span class="token operator"> = </span>OnStatus()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>status<span class="token operator">: </span><a href="-content/-status/index.html">WhiteLabelColorScheme.Content.Status</a><span class="token operator"> = </span>Status()</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Content colors for text, icons, and graphical elements.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1397728752%2FClasslikes%2F-127043074" anchor-label="Opacity" id="-1397728752%2FClasslikes%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-opacity/index.html"><span><span>Opacity</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1397728752%2FClasslikes%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-opacity/index.html">Opacity</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>transparent<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>lowest<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>lower<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Opacity and transparency colors for overlays and scrim effects.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="703919467%2FClasslikes%2F-127043074" anchor-label="Overlay" id="703919467%2FClasslikes%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-overlay/index.html"><span><span>Overlay</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="703919467%2FClasslikes%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-overlay/index.html">Overlay</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>backdrop<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>dropdown<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>drag<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>modalSheet<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>sticky<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>tooltip<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Overlay surface colors for elevated UI elements.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1664379811%2FClasslikes%2F-127043074" anchor-label="Repository" id="-1664379811%2FClasslikes%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-repository/index.html"><span><span>Repository</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1664379811%2FClasslikes%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-repository/index.html">Repository</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>accent<span class="token operator">: </span><a href="-repository/-accent/index.html">WhiteLabelColorScheme.Repository.Accent</a><span class="token operator"> = </span>Accent()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>info<span class="token operator">: </span><a href="-repository/-info/index.html">WhiteLabelColorScheme.Repository.Info</a><span class="token operator"> = </span>Info()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>negative<span class="token operator">: </span><a href="-repository/-negative/index.html">WhiteLabelColorScheme.Repository.Negative</a><span class="token operator"> = </span>Negative()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>neutral<span class="token operator">: </span><a href="-repository/-neutral/index.html">WhiteLabelColorScheme.Repository.Neutral</a><span class="token operator"> = </span>Neutral()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>opacity<span class="token operator">: </span><a href="-repository/-opacity/index.html">WhiteLabelColorScheme.Repository.Opacity</a><span class="token operator"> = </span>Opacity()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>positive<span class="token operator">: </span><a href="-repository/-positive/index.html">WhiteLabelColorScheme.Repository.Positive</a><span class="token operator"> = </span>Positive()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>primary<span class="token operator">: </span><a href="-repository/-primary/index.html">WhiteLabelColorScheme.Repository.Primary</a><span class="token operator"> = </span>Primary()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>secondary<span class="token operator">: </span><a href="-repository/-secondary/index.html">WhiteLabelColorScheme.Repository.Secondary</a><span class="token operator"> = </span>Secondary()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>tertiary<span class="token operator">: </span><a href="-repository/-tertiary/index.html">WhiteLabelColorScheme.Repository.Tertiary</a><span class="token operator"> = </span>Tertiary()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>warning<span class="token operator">: </span><a href="-repository/-warning/index.html">WhiteLabelColorScheme.Repository.Warning</a><span class="token operator"> = </span>Warning()</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Raw color repository providing foundational color values.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1132429230%2FClasslikes%2F-127043074" anchor-label="Surface" id="1132429230%2FClasslikes%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-surface/index.html"><span><span>Surface</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1132429230%2FClasslikes%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="-surface/index.html">Surface</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>brand<span class="token operator">: </span><a href="-surface/-brand/index.html">WhiteLabelColorScheme.Surface.Brand</a><span class="token operator"> = </span>Brand()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>inverseHigh<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>inverseLow<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>primary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>secondary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>status<span class="token operator">: </span><a href="-surface/-status/index.html">WhiteLabelColorScheme.Surface.Status</a><span class="token operator"> = </span>Status()<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>tertiary<span class="token operator">: </span><span data-unresolved-link="com.orange.ouds.theme.tokens.components/OudsLightDarkColor///PointingToDeclaration/">OudsLightDarkColor</span><span class="token operator"> = </span>OudsLightDarkColor.Unspecified</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Surface colors for containers and backgrounds.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="939127676%2FProperties%2F-127043074" anchor-label="action" id="939127676%2FProperties%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="action.html"><span><span>action</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="939127676%2FProperties%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="action.html">action</a><span class="token operator">: </span><a href="-action/index.html">WhiteLabelColorScheme.Action</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1804108726%2FProperties%2F-127043074" anchor-label="ai" id="-1804108726%2FProperties%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="ai.html"><span><span>ai</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1804108726%2FProperties%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="ai.html">ai</a><span class="token operator">: </span><a href="-ai/index.html">WhiteLabelColorScheme.Ai</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2044507587%2FProperties%2F-127043074" anchor-label="always" id="2044507587%2FProperties%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="always.html"><span><span>always</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2044507587%2FProperties%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="always.html">always</a><span class="token operator">: </span><a href="-always/index.html">WhiteLabelColorScheme.Always</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="179749124%2FProperties%2F-127043074" anchor-label="background" id="179749124%2FProperties%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="background.html"><span><span>background</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="179749124%2FProperties%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="background.html">background</a><span class="token operator">: </span><a href="-background/index.html">WhiteLabelColorScheme.Background</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="411074118%2FProperties%2F-127043074" anchor-label="border" id="411074118%2FProperties%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="border.html"><span><span>border</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="411074118%2FProperties%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="border.html">border</a><span class="token operator">: </span><a href="-border/index.html">WhiteLabelColorScheme.Border</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1946461489%2FProperties%2F-127043074" anchor-label="content" id="-1946461489%2FProperties%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="content.html"><span><span>content</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1946461489%2FProperties%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="content.html">content</a><span class="token operator">: </span><a href="-content/index.html">WhiteLabelColorScheme.Content</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1618829181%2FProperties%2F-127043074" anchor-label="opacity" id="1618829181%2FProperties%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="opacity.html"><span><span>opacity</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1618829181%2FProperties%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="opacity.html">opacity</a><span class="token operator">: </span><a href="-opacity/index.html">WhiteLabelColorScheme.Opacity</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-574489896%2FProperties%2F-127043074" anchor-label="overlay" id="-574489896%2FProperties%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="overlay.html"><span><span>overlay</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-574489896%2FProperties%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="overlay.html">overlay</a><span class="token operator">: </span><a href="-overlay/index.html">WhiteLabelColorScheme.Overlay</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="470815336%2FProperties%2F-127043074" anchor-label="repository" id="470815336%2FProperties%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="repository.html"><span><span>repository</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="470815336%2FProperties%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="repository.html">repository</a><span class="token operator">: </span><a href="-repository/index.html">WhiteLabelColorScheme.Repository</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-145980133%2FProperties%2F-127043074" anchor-label="surface" id="-145980133%2FProperties%2F-127043074" data-filterable-set=":theme-white-label/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":theme-white-label/release" data-filterable-set=":theme-white-label/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="surface.html"><span><span>surface</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-145980133%2FProperties%2F-127043074"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":theme-white-label/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="surface.html">surface</a><span class="token operator">: </span><a href="-surface/index.html">WhiteLabelColorScheme.Surface</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>Copyright © Orange 2024</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -26,10 +26,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.orange.ouds.core.component.common.OudsComponentState
 import com.orange.ouds.core.component.content.OudsComponentContent
 import com.orange.ouds.core.component.content.OudsComponentIcon
 import com.orange.ouds.core.theme.OudsTheme
-import com.orange.ouds.core.theme.value
 import com.orange.ouds.foundation.ExperimentalOudsApi
 import com.orange.ouds.foundation.RestrictedOudsApi
 
@@ -43,8 +43,7 @@ class OudsChipIcon private constructor(
     override val tinted: Boolean
 ) : OudsComponentIcon<OudsChipIcon.ExtraParameters, OudsChipIcon>(ExtraParameters::class.java, graphicsObject, contentDescription) {
 
-    @ConsistentCopyVisibility
-    data class ExtraParameters internal constructor(
+    class ExtraParameters internal constructor(
         internal val tint: Color
     ) : OudsComponentContent.ExtraParameters()
 
@@ -114,7 +113,7 @@ class OudsChipIcon private constructor(
  * ```
  */
 @RestrictedOudsApi
-enum class OudsChipState {
+enum class OudsChipState : OudsComponentState {
 
     /** The chip is enabled and can be interacted with. */
     Enabled,
@@ -129,7 +128,10 @@ enum class OudsChipState {
     Disabled,
 
     /** The chip is focused. */
-    Focused
+    Focused,
+
+    /** The chip is displayed as a skeleton. */
+    Skeleton
 }
 
 internal enum class OudsChipIconPosition {
@@ -181,7 +183,7 @@ class OudsChipScope {
 @Composable
 internal fun OudsChipScope.DefaultChipContent(iconPosition: OudsChipIconPosition) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(OudsTheme.componentsTokens.chip.spaceColumnGapIcon.value, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(OudsTheme.components.chip.space.columnGap.icon, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Tick()

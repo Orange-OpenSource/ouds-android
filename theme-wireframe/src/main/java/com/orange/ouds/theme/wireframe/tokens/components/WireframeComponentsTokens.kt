@@ -20,6 +20,7 @@ import com.orange.ouds.theme.tokens.components.OudsBarTokens
 import com.orange.ouds.theme.tokens.components.OudsBulletListTokens
 import com.orange.ouds.theme.tokens.components.OudsButtonMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsButtonTokens
+import com.orange.ouds.theme.tokens.components.OudsCardTokens
 import com.orange.ouds.theme.tokens.components.OudsCheckboxTokens
 import com.orange.ouds.theme.tokens.components.OudsChipTokens
 import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
@@ -33,13 +34,14 @@ import com.orange.ouds.theme.tokens.components.OudsPinCodeInputTokens
 import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorTokens
 import com.orange.ouds.theme.tokens.components.OudsRadioButtonTokens
+import com.orange.ouds.theme.tokens.components.OudsSkeletonTokens
 import com.orange.ouds.theme.tokens.components.OudsSwitchTokens
 import com.orange.ouds.theme.tokens.components.OudsTagTokens
 import com.orange.ouds.theme.tokens.components.OudsTextAreaTokens
 import com.orange.ouds.theme.tokens.components.OudsTextInputTokens
 import com.orange.ouds.theme.tokens.components.OudsTypographyTokens
 
-internal data class WireframeComponentsTokens(
+internal class WireframeComponentsTokens(
     override val accordion: OudsAccordionTokens = WireframeAccordionTokens(),
     override val alert: OudsAlertTokens = WireframeAlertTokens(),
     override val alertMessage: OudsAlertMessageTokens = WireframeAlertMessageTokens(),
@@ -48,6 +50,7 @@ internal data class WireframeComponentsTokens(
     override val bulletList: OudsBulletListTokens = WireframeBulletListTokens(),
     override val button: OudsButtonTokens = WireframeButtonTokens(),
     override val buttonMonochrome: OudsButtonMonoTokens = WireframeButtonMonoTokens(),
+    override val card: OudsCardTokens = WireframeCardTokens(),
     override val checkbox: OudsCheckboxTokens = WireframeCheckboxTokens(),
     override val chip: OudsChipTokens = WireframeChipTokens(),
     override val divider: OudsDividerTokens = WireframeDividerTokens(),
@@ -60,6 +63,7 @@ internal data class WireframeComponentsTokens(
     override val progressIndicator: OudsProgressIndicatorTokens = WireframeProgressIndicatorTokens(),
     override val progressIndicatorMonochrome: OudsProgressIndicatorMonoTokens = WireframeProgressIndicatorMonoTokens(),
     override val radioButton: OudsRadioButtonTokens = WireframeRadioButtonTokens(),
+    override val skeleton: OudsSkeletonTokens = WireframeSkeletonTokens(),
     override val switch: OudsSwitchTokens = WireframeSwitchTokens(),
     override val tag: OudsTagTokens = WireframeTagTokens(),
     override val textArea: OudsTextAreaTokens = WireframeTextAreaTokens(),

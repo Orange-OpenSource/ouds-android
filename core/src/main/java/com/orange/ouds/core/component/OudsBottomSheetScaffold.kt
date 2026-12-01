@@ -34,10 +34,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetScaffoldState
 import androidx.compose.material3.rememberStandardBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import com.orange.ouds.core.theme.LocalParentBackgroundColor
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.core.utilities.OudsPreview
 import com.orange.ouds.core.utilities.OudsPreviewLightDark
@@ -85,12 +87,17 @@ fun OudsBottomSheetScaffold(
     containerColor: Color = MaterialTheme.colorScheme.surface,
     content: @Composable (PaddingValues) -> Unit,
 ) {
+    val sheetContainerColor = OudsTheme.colorScheme.overlay.modalSheet
     BottomSheetScaffold(
-        sheetContent = sheetContent,
+        sheetContent = {
+            CompositionLocalProvider(LocalParentBackgroundColor provides sheetContainerColor) {
+                sheetContent()
+            }
+        },
         modifier = modifier,
         scaffoldState = scaffoldState,
         sheetPeekHeight = sheetPeekHeight,
-        sheetContainerColor = OudsTheme.colorScheme.overlay.modalSheet,
+        sheetContainerColor = sheetContainerColor,
         sheetContentColor = OudsTheme.colorScheme.content.default,
         sheetShadowElevation = OudsTheme.elevations.emphasized,
         sheetDragHandle = if (sheetDragHandle) {

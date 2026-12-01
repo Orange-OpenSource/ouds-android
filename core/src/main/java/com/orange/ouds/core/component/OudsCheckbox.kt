@@ -10,6 +10,8 @@
  * Software description: Android library of reusable graphical components
  */
 
+@file:OptIn(RestrictedOudsApi::class)
+
 package com.orange.ouds.core.component
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
@@ -47,6 +49,8 @@ import com.orange.ouds.core.component.common.OudsError
 import com.orange.ouds.core.component.common.outerBorder
 import com.orange.ouds.core.extensions.collectInteractionStateAsState
 import com.orange.ouds.core.theme.LocalHighContrastModeEnabled
+import com.orange.ouds.core.theme.LocalParentEnabled
+import com.orange.ouds.core.theme.LocalSkeleton
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.core.theme.takeUnlessHairline
 import com.orange.ouds.core.theme.value
@@ -57,6 +61,7 @@ import com.orange.ouds.core.utilities.OudsPreviewableComponent
 import com.orange.ouds.core.utilities.PreviewEnumEntries
 import com.orange.ouds.core.utilities.getPreviewEnumEntry
 import com.orange.ouds.core.utilities.getPreviewTheme
+import com.orange.ouds.foundation.RestrictedOudsApi
 import com.orange.ouds.foundation.extensions.orElse
 import com.orange.ouds.foundation.utilities.BasicPreviewParameterProvider
 import com.orange.ouds.theme.OudsThemeContract
@@ -87,9 +92,13 @@ import com.orange.ouds.theme.OudsThemeContract
  * @param error Optional [OudsError] to indicate that the checkbox should appear in an error state, `null` otherwise.
  * @param interactionSource Optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this checkbox. Note that if `null`
  *   is provided, interactions will still happen internally.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsCheckboxSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsCheckbox(
     checked: Boolean,
@@ -98,7 +107,8 @@ fun OudsCheckbox(
     enabled: Boolean = true,
     readOnly: Boolean = false,
     error: OudsError? = null,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsTriStateCheckbox(
         state = ToggleableState(checked),
@@ -109,7 +119,8 @@ fun OudsCheckbox(
         enabled = enabled,
         readOnly = readOnly,
         error = error,
-        interactionSource = interactionSource
+        interactionSource = interactionSource,
+        skeleton = skeleton
     )
 }
 
@@ -143,9 +154,13 @@ fun OudsCheckbox(
  * @param error Optional [OudsError] to indicate that the checkbox should appear in an error state, `null` otherwise.
  * @param interactionSource Optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this checkbox. Note that if `null`
  *   is provided, interactions will still happen internally.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsTriStateCheckboxSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Suppress("DEPRECATION")
 @Composable
 fun OudsTriStateCheckbox(
@@ -155,13 +170,15 @@ fun OudsTriStateCheckbox(
     enabled: Boolean = true,
     readOnly: Boolean = false,
     error: OudsError? = null,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
+    val enabled = LocalParentEnabled.current && enabled
     val previewState = getPreviewEnumEntry<OudsControlState>()
     val isReadOnlyPreviewState = previewState == OudsControlState.ReadOnly
     val isDisabledPreviewState = previewState == OudsControlState.Disabled
     val isForbidden = error != null && (readOnly || !enabled || isReadOnlyPreviewState || isDisabledPreviewState)
-    val shape = RoundedCornerShape(OudsTheme.componentsTokens.listItem.borderRadiusItemOnly.value)
+    val shape = RoundedCornerShape(OudsTheme.components.listItem.border.radius.itemOnly)
     CheckedContent(
         expression = !isForbidden,
         exceptionMessage = {
@@ -169,14 +186,14 @@ fun OudsTriStateCheckbox(
             "An OudsCheckbox or OudsTriStateCheckbox set to $parameter with error parameter activated is not allowed."
         },
         previewDashedBorderShape = shape,
-        previewDashedBorderPhase = OudsTheme.componentsTokens.listItem.borderRadiusItemOnly.value
+        previewDashedBorderPhase = OudsTheme.components.listItem.border.radius.itemOnly
     ) {
         @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
         val interactionState by interactionSource.collectInteractionStateAsState()
-        val checkboxTokens = OudsTheme.componentsTokens.checkbox
-        val checkboxState = getControlState(enabled = enabled, readOnly = readOnly, interactionState = interactionState)
+        val checkboxTokens = OudsTheme.components.checkbox
+        val checkboxState = getControlState(enabled = enabled, readOnly = readOnly, skeleton = skeleton, interactionState = interactionState)
         val backgroundColor = rememberInteractionColor(interactionState = interactionState) { checkboxInteractionState ->
-            val controlState = getControlState(enabled = enabled, readOnly = readOnly, interactionState = checkboxInteractionState)
+            val controlState = getControlState(enabled = enabled, readOnly = readOnly, skeleton = skeleton, interactionState = checkboxInteractionState)
             backgroundColor(state = controlState)
         }
 
@@ -187,32 +204,40 @@ fun OudsTriStateCheckbox(
                     indication = interactionValuesIndication(backgroundColor),
                     state = state,
                     onClick = onClick,
-                    enabled = enabled && !readOnly,
+                    enabled = checkboxState.areInteractionsEnabled,
                     role = Role.Checkbox
                 )
             } else {
                 Modifier
             }
 
-        Box(
-            modifier = modifier
-                .then(toggleableModifier)
-                .widthIn(checkboxTokens.sizeMinWidth.value)
-                .heightIn(min = checkboxTokens.sizeMinHeight.value, max = checkboxTokens.sizeMaxHeight.value)
-                .background(color = backgroundColor.value, shape = shape)
-                .outerBorder(state = checkboxState, shape = shape, handleHighContrastMode = true)
-                .run {
-                    error?.message?.let { description ->
-                        semantics {
-                            error(description)
+        SkeletonLayout(
+            modifier = modifier,
+            componentState = checkboxState,
+            state = skeleton?.state,
+            securityMargin = false,
+            shape = shape
+        ) { contentModifier ->
+            Box(
+                modifier = contentModifier
+                    .then(toggleableModifier)
+                    .widthIn(checkboxTokens.size.minWidth)
+                    .heightIn(min = checkboxTokens.size.minHeight, max = checkboxTokens.size.maxHeight)
+                    .background(color = backgroundColor.value, shape = shape)
+                    .outerBorder(state = checkboxState, shape = shape, handleHighContrastMode = true)
+                    .run {
+                        error?.message?.let { description ->
+                            semantics {
+                                error(description)
+                            }
+                        }.orElse {
+                            this
                         }
-                    }.orElse {
-                        this
-                    }
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            OudsCheckboxIndicator(state = checkboxState, value = state, error = error != null)
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                OudsCheckboxIndicator(state = checkboxState, value = state, error = error != null)
+            }
         }
     }
 }
@@ -224,13 +249,13 @@ internal fun OudsCheckboxIndicator(
     value: ToggleableState,
     error: Boolean
 ) {
-    val checkboxTokens = OudsTheme.componentsTokens.checkbox
+    val checkboxTokens = OudsTheme.components.checkbox
     val selected = value != ToggleableState.Off
-    val shape = RoundedCornerShape(checkboxTokens.borderRadius.value)
+    val shape = RoundedCornerShape(checkboxTokens.border.radius)
 
     Box(
         modifier = Modifier
-            .size(checkboxTokens.sizeIndicator.value)
+            .size(checkboxTokens.size.indicator)
             .clip(shape)
             .indicatorBorder(state = state, selected = selected, error = error, shape = shape)
     ) {
@@ -266,14 +291,15 @@ private fun Modifier.indicatorBorder(state: OudsControlState, selected: Boolean,
 
 @Composable
 private fun indicatorBorderWidth(state: OudsControlState, selected: Boolean): Dp? {
-    return with(OudsTheme.componentsTokens.checkbox) {
+    return with(OudsTheme.components.checkbox) {
         when (state) {
-            OudsControlState.Enabled, OudsControlState.Disabled, OudsControlState.ReadOnly -> if (selected) borderWidthSelected else borderWidthUnselected
-            OudsControlState.Hovered -> if (selected) borderWidthSelectedHover else borderWidthUnselectedHover
-            OudsControlState.Pressed -> if (selected) borderWidthSelectedPressed else borderWidthUnselectedPressed
-            OudsControlState.Focused -> if (selected) borderWidthSelectedFocus else borderWidthUnselectedFocus
-        }.value
-    }.takeUnlessHairline
+            OudsControlState.Enabled, OudsControlState.Disabled, OudsControlState.ReadOnly -> if (selected) border.width.selected else border.width.unselected
+            OudsControlState.Hovered -> if (selected) border.width.selectedHover else border.width.unselectedHover
+            OudsControlState.Pressed -> if (selected) border.width.selectedPressed else border.width.unselectedPressed
+            OudsControlState.Focused -> if (selected) border.width.selectedFocus else border.width.unselectedFocus
+            OudsControlState.Skeleton -> null
+        }
+    }?.takeUnlessHairline
 }
 
 @Composable
@@ -294,6 +320,7 @@ private fun indicatorColor(state: OudsControlState, selected: Boolean, error: Bo
                 OudsControlState.Hovered -> hover
                 OudsControlState.Pressed -> pressed
                 OudsControlState.Focused -> focus
+                OudsControlState.Skeleton -> Color.Transparent
             }
         }
     }
@@ -311,9 +338,12 @@ private fun checkColor(state: OudsControlState, error: Boolean): Color {
 @Suppress("DEPRECATION")
 @Composable
 private fun backgroundColor(state: OudsControlState): Color {
-    return with(OudsTheme.componentsTokens.listItem) {
+    return with(OudsTheme.componentsTokens.listItem) { // TODO Replace with `OudsTheme.components.listItem` tokens on Checkbox 1.5 upgrade
         when (state) {
-            OudsControlState.Enabled, OudsControlState.Disabled, OudsControlState.ReadOnly -> Color.Transparent
+            OudsControlState.Enabled,
+            OudsControlState.Disabled,
+            OudsControlState.ReadOnly,
+            OudsControlState.Skeleton -> Color.Transparent
             OudsControlState.Hovered -> colorBgHover.value
             OudsControlState.Pressed -> colorBgPressed.value
             OudsControlState.Focused -> colorBgFocus.value

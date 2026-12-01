@@ -17,6 +17,7 @@ import com.orange.ouds.theme.OudsDrawableResources
 import com.orange.ouds.theme.OudsThemeContract
 import com.orange.ouds.theme.OudsThemeSettings
 import com.orange.ouds.theme.orange.tokens.components.OrangeComponentsTokens
+import com.orange.ouds.theme.orange.tokens.deprecated.OrangeDeprecatedTokens
 import com.orange.ouds.theme.orange.tokens.material.OrangeMaterialColorTokens
 import com.orange.ouds.theme.orange.tokens.semantic.OrangeBorderSemanticTokens
 import com.orange.ouds.theme.orange.tokens.semantic.OrangeColorSemanticTokens
@@ -28,6 +29,7 @@ import com.orange.ouds.theme.orange.tokens.semantic.OrangeOpacitySemanticTokens
 import com.orange.ouds.theme.orange.tokens.semantic.OrangeSizeSemanticTokens
 import com.orange.ouds.theme.orange.tokens.semantic.OrangeSpaceSemanticTokens
 import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
+import com.orange.ouds.theme.tokens.deprecated.OudsDeprecatedTokens
 import com.orange.ouds.theme.tokens.material.OudsMaterialColorTokens
 import com.orange.ouds.theme.tokens.semantic.OudsBorderSemanticTokens
 import com.orange.ouds.theme.tokens.semantic.OudsColorSemanticTokens
@@ -130,6 +132,7 @@ const val ORANGE_THEME_NAME = "Orange"
  * @param roundedCornerAlertMessages Whether alert messages have rounded corners.
  * @param roundedCornerProgressIndicators Whether progress indicators have rounded corners.
  * @param roundedCornerCardItems Whether card items have rounded corners.
+ * @param roundedCornerCards Whether cards have rounded corners.
  */
 open class OrangeTheme @OptIn(ExperimentalVersionOverloading::class) constructor(
     private val orangeFontFamily: OrangeFontFamily,
@@ -137,7 +140,8 @@ open class OrangeTheme @OptIn(ExperimentalVersionOverloading::class) constructor
     private val roundedCornerTextInputs: Boolean = false,
     @IntroducedAt("1.3.0") private val roundedCornerAlertMessages: Boolean = false,
     @IntroducedAt("1.6.0") private val roundedCornerProgressIndicators: Boolean = false,
-    @IntroducedAt("2.0.0") private val roundedCornerCardItems: Boolean = false
+    @IntroducedAt("2.0.0") private val roundedCornerCardItems: Boolean = false,
+    @IntroducedAt("3.0.0") private val roundedCornerCards: Boolean = false
 ) : OudsThemeContract {
 
     /**
@@ -171,10 +175,6 @@ open class OrangeTheme @OptIn(ExperimentalVersionOverloading::class) constructor
     override val name: String
         get() = ORANGE_THEME_NAME
 
-    @Suppress("OVERRIDE_DEPRECATION")
-    override val fontFamily: FontFamily
-        get() = getFontFamily(Locale.getDefault())
-
     override fun getFontFamily(locale: Locale): FontFamily {
         return orangeFontFamily.getFontFamily(locale)
     }
@@ -185,7 +185,8 @@ open class OrangeTheme @OptIn(ExperimentalVersionOverloading::class) constructor
             roundedCornerTextInputs,
             roundedCornerAlertMessages,
             roundedCornerProgressIndicators,
-            roundedCornerCardItems
+            roundedCornerCardItems,
+            roundedCornerCards
         )
 
     override val colorTokens: OudsColorSemanticTokens
@@ -223,4 +224,7 @@ open class OrangeTheme @OptIn(ExperimentalVersionOverloading::class) constructor
 
     override val drawableResources: OudsDrawableResources
         get() = OrangeDrawableResources()
+
+    override val deprecatedTokens: OudsDeprecatedTokens
+        get() = OrangeDeprecatedTokens()
 }

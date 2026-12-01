@@ -8,12 +8,24 @@ This document provides context and guidelines for AI agents assisting with the *
 
 - **Language**: Kotlin
 - **UI Framework**: Jetpack Compose
-- **Minimum SDK**: API 23 (Android 6.0)
+- **Minimum SDK**: API 24 (Android 7.0)
 - **Build System**: Gradle (Kotlin DSL)
 - **License**: MIT
 - **Repository**: https://github.com/Orange-OpenSource/ouds-android
 - **Documentation**: https://android.unified-design-system.orange.com/
 - **Distribution**: Maven Central
+
+## ⚠️ CRITICAL: Code and Documentation Language
+
+**All code and documentation MUST be in English**, regardless of conversation language with AI agents.
+
+- ✅ **English:** Code, KDoc, comments, variable names, commit messages, documentation
+- ✅ **French:** Conversations with AI agents only
+- ❌ **Never French:** KDoc, code comments, committed files
+
+**Rationale:** International open-source project requiring English for global accessibility.
+
+**AI agents:** Verify existing documentation language. When in doubt, use English.
 
 ## ⚠️ CRITICAL: Mandatory Skill Usage Protocol
 

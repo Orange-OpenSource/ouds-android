@@ -20,6 +20,7 @@ import com.orange.ouds.theme.tokens.components.OudsBarTokens
 import com.orange.ouds.theme.tokens.components.OudsBulletListTokens
 import com.orange.ouds.theme.tokens.components.OudsButtonMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsButtonTokens
+import com.orange.ouds.theme.tokens.components.OudsCardTokens
 import com.orange.ouds.theme.tokens.components.OudsCheckboxTokens
 import com.orange.ouds.theme.tokens.components.OudsChipTokens
 import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
@@ -33,13 +34,14 @@ import com.orange.ouds.theme.tokens.components.OudsPinCodeInputTokens
 import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorTokens
 import com.orange.ouds.theme.tokens.components.OudsRadioButtonTokens
+import com.orange.ouds.theme.tokens.components.OudsSkeletonTokens
 import com.orange.ouds.theme.tokens.components.OudsSwitchTokens
 import com.orange.ouds.theme.tokens.components.OudsTagTokens
 import com.orange.ouds.theme.tokens.components.OudsTextAreaTokens
 import com.orange.ouds.theme.tokens.components.OudsTextInputTokens
 import com.orange.ouds.theme.tokens.components.OudsTypographyTokens
 
-internal data class SoshComponentsTokens(
+internal class SoshComponentsTokens(
     override val accordion: OudsAccordionTokens = SoshAccordionTokens(),
     override val alert: OudsAlertTokens = SoshAlertTokens(),
     override val alertMessage: OudsAlertMessageTokens = SoshAlertMessageTokens(),
@@ -48,6 +50,7 @@ internal data class SoshComponentsTokens(
     override val bulletList: OudsBulletListTokens = SoshBulletListTokens(),
     override val button: OudsButtonTokens = SoshButtonTokens(),
     override val buttonMonochrome: OudsButtonMonoTokens = SoshButtonMonoTokens(),
+    override val card: OudsCardTokens = SoshCardTokens(),
     override val checkbox: OudsCheckboxTokens = SoshCheckboxTokens(),
     override val chip: OudsChipTokens = SoshChipTokens(),
     override val divider: OudsDividerTokens = SoshDividerTokens(),
@@ -60,6 +63,7 @@ internal data class SoshComponentsTokens(
     override val progressIndicator: OudsProgressIndicatorTokens = SoshProgressIndicatorTokens(),
     override val progressIndicatorMonochrome: OudsProgressIndicatorMonoTokens = SoshProgressIndicatorMonoTokens(),
     override val radioButton: OudsRadioButtonTokens = SoshRadioButtonTokens(),
+    override val skeleton: OudsSkeletonTokens = SoshSkeletonTokens(),
     override val switch: OudsSwitchTokens = SoshSwitchTokens(),
     override val tag: OudsTagTokens = SoshTagTokens(),
     override val textArea: OudsTextAreaTokens = SoshTextAreaTokens(),

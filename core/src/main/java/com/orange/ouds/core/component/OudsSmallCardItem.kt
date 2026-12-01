@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import com.orange.ouds.core.theme.LocalSkeleton
 import com.orange.ouds.core.utilities.OudsPreview
 import com.orange.ouds.core.utilities.OudsPreviewDevice
 import com.orange.ouds.core.utilities.OudsPreviewLightDark
@@ -44,7 +45,7 @@ import com.orange.ouds.theme.OudsThemeContract
  *
  * > Design name: Static Card Item
  *
- * > Design version: 0.1.0
+ * > Design version: 0.3.0
  *
  * @param label The main label of the small card item.
  * @param modifier [Modifier] applied to the layout of the small card item.
@@ -56,13 +57,18 @@ import com.orange.ouds.theme.OudsThemeContract
  * @param helperText Optional helper text displayed below the small card item.
  * @param boldLabel Controls whether the label text is displayed in bold. Defaults to `false`.
  * @param enabled Controls the enabled state of the small card item. When `false`, the content is displayed in a disabled state. Defaults to `true`.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  * @param interactionSource Optional hoisted [MutableInteractionSource] for observing and emitting interactions for this small card item.
  *
  * @sample com.orange.ouds.core.component.samples.OudsStaticSmallCardItemSample
  * @sample com.orange.ouds.core.component.samples.OudsSmallCardItemWithAllElementsSample
- * @sample com.orange.ouds.core.component.samples.OudsSmallCardItemWithImageSample
+ * @sample com.orange.ouds.core.component.samples.OudsSmallCardItemWithLeadingImageAndTrailingTagSample
+ * @sample com.orange.ouds.core.component.samples.OudsSmallCardItemWithLeadingIconAndTrailingBadgeSample
  * @sample com.orange.ouds.core.component.samples.OudsSmallCardItemWithUntintedIconSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @ExperimentalOudsApi
 @Composable
 fun OudsSmallCardItem(
@@ -76,11 +82,13 @@ fun OudsSmallCardItem(
     helperText: String? = null,
     boldLabel: Boolean = false,
     enabled: Boolean = true,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsListItem(
         size = OudsListItemSize.Small,
         label = label,
+        labelContent = null,
         onClick = null,
         modifier = modifier,
         indicator = null,
@@ -93,10 +101,13 @@ fun OudsSmallCardItem(
         decoration = decoration,
         helperText = helperText,
         boldLabel = boldLabel,
+        belowTextContent = null,
+        bottomContent = null,
         enabled = enabled,
         edgeToEdge = false,
         card = true,
-        interactionSource = interactionSource
+        interactionSource = interactionSource,
+        skeleton = skeleton
     )
 }
 
@@ -113,7 +124,7 @@ fun OudsSmallCardItem(
  *
  * > Design name: Navigation Card Item
  *
- * > Design version: 0.1.0
+ * > Design version: 0.3.0
  *
  * @param label The main label of the small card item.
  * @param modifier [Modifier] applied to the layout of the small card item.
@@ -127,13 +138,18 @@ fun OudsSmallCardItem(
  * @param helperText Optional helper text displayed below the small card item.
  * @param boldLabel Controls whether the label text is displayed in bold. Defaults to `false`.
  * @param enabled Controls the enabled state of the small card item. When `false`, the item is not clickable and content is displayed in a disabled state. Defaults to `true`.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  * @param interactionSource Optional hoisted [MutableInteractionSource] for observing and emitting interactions for this small card item.
  *
  * @sample com.orange.ouds.core.component.samples.OudsNavigationSmallCardItemSample
  * @sample com.orange.ouds.core.component.samples.OudsSmallCardItemWithAllElementsSample
- * @sample com.orange.ouds.core.component.samples.OudsSmallCardItemWithImageSample
+ * @sample com.orange.ouds.core.component.samples.OudsSmallCardItemWithLeadingImageAndTrailingTagSample
+ * @sample com.orange.ouds.core.component.samples.OudsSmallCardItemWithLeadingIconAndTrailingBadgeSample
  * @sample com.orange.ouds.core.component.samples.OudsSmallCardItemWithUntintedIconSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @ExperimentalOudsApi
 @Composable
 fun OudsSmallCardItem(
@@ -149,11 +165,13 @@ fun OudsSmallCardItem(
     helperText: String? = null,
     boldLabel: Boolean = false,
     enabled: Boolean = true,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsListItem(
         size = OudsListItemSize.Small,
         label = label,
+        labelContent = null,
         onClick = onClick,
         modifier = modifier,
         indicator = indicator,
@@ -166,10 +184,13 @@ fun OudsSmallCardItem(
         decoration = decoration,
         helperText = helperText,
         boldLabel = boldLabel,
+        belowTextContent = null,
+        bottomContent = null,
         enabled = enabled,
         edgeToEdge = false,
         card = true,
-        interactionSource = interactionSource
+        interactionSource = interactionSource,
+        skeleton = skeleton
     )
 }
 
@@ -187,15 +208,20 @@ internal fun PreviewOudsStaticSmallCardItem(
     parameter: OudsListItemPreviewParameter<OudsSmallListItemLeading, OudsSmallListItemTrailing>
 ) = OudsPreview(theme = theme, darkThemeEnabled = darkThemeEnabled) {
     with(parameter) {
-        OudsSmallCardItem(
-            label = label,
-            decoration = decoration,
-            description = description,
-            helperText = helperText,
-            leading = leading,
-            trailing = trailing,
-            enabled = enabled
-        )
+        PreviewEnumEntries<OudsListItemState>(
+            maxEnumEntriesInEachRow = 1,
+            filter = { it in OudsListItemState.StaticStates }
+        ) {
+            OudsSmallCardItem(
+                label = label.orEmpty(),
+                decoration = decoration,
+                description = description,
+                helperText = helperText,
+                leading = leading,
+                trailing = trailing,
+                enabled = enabled
+            )
+        }
     }
 }
 
@@ -245,7 +271,7 @@ internal fun PreviewOudsNavigationSmallCardItem(
                 onClick = {},
                 decoration = decoration,
                 indicator = indicator,
-                label = label,
+                label = label.orEmpty(),
                 description = description,
                 helperText = helperText,
                 verticalAlignment = verticalAlignment,
@@ -288,5 +314,6 @@ internal class OudsSmallCardItemPreviewParameterProvider : OudsBasicListItemPrev
             1 -> OudsCardItemDefaults.Decoration
             else -> OudsListItemDecoration.BackgroundOnInteraction(divider = false)
         }
-    }
+    },
+    size = OudsListItemSize.Small
 )

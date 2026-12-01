@@ -22,19 +22,23 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.core.app.LocaleManagerCompat
 import androidx.core.os.ConfigurationCompat
 import androidx.core.os.LocaleListCompat
-import com.orange.ouds.core.extensions.isHighContrastModeEnabled
+import com.orange.ouds.core.component.OudsSkeleton
+import com.orange.ouds.core.component.OudsSkeletonProvider
+import com.orange.ouds.core.utilities.isHighContrastModeEnabled
 import com.orange.ouds.foundation.RestrictedOudsApi
 import com.orange.ouds.foundation.extensions.orElse
 import com.orange.ouds.theme.OudsDrawableResources
 import com.orange.ouds.theme.OudsThemeContract
 import com.orange.ouds.theme.OudsThemeSettings
 import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
+import com.orange.ouds.theme.tokens.deprecated.OudsDeprecatedTokens
 import com.orange.ouds.theme.tokens.semantic.OudsGridSemanticTokens
 
 private fun missingCompositionLocalError(compositionLocalName: String): Nothing =
@@ -62,6 +66,28 @@ internal val LocalDrawableResources = staticCompositionLocalOf<OudsDrawableResou
 internal val LocalThemeSettings = staticCompositionLocalOf<OudsThemeSettings> { missingCompositionLocalError("LocalThemeSettings") }
 internal val LocalComponents = staticCompositionLocalOf<OudsComponents> { missingCompositionLocalError("LocalComponents") }
 internal val LocalThemeName = staticCompositionLocalOf<String> { missingCompositionLocalError("LocalThemeName") }
+internal val LocalDeprecatedTokens = staticCompositionLocalOf<OudsDeprecatedTokens> { missingCompositionLocalError("LocalDeprecatedTokens") }
+internal val LocalParentEnabled = staticCompositionLocalOf { true }
+internal val LocalParentBackgroundColor = staticCompositionLocalOf<Color?> { null }
+
+/**
+ * Composition local that provides the current [OudsSkeleton] state to the composable hierarchy.
+ *
+ * This is used internally by OUDS components to automatically display skeleton states when wrapped in [OudsSkeletonProvider].
+ * Most developers should use [OudsSkeletonProvider] instead of accessing this composition local directly.
+ *
+ * **Direct access** may be useful for custom components that need to integrate with the OUDS skeleton system:
+ * ```
+ * @Composable
+ * fun CustomComponent(skeleton: OudsSkeleton? = LocalSkeleton.current) {
+ *     // Component implementation
+ * }
+ * ```
+ *
+ * @see OudsSkeleton The skeleton class that controls animation and state.
+ * @see OudsSkeletonProvider The recommended way to provide skeleton state to child components.
+ */
+val LocalSkeleton = staticCompositionLocalOf<OudsSkeleton?> { null }
 
 /**
  * Object that stores tokens values for the current theme.
@@ -150,10 +176,16 @@ object OudsTheme {
         @ReadOnlyComposable
         get() = LocalComponents.current
 
+    // TODO Remove when Control Item upgraded to 1.5
     internal val componentsTokens: OudsComponentsTokens
         @Composable
         @ReadOnlyComposable
         get() = LocalComponentsTokens.current
+
+    internal val deprecatedTokens: OudsDeprecatedTokens
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalDeprecatedTokens.current
 
     internal val drawableResources: OudsDrawableResources
         @Composable
@@ -185,7 +217,7 @@ fun OudsTheme(
     content: @Composable () -> Unit
 ) {
     with(theme) {
-        val windowWidthSizeClass = WindowWidthSizeClass.compute(currentWindowWidth().value, theme.gridTokens)
+        val windowWidthSizeClass = WindowWidthSizeClass.compute(currentWindowWidth().value, gridTokens)
         val context = LocalContext.current
         val applicationLocaleList = if (!LocalInspectionMode.current) {
             LocaleManagerCompat.getApplicationLocales(context)
@@ -198,8 +230,8 @@ fun OudsTheme(
 
         CompositionLocalProvider(
             LocalHighContrastModeEnabled provides context.isHighContrastModeEnabled(),
-            LocalLightColorScheme provides colorTokens.lightColorScheme,
-            LocalDarkColorScheme provides colorTokens.darkColorScheme,
+            LocalLightColorScheme provides colorTokens.getLightColorScheme(deprecatedTokens.semantic.color),
+            LocalDarkColorScheme provides colorTokens.getDarkColorScheme(deprecatedTokens.semantic.color),
             LocalMaterialLightColorScheme provides materialColorTokens.materialLightColorScheme,
             LocalMaterialDarkColorScheme provides materialColorTokens.materialDarkColorScheme,
             LocalBorders provides borderTokens.getBorders(),
@@ -214,7 +246,8 @@ fun OudsTheme(
             LocalComponentsTokens provides componentsTokens,
             LocalDrawableResources provides drawableResources,
             LocalThemeSettings provides settings,
-            LocalThemeName provides theme.name
+            LocalThemeName provides name,
+            LocalDeprecatedTokens provides deprecatedTokens
         ) {
             OudsColorSchemeContent(
                 darkThemeEnabled = darkThemeEnabled,
@@ -254,7 +287,9 @@ private fun OudsColorSchemeContent(darkThemeEnabled: Boolean, content: @Composab
         LocalColorScheme provides colorScheme
     ) {
         // Bind LocalComponents after the others because the getComponents method needs to access the other composition locals
-        val components = LocalComponentsTokens.current.getComponents()
+        val componentsTokens = LocalComponentsTokens.current
+        val deprecatedTokens = LocalDeprecatedTokens.current
+        val components = componentsTokens.getComponents(deprecatedTokens.components)
         CompositionLocalProvider(LocalComponents provides components) {
             MaterialTheme(
                 colorScheme = materialColorScheme,

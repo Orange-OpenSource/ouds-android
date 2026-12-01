@@ -10,6 +10,8 @@
  * Software description: Android library of reusable graphical components
  */
 
+@file:OptIn(RestrictedOudsApi::class)
+
 package com.orange.ouds.core.component
 
 import androidx.compose.foundation.background
@@ -41,17 +43,21 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.orange.ouds.core.R
+import com.orange.ouds.core.component.common.OudsComponentState
 import com.orange.ouds.core.component.common.outerBorder
 import com.orange.ouds.core.extensions.InteractionState
 import com.orange.ouds.core.extensions.collectInteractionStateAsState
+import com.orange.ouds.core.theme.LocalParentEnabled
+import com.orange.ouds.core.theme.LocalSkeleton
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.core.theme.takeUnlessHairline
-import com.orange.ouds.core.theme.value
 import com.orange.ouds.core.utilities.OudsPreview
 import com.orange.ouds.core.utilities.OudsPreviewLightDark
 import com.orange.ouds.core.utilities.PreviewEnumEntries
 import com.orange.ouds.core.utilities.getPreviewEnumEntry
 import com.orange.ouds.core.utilities.getPreviewTheme
+import com.orange.ouds.foundation.RestrictedOudsApi
+import com.orange.ouds.foundation.extensions.ifNotNull
 import com.orange.ouds.foundation.extensions.orElse
 import com.orange.ouds.theme.OudsThemeContract
 
@@ -76,30 +82,36 @@ import com.orange.ouds.theme.OudsThemeContract
  *   emitting [Interaction]s for this input tag. You can use this to change the input tag's appearance or
  *   preview the input tag in different states. Note that if `null` is provided, interactions will still
  *   happen internally.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsInputTagSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsInputTag(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
-    val tagTokens = OudsTheme.componentsTokens.tag
+    val enabled = LocalParentEnabled.current && enabled
+    val tagTokens = OudsTheme.components.tag
     @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val interactionState by interactionSource.collectInteractionStateAsState()
-    val state = getInputTagState(enabled = enabled, interactionState = interactionState)
-    val shape = RoundedCornerShape(tagTokens.borderRadius.value)
+    val state = getInputTagState(enabled = enabled, skeleton = skeleton, interactionState = interactionState)
+    val shape = RoundedCornerShape(tagTokens.border.radius)
 
     val backgroundColor = rememberInteractionColor(interactionState = interactionState) { inputTagInteractionState ->
-        val inputTagState = getInputTagState(enabled = enabled, interactionState = inputTagInteractionState)
+        val inputTagState = getInputTagState(enabled = enabled, skeleton = skeleton, interactionState = inputTagInteractionState)
         backgroundColor(state = inputTagState)
     }
 
     val contentColor = rememberInteractionColor(interactionState = interactionState) { inputTagInteractionState ->
-        val inputTagState = getInputTagState(enabled = enabled, interactionState = inputTagInteractionState)
+        val inputTagState = getInputTagState(enabled = enabled, skeleton = skeleton, interactionState = inputTagInteractionState)
         contentColor(state = inputTagState)
     }
 
@@ -108,44 +120,50 @@ fun OudsInputTag(
         toAnimatableFloat = { it?.value.orElse { 0f } },
         fromAnimatableFloat = { it.dp }
     ) { inputTagInteractionState ->
-        val inputTagState = getInputTagState(enabled = enabled, interactionState = inputTagInteractionState)
+        val inputTagState = getInputTagState(enabled = enabled, skeleton = skeleton, interactionState = inputTagInteractionState)
         borderWidth(state = inputTagState)
     }
-    val borderColor = rememberInteractionColor(interactionState = interactionState) { inputTagInteractionState ->
-        val inputTagState = getInputTagState(enabled = enabled, interactionState = inputTagInteractionState)
+    val borderColor = rememberNullableInteractionColor(interactionState = interactionState) { inputTagInteractionState ->
+        val inputTagState = getInputTagState(enabled = enabled, skeleton = skeleton, interactionState = inputTagInteractionState)
         borderColor(state = inputTagState)
     }
 
-    Box(modifier = modifier) {
-        Box(
-            modifier = Modifier
-                .heightIn(min = tagTokens.sizeMinHeightInteractiveArea.value)
-                .clickable(
-                    enabled = enabled,
-                    interactionSource = interactionSource,
-                    indication = interactionValuesIndication(contentColor, backgroundColor, borderColor, borderWidth),
-                    onClick = onClick,
-                    onClickLabel = stringResource(R.string.core_inputTag_remove_a11y),
-                    role = Role.Button
-                ),
-            contentAlignment = Alignment.CenterStart
-        ) {
+    Box(
+        modifier = modifier
+            .heightIn(min = tagTokens.size.minHeightInteractiveArea)
+            .clickable(
+                enabled = state.areInteractionsEnabled,
+                interactionSource = interactionSource,
+                indication = interactionValuesIndication(contentColor, backgroundColor, borderColor, borderWidth),
+                onClick = onClick,
+                onClickLabel = stringResource(R.string.core_inputTag_remove_a11y),
+                role = Role.Button
+            ),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        SkeletonLayout(
+            modifier = Modifier,
+            componentState = state,
+            state = skeleton?.state,
+            securityMargin = false,
+            shape = shape
+        ) { contentModifier ->
             Row(
-                modifier = Modifier
-                    .widthIn(min = tagTokens.sizeMinWidthDefault.dp)
-                    .heightIn(min = tagTokens.sizeMinHeightDefault.dp)
+                modifier = contentModifier
+                    .widthIn(min = tagTokens.size.minWidthDefault)
+                    .heightIn(min = tagTokens.size.minHeightDefault)
                     .background(color = backgroundColor.value, shape = shape)
                     .run {
-                        borderWidth.value?.let { borderWidth ->
-                            border(width = borderWidth, color = borderColor.value, shape = shape)
+                        ifNotNull(borderWidth.value, borderColor.value) { borderWidth, borderColor ->
+                            border(width = borderWidth, color = borderColor, shape = shape)
                         }.orElse {
                             this
                         }
                     }
                     .outerBorder(state = state, shape = shape)
-                    .padding(vertical = tagTokens.spacePaddingBlockDefault.value)
-                    .padding(start = tagTokens.spacePaddingInlineDefault.value, end = tagTokens.spacePaddingInlineAssetDefault.value),
-                horizontalArrangement = Arrangement.spacedBy(tagTokens.spaceColumnGapDefault.value, Alignment.CenterHorizontally),
+                    .padding(vertical = tagTokens.space.paddingBlock.default)
+                    .padding(start = tagTokens.space.paddingInline.default, end = tagTokens.space.paddingInline.assetDefault),
+                horizontalArrangement = Arrangement.spacedBy(tagTokens.space.columnGap.default, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -154,7 +172,7 @@ fun OudsInputTag(
                     style = OudsTheme.typography.label.medium.moderate
                 )
                 Icon(
-                    modifier = Modifier.size(tagTokens.sizeAssetDefault.value * LocalConfiguration.current.fontScale),
+                    modifier = Modifier.size(tagTokens.size.assetDefault * LocalConfiguration.current.fontScale),
                     painter = painterResource(id = OudsTheme.drawableResources.component.tag.close),
                     contentDescription = null,
                     tint = contentColor.value
@@ -165,9 +183,10 @@ fun OudsInputTag(
 }
 
 @Composable
-private fun getInputTagState(interactionState: InteractionState, enabled: Boolean): OudsInputTagState {
+private fun getInputTagState(enabled: Boolean, skeleton: OudsSkeleton?, interactionState: InteractionState): OudsInputTagState {
     return getPreviewEnumEntry<OudsInputTagState>().orElse {
         when {
+            skeleton != null -> OudsInputTagState.Skeleton
             !enabled -> OudsInputTagState.Disabled
             interactionState == InteractionState.Hovered -> OudsInputTagState.Hovered
             interactionState == InteractionState.Pressed -> OudsInputTagState.Pressed
@@ -179,58 +198,62 @@ private fun getInputTagState(interactionState: InteractionState, enabled: Boolea
 
 @Composable
 private fun backgroundColor(state: OudsInputTagState): Color {
-    return with(OudsTheme.componentsTokens.inputTag) {
+    return with(OudsTheme.components.inputTag) {
         when (state) {
-            OudsInputTagState.Enabled -> colorBgEnabled.value
-            OudsInputTagState.Focused -> colorBgFocus.value
-            OudsInputTagState.Hovered -> colorBgHover.value
-            OudsInputTagState.Pressed -> colorBgPressed.value
-            OudsInputTagState.Disabled -> Color.Transparent
+            OudsInputTagState.Enabled -> color.background.enabled
+            OudsInputTagState.Focused -> color.background.focus
+            OudsInputTagState.Hovered -> color.background.hover
+            OudsInputTagState.Pressed -> color.background.pressed
+            OudsInputTagState.Disabled,
+            OudsInputTagState.Skeleton -> Color.Transparent
         }
     }
 }
 
 @Composable
 private fun borderWidth(state: OudsInputTagState): Dp? {
-    return with(OudsTheme.componentsTokens.inputTag) {
+    return with(OudsTheme.components.inputTag) {
         when (state) {
             OudsInputTagState.Enabled,
-            OudsInputTagState.Disabled -> borderWidthDefault
+            OudsInputTagState.Disabled -> border.width.default
             OudsInputTagState.Hovered,
             OudsInputTagState.Pressed,
-            OudsInputTagState.Focused -> borderWidthDefaultInteraction
+            OudsInputTagState.Focused -> border.width.defaultInteraction
+            OudsInputTagState.Skeleton -> null
         }
-    }.value.takeUnlessHairline
+    }?.takeUnlessHairline
 }
 
 @Composable
-private fun borderColor(state: OudsInputTagState): Color {
-    return with(OudsTheme.componentsTokens.inputTag) {
+private fun borderColor(state: OudsInputTagState): Color? {
+    return with(OudsTheme.components.inputTag) {
         when (state) {
-            OudsInputTagState.Enabled -> colorBorderEnabled.value
-            OudsInputTagState.Focused -> colorBorderFocus.value
-            OudsInputTagState.Hovered -> colorBorderHover.value
-            OudsInputTagState.Pressed -> colorBorderPressed.value
+            OudsInputTagState.Enabled -> color.border.enabled
+            OudsInputTagState.Focused -> color.border.focus
+            OudsInputTagState.Hovered -> color.border.hover
+            OudsInputTagState.Pressed -> color.border.pressed
             OudsInputTagState.Disabled -> OudsTheme.colorScheme.action.disabled
+            OudsInputTagState.Skeleton -> null
         }
     }
 }
 
 @Composable
 private fun contentColor(state: OudsInputTagState): Color {
-    return with(OudsTheme.componentsTokens.inputTag) {
+    return with(OudsTheme.components.inputTag) {
         when (state) {
-            OudsInputTagState.Enabled -> colorContentEnabled.value
-            OudsInputTagState.Focused -> colorContentFocus.value
-            OudsInputTagState.Hovered -> colorContentHover.value
-            OudsInputTagState.Pressed -> colorContentPressed.value
+            OudsInputTagState.Enabled -> color.content.enabled
+            OudsInputTagState.Focused -> color.content.focus
+            OudsInputTagState.Hovered -> color.content.hover
+            OudsInputTagState.Pressed -> color.content.pressed
             OudsInputTagState.Disabled -> OudsTheme.colorScheme.action.disabled
+            OudsInputTagState.Skeleton -> Color.Transparent
         }
     }
 }
 
-private enum class OudsInputTagState {
-    Enabled, Hovered, Pressed, Disabled, Focused
+private enum class OudsInputTagState : OudsComponentState {
+    Enabled, Hovered, Pressed, Disabled, Focused, Skeleton
 }
 
 @OudsPreviewLightDark

@@ -24,11 +24,15 @@ import com.orange.ouds.app.ui.utilities.ThemeDrawableResources
 import com.orange.ouds.app.ui.utilities.composable.CustomizationSwitchItem
 import com.orange.ouds.app.ui.utilities.composable.DemoScreen
 import com.orange.ouds.core.component.OudsListItem
+import com.orange.ouds.core.component.OudsSkeleton
 import com.orange.ouds.core.component.OudsSmallListItem
+import com.orange.ouds.core.component.rememberOudsSkeletonState
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.foundation.ExperimentalOudsApi
+import com.orange.ouds.foundation.InternalOudsApi
 import com.orange.ouds.theme.OudsVersion
 
+@OptIn(InternalOudsApi::class)
 @Composable
 fun ListItemDemoScreen(size: BaseListItemDemoState.Size) {
     val state = rememberListItemDemoState(size = size)
@@ -78,27 +82,54 @@ internal fun ListItemGeneralCustomizationContent(state: ListItemDemoState) {
 private fun ListItemDemoContent(state: ListItemDemoState) {
     with(state) {
         val modifier = if (edgeToEdge) Modifier else Modifier.padding(horizontal = OudsTheme.grids.margin)
+        val listItemSkeleton = if (skeleton) OudsSkeleton(rememberOudsSkeletonState()) else null
         if (clickable) {
             when (size) {
                 BaseListItemDemoState.Size.Default ->
-                    OudsListItem(
-                        modifier = modifier,
-                        onClick = {},
-                        indicator = indicator.toOudsListItemIndicator(),
-                        label = label,
-                        verticalAlignment = verticalAlignment,
-                        overline = overline,
-                        extraLabel = extraLabel,
-                        description = description,
-                        leading = baseListItemDemoLeading(state = state),
-                        trailing = baseListItemDemoTrailing(state = state),
-                        divider = divider,
-                        background = background,
-                        helperText = helperText,
-                        boldLabel = boldLabel,
-                        enabled = enabled,
-                        edgeToEdge = edgeToEdge
-                    )
+                    if (labelContent) {
+                        OudsListItem(
+                            labelContent = getBaseListItemContent(),
+                            modifier = modifier,
+                            onClick = {},
+                            indicator = indicator.toOudsListItemIndicator(),
+                            verticalAlignment = verticalAlignment,
+                            overline = overline,
+                            extraLabel = extraLabel,
+                            description = description,
+                            leading = baseListItemDemoLeading(state = state),
+                            trailing = baseListItemDemoTrailing(state = state),
+                            divider = divider,
+                            background = background,
+                            helperText = helperText,
+                            enabled = enabled,
+                            edgeToEdge = edgeToEdge,
+                            belowTextContent = getBaseListItemContentOrNull(belowTextContent),
+                            bottomContent = getBaseListItemContentOrNull(bottomContent),
+                            skeleton = listItemSkeleton
+                        )
+                    } else {
+                        OudsListItem(
+                            label = label,
+                            modifier = modifier,
+                            onClick = {},
+                            indicator = indicator.toOudsListItemIndicator(),
+                            verticalAlignment = verticalAlignment,
+                            overline = overline,
+                            extraLabel = extraLabel,
+                            description = description,
+                            leading = baseListItemDemoLeading(state = state),
+                            trailing = baseListItemDemoTrailing(state = state),
+                            divider = divider,
+                            background = background,
+                            helperText = helperText,
+                            boldLabel = boldLabel,
+                            enabled = enabled,
+                            edgeToEdge = edgeToEdge,
+                            belowTextContent = getBaseListItemContentOrNull(belowTextContent),
+                            bottomContent = getBaseListItemContentOrNull(bottomContent),
+                            skeleton = listItemSkeleton
+                        )
+                    }
                 BaseListItemDemoState.Size.Small ->
                     OudsSmallListItem(
                         modifier = modifier,
@@ -114,28 +145,53 @@ private fun ListItemDemoContent(state: ListItemDemoState) {
                         helperText = helperText,
                         boldLabel = boldLabel,
                         enabled = enabled,
-                        edgeToEdge = edgeToEdge
+                        edgeToEdge = edgeToEdge,
+                        skeleton = listItemSkeleton
                     )
             }
         } else {
             when (size) {
                 BaseListItemDemoState.Size.Default ->
-                    OudsListItem(
-                        modifier = modifier,
-                        label = label,
-                        verticalAlignment = verticalAlignment,
-                        overline = overline,
-                        extraLabel = extraLabel,
-                        description = description,
-                        leading = baseListItemDemoLeading(state = state),
-                        trailing = baseListItemDemoTrailing(state = state),
-                        divider = divider,
-                        background = background,
-                        helperText = helperText,
-                        boldLabel = boldLabel,
-                        enabled = enabled,
-                        edgeToEdge = edgeToEdge
-                    )
+                    if (labelContent) {
+                        OudsListItem(
+                            labelContent = getBaseListItemContent(),
+                            modifier = modifier,
+                            verticalAlignment = verticalAlignment,
+                            overline = overline,
+                            extraLabel = extraLabel,
+                            description = description,
+                            leading = baseListItemDemoLeading(state = state),
+                            trailing = baseListItemDemoTrailing(state = state),
+                            divider = divider,
+                            background = background,
+                            helperText = helperText,
+                            enabled = enabled,
+                            edgeToEdge = edgeToEdge,
+                            belowTextContent = getBaseListItemContentOrNull(belowTextContent),
+                            bottomContent = getBaseListItemContentOrNull(bottomContent),
+                            skeleton = listItemSkeleton
+                        )
+                    } else {
+                        OudsListItem(
+                            label = label,
+                            modifier = modifier,
+                            verticalAlignment = verticalAlignment,
+                            overline = overline,
+                            extraLabel = extraLabel,
+                            description = description,
+                            leading = baseListItemDemoLeading(state = state),
+                            trailing = baseListItemDemoTrailing(state = state),
+                            divider = divider,
+                            background = background,
+                            helperText = helperText,
+                            boldLabel = boldLabel,
+                            enabled = enabled,
+                            edgeToEdge = edgeToEdge,
+                            belowTextContent = getBaseListItemContentOrNull(belowTextContent),
+                            bottomContent = getBaseListItemContentOrNull(bottomContent),
+                            skeleton = listItemSkeleton
+                        )
+                    }
                 BaseListItemDemoState.Size.Small ->
                     OudsSmallListItem(
                         modifier = modifier,
@@ -149,7 +205,8 @@ private fun ListItemDemoContent(state: ListItemDemoState) {
                         helperText = helperText,
                         boldLabel = boldLabel,
                         enabled = enabled,
-                        edgeToEdge = edgeToEdge
+                        edgeToEdge = edgeToEdge,
+                        skeleton = listItemSkeleton
                     )
             }
 

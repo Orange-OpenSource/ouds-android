@@ -25,4 +25,11 @@ import com.orange.ouds.foundation.InternalOudsApi
  * @suppress
  */
 @InternalOudsApi
-data class OudsLightDarkColor(val light: Color, val dark: Color)
+class OudsLightDarkColor(val light: Color, val dark: Color) {
+
+    @InternalOudsApi
+    companion object {
+
+        val Unspecified = OudsLightDarkColor(Color.Unspecified, Color.Unspecified)
+    }
+}

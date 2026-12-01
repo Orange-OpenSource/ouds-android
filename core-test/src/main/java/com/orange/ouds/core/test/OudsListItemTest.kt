@@ -24,7 +24,8 @@ internal class OudsListItemTest {
     class Static(parameter: Any) : OudsComponentSnapshotTest(
         OudsPreviewableComponent.ListItem.Static,
         parameter,
-        OudsComponentTestSuite.theme
+        OudsComponentTestSuite.theme,
+        heightDp = OudsPreviewableComponent.ListItem.Static.PreviewHeightDp
     ) {
 
         companion object {
@@ -52,7 +53,8 @@ internal class OudsListItemTest {
     class WithUntintedIcon : OudsComponentSnapshotTest(
         OudsPreviewableComponent.ListItem.WithUntintedIcon,
         parameter = null,
-        OudsComponentTestSuite.theme
+        OudsComponentTestSuite.theme,
+        heightDp = OudsPreviewableComponent.ListItem.WithUntintedIcon.PreviewHeightDp
     )
 
     class WithEdgeToEdgeDisabled : OudsComponentSnapshotTest(

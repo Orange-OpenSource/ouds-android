@@ -38,7 +38,7 @@ android {
     defaultConfig {
         minSdk = libs.versions.androidMinSdk.get().toInt()
         targetSdk = libs.versions.androidTargetSdk.get().toInt()
-        versionCode = project.findTypedProperty<String>("versionCode")?.toInt() ?: 17
+        versionCode = project.findTypedProperty<String>("versionCode")?.toInt() ?: 18
         versionName = version.toString()
         versionNameSuffix = project.findTypedProperty<String>("versionNameSuffix")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -122,6 +122,7 @@ dependencies {
     implementation(project(":theme-orange"))
     implementation(project(":theme-orange-compact"))
     implementation(project(":theme-sosh"))
+    implementation(project(":theme-white-label"))
     implementation(project(":theme-wireframe"))
 
     implementation(libs.androidx.activity.compose)

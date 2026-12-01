@@ -10,12 +10,16 @@
  * Software description: Android library of reusable graphical components
  */
 
+@file:OptIn(InternalOudsApi::class)
+
 package com.orange.ouds.gradle
 
+import com.orange.ouds.foundation.InternalOudsApi
 import com.orange.ouds.theme.OudsVersion
 import org.gradle.api.Project
 
 enum class Component {
+    ActionCard,
     AlertMessage,
     AppBar,
     Badge,
@@ -25,6 +29,7 @@ enum class Component {
     BottomSheet,
     BulletList,
     Button,
+    Card,
     Checkbox,
     CircularProgressIndicator,
     Code,
@@ -40,10 +45,15 @@ enum class Component {
     Link,
     NavigationBar,
     NavigationButton,
+    NavigationCardItem,
+    NavigationListItem,
     PasswordInput,
     PinCodeInput,
     RadioButton,
+    Skeleton,
     SuggestionChip,
+    StaticCardItem,
+    StaticListItem,
     Switch,
     Tag,
     TextArea,
@@ -52,33 +62,40 @@ enum class Component {
     val version: String
         get() = with(OudsVersion.Component) {
             when (this@Component) {
+                Component.ActionCard -> ActionCard
                 Component.AlertMessage -> AlertMessage
                 Component.AppBar -> AppBar
                 Component.Badge -> Badge
                 Component.BadgeCount -> BadgeCount
                 Component.BadgeIcon -> BadgeIcon
-                Component.Body -> Body
+                Component.Body -> TypographyBody
                 Component.BottomSheet -> BottomSheet
                 Component.BulletList -> BulletList
                 Component.Button -> Button
+                Component.Card -> Card
                 Component.Checkbox -> Checkbox
                 Component.CircularProgressIndicator -> CircularProgressIndicator
-                Component.Code -> Code
-                Component.Display -> Display
+                Component.Code -> TypographyCode
+                Component.Display -> TypographyDisplay
                 Component.Divider -> Divider
                 Component.Fab -> Fab
                 Component.FilterChip -> FilterChip
-                Component.Heading -> Heading
+                Component.Heading -> TypographyHeading
                 Component.InlineAlert -> InlineAlert
                 Component.InputTag -> InputTag
-                Component.Label -> Label
+                Component.Label -> TypographyLabel
                 Component.LinearProgressIndicator -> LinearProgressIndicator
                 Component.Link -> Link
                 Component.NavigationBar -> NavigationBar
                 Component.NavigationButton -> NavigationButton
+                Component.NavigationCardItem -> NavigationCardItem
+                Component.NavigationListItem -> NavigationListItem
                 Component.PasswordInput -> PasswordInput
                 Component.PinCodeInput -> PinCodeInput
                 Component.RadioButton -> RadioButton
+                Component.Skeleton -> Skeleton
+                Component.StaticCardItem -> StaticCardItem
+                Component.StaticListItem -> StaticListItem
                 Component.SuggestionChip -> SuggestionChip
                 Component.Switch -> Switch
                 Component.Tag -> Tag
@@ -98,6 +115,7 @@ enum class Component {
 
     fun getSourceFilePaths(project: Project): List<String> {
         val filenames = when (this) {
+            ActionCard, Card -> listOf("OudsCard")
             AlertMessage -> listOf("OudsAlertMessage")
             AppBar -> listOf("OudsTopAppBar")
             Badge, BadgeCount, BadgeIcon -> listOf("OudsBadge")
@@ -120,9 +138,14 @@ enum class Component {
             Link -> listOf("OudsLink")
             NavigationBar -> listOf("OudsNavigationBar")
             NavigationButton -> listOf("OudsNavigationButton")
+            NavigationCardItem -> listOf("OudsCardItem", "OudsSmallCardItem")
+            NavigationListItem -> listOf("OudsListItem", "OudsSmallListItem")
             PasswordInput -> listOf("OudsPasswordInput")
             PinCodeInput -> listOf("OudsPinCodeInput")
             RadioButton -> listOf("OudsRadioButton", "OudsRadioButtonItem")
+            Skeleton -> listOf("OudsSkeleton")
+            StaticCardItem -> listOf("OudsCardItem", "OudsSmallCardItem")
+            StaticListItem -> listOf("OudsListItem", "OudsSmallListItem")
             SuggestionChip -> listOf("OudsSuggestionChip")
             Switch -> listOf("OudsSwitch", "OudsSwitchItem")
             Tag -> listOf("OudsTag")

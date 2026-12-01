@@ -21,6 +21,7 @@ import com.orange.ouds.app.ui.components.coloredBoxCall
 import com.orange.ouds.app.ui.components.enabledArgument
 import com.orange.ouds.app.ui.components.labelArgument
 import com.orange.ouds.app.ui.components.onClickArgument
+import com.orange.ouds.app.ui.components.skeletonArgument
 import com.orange.ouds.app.ui.utilities.Code
 import com.orange.ouds.app.ui.utilities.composable.AppPreview
 import com.orange.ouds.app.ui.utilities.composable.CustomizationFilterChips
@@ -28,12 +29,17 @@ import com.orange.ouds.app.ui.utilities.composable.CustomizationSwitchItem
 import com.orange.ouds.app.ui.utilities.composable.CustomizationTextInput
 import com.orange.ouds.app.ui.utilities.composable.DemoScreen
 import com.orange.ouds.core.component.OudsButtonLoader
+import com.orange.ouds.core.component.OudsColoredBoxColor
 import com.orange.ouds.core.component.OudsNavigationButton
 import com.orange.ouds.core.component.OudsNavigationButtonAppearance
 import com.orange.ouds.core.component.OudsNavigationButtonChevron
 import com.orange.ouds.core.component.OudsNavigationButtonDefaults
+import com.orange.ouds.core.component.OudsSkeleton
+import com.orange.ouds.core.component.rememberOudsSkeletonState
+import com.orange.ouds.foundation.InternalOudsApi
 import com.orange.ouds.theme.OudsVersion
 
+@OptIn(InternalOudsApi::class)
 @Composable
 fun NavigationButtonDemoScreen() {
     val state = rememberNavigationButtonDemoState()
@@ -42,7 +48,7 @@ fun NavigationButtonDemoScreen() {
         bottomSheetContent = { NavigationButtonDemoBottomSheetContent(state = state) },
         codeSnippet = { navigationButtonDemoCodeSnippet(state = state) },
         demoContent = { NavigationButtonDemoContent(state = state) },
-        demoContentOnColoredBox = state.onColoredBox,
+        demoContentOnColor = if (state.onColoredBox) OudsColoredBoxColor.BrandPrimary else null,
         version = OudsVersion.Component.NavigationButton
     )
 }
@@ -88,6 +94,11 @@ private fun NavigationButtonDemoBottomSheetContent(state: NavigationButtonDemoSt
             value = label.orEmpty(),
             onValueChange = { value -> label = value.ifEmpty { null } }
         )
+        CustomizationSwitchItem(
+            label = stringResource(R.string.app_components_common_skeleton_tech),
+            checked = skeleton,
+            onCheckedChange = { skeleton = it }
+        )
     }
 }
 
@@ -95,13 +106,15 @@ private fun NavigationButtonDemoBottomSheetContent(state: NavigationButtonDemoSt
 private fun NavigationButtonDemoContent(state: NavigationButtonDemoState) {
     with(state) {
         val loader = if (hasLoader) OudsButtonLoader(null) else null
+        val navigationButtonSkeleton = if (skeleton) OudsSkeleton(rememberOudsSkeletonState()) else null
         OudsNavigationButton(
             label = label,
             chevron = chevron,
             onClick = {},
             enabled = enabled,
             loader = loader,
-            appearance = appearance
+            appearance = appearance,
+            skeleton = navigationButtonSkeleton
         )
     }
 }
@@ -120,6 +133,7 @@ private fun Code.Builder.navigationButtonDemoCodeSnippet(state: NavigationButton
                     }
                 }
                 if (appearance != OudsNavigationButtonDefaults.Appearance) typedArgument("appearance", appearance)
+                if (skeleton) skeletonArgument()
             }
         }
     }

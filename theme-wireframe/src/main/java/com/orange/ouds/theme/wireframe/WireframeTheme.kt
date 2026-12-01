@@ -20,6 +20,7 @@ import com.orange.ouds.theme.OudsDrawableResources
 import com.orange.ouds.theme.OudsThemeContract
 import com.orange.ouds.theme.OudsThemeSettings
 import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
+import com.orange.ouds.theme.tokens.deprecated.OudsDeprecatedTokens
 import com.orange.ouds.theme.tokens.material.OudsMaterialColorTokens
 import com.orange.ouds.theme.tokens.semantic.OudsBorderSemanticTokens
 import com.orange.ouds.theme.tokens.semantic.OudsColorSemanticTokens
@@ -31,6 +32,7 @@ import com.orange.ouds.theme.tokens.semantic.OudsOpacitySemanticTokens
 import com.orange.ouds.theme.tokens.semantic.OudsSizeSemanticTokens
 import com.orange.ouds.theme.tokens.semantic.OudsSpaceSemanticTokens
 import com.orange.ouds.theme.wireframe.tokens.components.WireframeComponentsTokens
+import com.orange.ouds.theme.wireframe.tokens.deprecated.WireframeDeprecatedTokens
 import com.orange.ouds.theme.wireframe.tokens.material.WireframeMaterialColorTokens
 import com.orange.ouds.theme.wireframe.tokens.semantic.WireframeBorderSemanticTokens
 import com.orange.ouds.theme.wireframe.tokens.semantic.WireframeColorSemanticTokens
@@ -41,13 +43,14 @@ import com.orange.ouds.theme.wireframe.tokens.semantic.WireframeGridSemanticToke
 import com.orange.ouds.theme.wireframe.tokens.semantic.WireframeOpacitySemanticTokens
 import com.orange.ouds.theme.wireframe.tokens.semantic.WireframeSizeSemanticTokens
 import com.orange.ouds.theme.wireframe.tokens.semantic.WireframeSpaceSemanticTokens
+import java.util.Locale
 
 const val WIREFRAME_THEME_NAME = "Wireframe"
 
 /**
  * The Wireframe theme.
  */
-class WireframeTheme : OudsThemeContract {
+open class WireframeTheme : OudsThemeContract {
 
     override val name: String
         get() = WIREFRAME_THEME_NAME
@@ -55,9 +58,8 @@ class WireframeTheme : OudsThemeContract {
     override val settings: OudsThemeSettings
         get() = OudsThemeSettings()
 
-    @Suppress("OVERRIDE_DEPRECATION")
-    override val fontFamily: FontFamily
-        get() = FontFamily(
+    override fun getFontFamily(locale: Locale): FontFamily {
+        return FontFamily(
             Font(R.font.shantellsans_extrabold, weight = FontWeight.ExtraBold),
             Font(R.font.shantellsans_extrabolditalic, weight = FontWeight.ExtraBold, style = FontStyle.Italic),
             Font(R.font.shantellsans_bold, weight = FontWeight.Bold),
@@ -71,6 +73,7 @@ class WireframeTheme : OudsThemeContract {
             Font(R.font.shantellsans_light, weight = FontWeight.Light),
             Font(R.font.shantellsans_lightitalic, weight = FontWeight.Light, style = FontStyle.Italic)
         )
+    }
 
     override val colorTokens: OudsColorSemanticTokens
         get() = WireframeColorSemanticTokens()
@@ -107,4 +110,7 @@ class WireframeTheme : OudsThemeContract {
 
     override val drawableResources: OudsDrawableResources
         get() = WireframeDrawableResources()
+
+    override val deprecatedTokens: OudsDeprecatedTokens
+        get() = WireframeDeprecatedTokens()
 }

@@ -1,6 +1,6 @@
 # OUDS Android
 
-[![minSdkVersion](https://img.shields.io/badge/minSdkVersion-23-yellowgreen?logo=android&logoColor=white)](https://apilevels.com)
+[![minSdkVersion](https://img.shields.io/badge/minSdkVersion-24-yellowgreen?logo=android&logoColor=white)](https://apilevels.com)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Orange-OpenSource/ouds-android/badge)](https://scorecard.dev/viewer/?uri=github.com/Orange-OpenSource/ouds-android)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/12397/badge)](https://www.bestpractices.dev/projects/12397)
 ![Gitleaks](https://img.shields.io/badge/protected%20by-gitleaks-blue)
@@ -30,8 +30,8 @@ library core and the theme you want to use in the `dependencies` section of your
 ```kotlin
 dependencies {
     // ...
-    implementation("com.orange.ouds.android:ouds-core:2.3.0")
-    implementation("com.orange.ouds.android:ouds-theme-orange:2.3.0")
+    implementation("com.orange.ouds.android:ouds-core:3.0.0")
+    implementation("com.orange.ouds.android:ouds-theme-orange:3.0.0")
     // ...
 }
 ```
@@ -44,8 +44,8 @@ dependencies {
 ```shell
 dependencies {
     // ...
-    implementation 'com.orange.ouds.android:ouds-core:2.3.0'
-    implementation 'com.orange.ouds.android:ouds-theme-orange:2.3.0'
+    implementation 'com.orange.ouds.android:ouds-core:3.0.0'
+    implementation 'com.orange.ouds.android:ouds-theme-orange:3.0.0'
     // ...
 }
 ```

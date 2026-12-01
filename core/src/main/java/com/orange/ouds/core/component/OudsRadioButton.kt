@@ -10,6 +10,8 @@
  * Software description: Android library of reusable graphical components
  */
 
+@file:OptIn(RestrictedOudsApi::class)
+
 package com.orange.ouds.core.component
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
@@ -46,6 +48,8 @@ import com.orange.ouds.core.component.common.OudsError
 import com.orange.ouds.core.component.common.outerBorder
 import com.orange.ouds.core.extensions.collectInteractionStateAsState
 import com.orange.ouds.core.theme.LocalHighContrastModeEnabled
+import com.orange.ouds.core.theme.LocalParentEnabled
+import com.orange.ouds.core.theme.LocalSkeleton
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.core.theme.takeUnlessHairline
 import com.orange.ouds.core.theme.value
@@ -56,6 +60,7 @@ import com.orange.ouds.core.utilities.OudsPreviewableComponent
 import com.orange.ouds.core.utilities.PreviewEnumEntries
 import com.orange.ouds.core.utilities.getPreviewEnumEntry
 import com.orange.ouds.core.utilities.getPreviewTheme
+import com.orange.ouds.foundation.RestrictedOudsApi
 import com.orange.ouds.foundation.extensions.orElse
 import com.orange.ouds.foundation.utilities.BasicPreviewParameterProvider
 import com.orange.ouds.theme.OudsThemeContract
@@ -84,9 +89,13 @@ import com.orange.ouds.theme.OudsThemeContract
  * @param error Optional [OudsError] to indicate that the radio button should appear in an error state, `null` otherwise.
  * @param interactionSource Optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this radio button. Note that if `null`
  *   is provided, interactions will still happen internally.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
  *
  * @sample com.orange.ouds.core.component.samples.OudsRadioButtonSample
  */
+@OptIn(ExperimentalVersionOverloading::class)
 @Suppress("DEPRECATION")
 @Composable
 fun OudsRadioButton(
@@ -96,13 +105,15 @@ fun OudsRadioButton(
     enabled: Boolean = true,
     readOnly: Boolean = false,
     error: OudsError? = null,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    @IntroducedAt("3.0.0") skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
+    val enabled = LocalParentEnabled.current && enabled
     val previewState = getPreviewEnumEntry<OudsControlState>()
     val isReadOnlyPreviewState = previewState == OudsControlState.ReadOnly
     val isDisabledPreviewState = previewState == OudsControlState.Disabled
     val isForbidden = error != null && (readOnly || !enabled || isReadOnlyPreviewState || isDisabledPreviewState)
-    val shape = RoundedCornerShape(OudsTheme.componentsTokens.listItem.borderRadiusItemOnly.value)
+    val shape = RoundedCornerShape(OudsTheme.components.listItem.border.radius.itemOnly)
     CheckedContent(
         expression = !isForbidden,
         exceptionMessage = {
@@ -110,14 +121,14 @@ fun OudsRadioButton(
             "An OudsRadioButton set to $parameter with error parameter activated is not allowed."
         },
         previewDashedBorderShape = shape,
-        previewDashedBorderPhase = OudsTheme.componentsTokens.listItem.borderRadiusItemOnly.value
+        previewDashedBorderPhase = OudsTheme.components.listItem.border.radius.itemOnly
     ) {
-        val radioButtonTokens = OudsTheme.componentsTokens.radioButton
+        val radioButtonTokens = OudsTheme.components.radioButton
         @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
         val interactionState by interactionSource.collectInteractionStateAsState()
-        val state = getControlState(enabled = enabled, readOnly = readOnly, interactionState = interactionState)
+        val state = getControlState(enabled = enabled, readOnly = readOnly, skeleton = skeleton, interactionState = interactionState)
         val backgroundColor = rememberInteractionColor(interactionState = interactionState) { radioButtonInteractionState ->
-            val radioButtonState = getControlState(enabled = enabled, readOnly = readOnly, interactionState = radioButtonInteractionState)
+            val radioButtonState = getControlState(enabled = enabled, readOnly = readOnly, skeleton = skeleton, interactionState = radioButtonInteractionState)
             backgroundColor(state = radioButtonState)
         }
 
@@ -125,43 +136,51 @@ fun OudsRadioButton(
             Modifier.selectable(
                 selected = selected,
                 onClick = onClick,
-                enabled = enabled && !readOnly,
+                enabled = state.areInteractionsEnabled,
                 interactionSource = interactionSource,
                 indication = interactionValuesIndication(backgroundColor),
                 role = Role.RadioButton,
             )
         } else Modifier
 
-        Box(
-            modifier = modifier
-                .widthIn(radioButtonTokens.sizeMinWidth.value)
-                .heightIn(min = radioButtonTokens.sizeMinHeight.value, max = radioButtonTokens.sizeMaxHeight.value)
-                .background(color = backgroundColor.value, shape = shape)
-                .outerBorder(state = state, shape = shape, handleHighContrastMode = true)
-                .then(selectableModifier)
-                .run {
-                    error?.message?.let { description ->
-                        semantics {
-                            error(description)
+        SkeletonLayout(
+            modifier = modifier,
+            componentState = state,
+            state = skeleton?.state,
+            securityMargin = false,
+            shape = shape
+        ) { contentModifier ->
+            Box(
+                modifier = contentModifier
+                    .widthIn(radioButtonTokens.size.minWidth)
+                    .heightIn(min = radioButtonTokens.size.minHeight, max = radioButtonTokens.size.maxHeight)
+                    .background(color = backgroundColor.value, shape = shape)
+                    .outerBorder(state = state, shape = shape, handleHighContrastMode = true)
+                    .then(selectableModifier)
+                    .run {
+                        error?.message?.let { description ->
+                            semantics {
+                                error(description)
+                            }
+                        }.orElse {
+                            this
                         }
-                    }.orElse {
-                        this
-                    }
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            OudsRadioButtonIndicator(state = state, selected = selected, error = error != null)
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                OudsRadioButtonIndicator(state = state, selected = selected, error = error != null)
+            }
         }
     }
 }
 
 @Composable
 internal fun OudsRadioButtonIndicator(state: OudsControlState, selected: Boolean, error: Boolean) {
-    val shape = RoundedCornerShape(OudsTheme.componentsTokens.radioButton.borderRadius.value)
+    val shape = RoundedCornerShape(OudsTheme.components.radioButton.border.radius)
 
     Box(
         modifier = Modifier
-            .size(OudsTheme.componentsTokens.listItem.sizeControlIndicator.value)
+            .size(OudsTheme.components.listItem.size.controlIndicator)
             .clip(shape)
             .indicatorBorder(state = state, selected = selected, error = error, shape = shape)
     ) {
@@ -191,14 +210,15 @@ private fun Modifier.indicatorBorder(state: OudsControlState, selected: Boolean,
 
 @Composable
 private fun indicatorBorderWidth(state: OudsControlState, selected: Boolean): Dp? {
-    return with(OudsTheme.componentsTokens.radioButton) {
+    return with(OudsTheme.components.radioButton) {
         when (state) {
-            OudsControlState.Enabled, OudsControlState.Disabled, OudsControlState.ReadOnly -> if (selected) borderWidthSelected else borderWidthUnselected
-            OudsControlState.Hovered -> if (selected) borderWidthSelectedHover else borderWidthUnselectedHover
-            OudsControlState.Pressed -> if (selected) borderWidthSelectedPressed else borderWidthUnselectedPressed
-            OudsControlState.Focused -> if (selected) borderWidthSelectedFocus else borderWidthUnselectedFocus
-        }.value
-    }.takeUnlessHairline
+            OudsControlState.Enabled, OudsControlState.Disabled, OudsControlState.ReadOnly -> if (selected) border.width.selected else border.width.unselected
+            OudsControlState.Hovered -> if (selected) border.width.selectedHover else border.width.unselectedHover
+            OudsControlState.Pressed -> if (selected) border.width.selectedPressed else border.width.unselectedPressed
+            OudsControlState.Focused -> if (selected) border.width.selectedFocus else border.width.unselectedFocus
+            OudsControlState.Skeleton -> null
+        }
+    }?.takeUnlessHairline
 }
 
 @Composable
@@ -219,6 +239,7 @@ private fun indicatorColor(state: OudsControlState, selected: Boolean, error: Bo
                 OudsControlState.Hovered -> hover
                 OudsControlState.Pressed -> pressed
                 OudsControlState.Focused -> focus
+                OudsControlState.Skeleton -> Color.Transparent
             }
         }
     }
@@ -236,9 +257,12 @@ private fun selectionColor(state: OudsControlState, error: Boolean): Color {
 @Suppress("DEPRECATION")
 @Composable
 private fun backgroundColor(state: OudsControlState): Color {
-    return with(OudsTheme.componentsTokens.listItem) {
+    return with(OudsTheme.componentsTokens.listItem) { // TODO Replace with `OudsTheme.components.listItem` tokens on Radio Button 1.5 upgrade
         when (state) {
-            OudsControlState.Enabled, OudsControlState.Disabled, OudsControlState.ReadOnly -> Color.Transparent
+            OudsControlState.Enabled,
+            OudsControlState.Disabled,
+            OudsControlState.ReadOnly,
+            OudsControlState.Skeleton -> Color.Transparent
             OudsControlState.Hovered -> colorBgHover.value
             OudsControlState.Pressed -> colorBgPressed.value
             OudsControlState.Focused -> colorBgFocus.value

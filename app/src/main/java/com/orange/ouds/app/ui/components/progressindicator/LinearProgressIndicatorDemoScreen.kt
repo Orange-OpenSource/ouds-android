@@ -24,12 +24,15 @@ import com.orange.ouds.app.ui.utilities.composable.CustomizationFilterChip
 import com.orange.ouds.app.ui.utilities.composable.CustomizationFilterChips
 import com.orange.ouds.app.ui.utilities.composable.CustomizationSwitchItem
 import com.orange.ouds.app.ui.utilities.composable.DemoScreen
+import com.orange.ouds.core.component.OudsColoredBoxColor
 import com.orange.ouds.core.component.OudsDeterminateLinearProgressIndicatorHelperText
 import com.orange.ouds.core.component.OudsIndeterminateLinearProgressIndicatorHelperText
 import com.orange.ouds.core.component.OudsLinearProgressIndicator
+import com.orange.ouds.foundation.InternalOudsApi
 import com.orange.ouds.foundation.extensions.toSentenceCase
 import com.orange.ouds.theme.OudsVersion
 
+@OptIn(InternalOudsApi::class)
 @Composable
 fun LinearProgressIndicatorDemoScreen() {
     val state = rememberLinearProgressIndicatorDemoState()
@@ -38,7 +41,7 @@ fun LinearProgressIndicatorDemoScreen() {
         bottomSheetContent = { LinearProgressIndicatorDemoBottomSheetContent(state = state) },
         codeSnippet = { linearProgressIndicatorDemoCodeSnippet(state = state) },
         demoContent = { LinearProgressIndicatorDemoContent(state = state) },
-        demoContentOnColoredBox = state.onColoredBox,
+        demoContentOnColor = if (state.onColoredBox) OudsColoredBoxColor.BrandPrimary else null,
         version = OudsVersion.Component.LinearProgressIndicator
     )
 }
