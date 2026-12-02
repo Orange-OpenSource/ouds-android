@@ -159,6 +159,9 @@ private const val ComponentName = "OudsChatInput"
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
+ *
+ * @sample com.orange.ouds.core.component.samples.OudsChatInputStateBasedSample
+ * @sample com.orange.ouds.core.component.samples.OudsChatInputStateBasedErrorSample
  */
 @Composable
 fun OudsChatInput(
@@ -271,6 +274,10 @@ fun OudsChatInput(
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
+ *
+ * @sample com.orange.ouds.core.component.samples.OudsChatInputStateBasedSample
+ * @sample com.orange.ouds.core.component.samples.OudsChatInputStateBasedWithAnnotatedErrorMessageSample
+ * @sample com.orange.ouds.core.component.samples.OudsChatInputStateBasedWithAnnotatedHelperTextSample
  */
 @Composable
 fun OudsChatInput(
@@ -392,7 +399,7 @@ private fun OudsChatInput(
                     state = textFieldState,
                     enabled = state.areInteractionsEnabled,
                     readOnly = readOnly,
-                    textStyle = textInputTextStyle(state = state),//decorativeContentColor(state = state)
+                    textStyle = textInputTextStyle(state = state),
                     lineLimits = TextFieldLineLimits.MultiLine(
                         minHeightInLines = ChatInputMinLines,
                         maxHeightInLines = if (autoResize) textAreaMaxLines else ChatInputMinLines
@@ -488,6 +495,9 @@ private fun OudsChatInput(
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
+ *
+ * @sample com.orange.ouds.core.component.samples.OudsChatInputValueBasedSample
+ * @sample com.orange.ouds.core.component.samples.OudsChatInputValueBasedErrorSample
  */
 @Composable
 fun OudsChatInput(
@@ -600,6 +610,10 @@ fun OudsChatInput(
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
+ *
+ * @sample com.orange.ouds.core.component.samples.OudsChatInputValueBasedSample
+ * @sample com.orange.ouds.core.component.samples.OudsChatInputValueBasedWithAnnotatedErrorMessageSample
+ * @sample com.orange.ouds.core.component.samples.OudsChatInputValueBasedWithAnnotatedHelperTextSample
  */
 @Composable
 fun OudsChatInput(
@@ -1521,6 +1535,7 @@ private val previewParameterValues: List<OudsChatInputPreviewParameter>
         val placeholder = "Placeholder"
         val error = OudsError("Error message.")
         val helperText = "Helper text."
+        val errorText = "Error text"
         return listOf(
             OudsChatInputPreviewParameter(value = "", label = label),
             OudsChatInputPreviewParameter(
@@ -1541,7 +1556,8 @@ private val previewParameterValues: List<OudsChatInputPreviewParameter>
                 helperText = helperText,
                 helperLink = OudsTextInputHelperLink("Helper link") {}
             ),
-            OudsChatInputPreviewParameter("Error text", label = label, error = error, helperText = helperText),
-            OudsChatInputPreviewParameter("", label = label, outlined = true)
+            OudsChatInputPreviewParameter(errorText, label = label, error = error, helperText = helperText),
+            OudsChatInputPreviewParameter("", label = label, outlined = true),
+            OudsChatInputPreviewParameter(errorText, label = label, error = error, outlined = true)
         )
     }
