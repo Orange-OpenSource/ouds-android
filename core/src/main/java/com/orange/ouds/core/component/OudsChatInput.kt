@@ -318,7 +318,7 @@ internal fun OudsChatInputDecorator(
                     .padding(
                         start = textInputTokens.space.paddingInline.default,
                         end = with(textInputTokens) {
-                            if (hasError || state == OudsTextInputState.Loading) space.paddingInline.trailingAction else space.paddingInline.default
+                            if (hasError || state == OudsTextInputState.Loading) space.paddingInline.leadingTrailingAction else space.paddingInline.default
                         }
                     )
                     .heightIn(min = textInputTokens.size.minHeight)
@@ -372,7 +372,7 @@ internal fun OudsChatInputDecorator(
             Row(
                 modifier = Modifier
                     .padding(bottom = textInputTokens.space.paddingBlock.default)
-                    .padding(horizontal = textInputTokens.space.paddingInline.trailingAction)
+                    .padding(horizontal = textInputTokens.space.paddingInline.leadingTrailingAction)
                     .height(IntrinsicSize.Min),
                 verticalAlignment = Alignment.CenterVertically
             ) {
