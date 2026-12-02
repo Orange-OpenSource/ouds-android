@@ -82,16 +82,20 @@ import com.orange.ouds.core.theme.LocalThemeSettings
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.core.utilities.OudsPreview
 import com.orange.ouds.core.utilities.OudsPreviewDevice
+import com.orange.ouds.core.utilities.OudsPreviewLightDark
 import com.orange.ouds.core.utilities.OudsPreviewableComponent
 import com.orange.ouds.core.utilities.PreviewCustomContent
 import com.orange.ouds.core.utilities.PreviewEnumEntries
 import com.orange.ouds.core.utilities.PreviewPaddingDefault
+import com.orange.ouds.core.utilities.buildPreviewAnnotatedErrorMessage
+import com.orange.ouds.core.utilities.buildPreviewAnnotatedHelperText
 import com.orange.ouds.core.utilities.getPreviewTheme
 import com.orange.ouds.core.utilities.mapSettings
 import com.orange.ouds.core.utilities.rememberRainbowHeartPainter
 import com.orange.ouds.foundation.RestrictedOudsApi
 import com.orange.ouds.foundation.utilities.BasicPreviewParameterProvider
 import com.orange.ouds.theme.OudsThemeContract
+import com.orange.ouds.theme.OudsThemeSettings
 
 private const val ComponentName = "OudsChatInput"
 
@@ -99,6 +103,11 @@ private const val ComponentName = "OudsChatInput"
 /**
  * Chat input is a UI element that enables users to compose and send messages within a conversational interface. It provides a dedicated text entry area,
  * typically combined with a send action, to facilitate direct communication between users and a support service, or a conversational agent.
+ *
+ * Rounded corners can be enabled or disabled using [OudsThemeSettings.roundedCornerChatInputs] property in the settings of the theme provided when calling
+ * the [com.orange.ouds.core.theme.OudsTheme] method.
+ *
+ * An overload accepting annotated types is available for rich text formatting.
  *
  * > Design name: Chat Input
  *
@@ -174,6 +183,173 @@ fun OudsChatInput(
     autoResize: Boolean = true,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
+    OudsChatInput(
+        textFieldState = textFieldState,
+        onSend = onSend,
+        modifier = modifier,
+        label = label,
+        placeholder = placeholder,
+        bottomIconButtons = bottomIconButtons,
+        bottomContent = bottomContent,
+        enabled = enabled,
+        readOnly = readOnly,
+        loader = loader,
+        outlined = outlined,
+        error = error,
+        helperText = helperText,
+        annotatedHelperText = null,
+        helperLink = helperLink,
+        constrainedMaxWidth = constrainedMaxWidth,
+        keyboardOptions = keyboardOptions,
+        onKeyboardAction = onKeyboardAction,
+        onTextLayout = onTextLayout,
+        inputTransformation = inputTransformation,
+        outputTransformation = outputTransformation,
+        interactionSource = interactionSource,
+        autoResize = autoResize,
+        skeleton = skeleton
+    )
+}
+
+// TODO Add design guideline link when available
+/**
+ * Chat input is a UI element that enables users to compose and send messages within a conversational interface. It provides a dedicated text entry area,
+ * typically combined with a send action, to facilitate direct communication between users and a support service, or a conversational agent.
+ *
+ * Rounded corners can be enabled or disabled using [OudsThemeSettings.roundedCornerChatInputs] property in the settings of the theme provided when calling
+ * the [com.orange.ouds.core.theme.OudsTheme] method.
+ *
+ * An overload accepting plain types is available for simple text without formatting.
+ *
+ * > Design name: Chat Input
+ *
+ * > Design version: 1.0.0
+ *
+ * @param textFieldState The editable text state of the chat input, including both the text itself and position of the cursor or selection.
+ * @param onSend Callback invoked when the send button is clicked.
+ * @param modifier [Modifier] applied to the chat input.
+ * @param label Label of the chat input. It describes the purpose of the input.
+ * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
+ * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options.
+ * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
+ * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
+ *   True by default.
+ * @param readOnly Controls the read-only state of the chat input. When `true`, the text is visible but not editable.
+ *   False by default.
+ * @param loader An optional loading progress indicator displayed in the chat input to indicate an ongoing operation.
+ * @param outlined Controls the style of the chat input. When `true`, it displays a minimalist input with a transparent background and a visible
+ *   stroke outlining the field.
+ * @param error Optional [OudsError] to indicate that the user input does not meet validation rules or expected formatting. Pass `null` if there is no error.
+ * @param helperText An annotated helper text displayed below the chat input. It conveys additional information about the input field, such as how it will be
+ *   used. It should ideally only take up a single line, though it may wrap to multiple lines if required.
+ * @param helperLink An optional helper link displayed below or in place of the helper text.
+ * @param constrainedMaxWidth When `true`, the chat input width is constrained to a maximum value defined by the design system.
+ *   When `false`, no specific width constraint is applied, allowing the component to size itself or follow external modifiers.
+ *   Defaults to `false`.
+ * @param keyboardOptions Software keyboard options that contain configurations such as [KeyboardType] and [ImeAction].
+ * @param onKeyboardAction Called when the user presses the action button in the input method editor (IME), or by pressing the enter key on a hardware keyboard.
+ *   By default, this parameter is null, and would execute the default behavior for a received IME Action e.g., [ImeAction.Done] would close the keyboard,
+ *   [ImeAction.Next] would switch the focus to the next focusable item on the screen.
+ * @param onTextLayout Callback that is executed when the text layout becomes queryable. The callback receives a function that returns a [TextLayoutResult] if
+ *   the layout can be calculated, or null if it cannot. The function reads the layout result from a snapshot state object, and will invalidate its caller when
+ *   the layout result changes. A [TextLayoutResult] object contains paragraph information, size of the text, baselines and other details. The callback can be
+ *   used to add additional decoration or functionality to the text. For example, to draw a cursor or selection around the text. [Density] scope is the one that
+ *   was used while creating the given text layout.
+ * @param inputTransformation An optional [InputTransformation] that will be used to transform changes to the [TextFieldState] made by the user. The transformation
+ *   will be applied to changes made by hardware and software keyboard events, pasting or dropping text, accessibility services, and tests. The transformation
+ *   will _not_ be applied when changing the [textFieldState] programmatically, or when the transformation is changed. If the transformation is changed on an
+ *   existing text field, it will be applied to the next user edit. The transformation will not immediately affect the current [textFieldState].
+ * @param outputTransformation An optional [OutputTransformation] that transforms how the contents of the text field are presented.
+ * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this chat input. Note that if `null`
+ *   is provided, interactions will still happen internally.
+ * @param autoResize Controls the component expansion. When `true`, above one line of text, the field automatically increases in height as the user types their
+ * comment. Otherwise, the height of the field remains fixed even if the text entered by the user exceeds 3 lines.
+ *   True by default.
+ * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
+ *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
+ *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
+ */
+@Composable
+fun OudsChatInput(
+    textFieldState: TextFieldState,
+    onSend: () -> Unit,
+    modifier: Modifier = Modifier,
+    label: String? = null,
+    placeholder: String? = null,
+    bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
+    bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
+    enabled: Boolean = true,
+    readOnly: Boolean = false,
+    loader: OudsTextInputLoader? = null,
+    outlined: Boolean = false,
+    error: OudsError? = null,
+    helperText: OudsAnnotatedHelperText,
+    helperLink: OudsTextInputHelperLink? = null,
+    constrainedMaxWidth: Boolean = false,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    onKeyboardAction: KeyboardActionHandler? = null,
+    onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
+    inputTransformation: InputTransformation? = null,
+    outputTransformation: OutputTransformation? = null,
+    interactionSource: MutableInteractionSource? = null,
+    autoResize: Boolean = true,
+    skeleton: OudsSkeleton? = LocalSkeleton.current
+) {
+    OudsChatInput(
+        textFieldState = textFieldState,
+        onSend = onSend,
+        modifier = modifier,
+        label = label,
+        placeholder = placeholder,
+        bottomIconButtons = bottomIconButtons,
+        bottomContent = bottomContent,
+        enabled = enabled,
+        readOnly = readOnly,
+        loader = loader,
+        outlined = outlined,
+        error = error,
+        helperText = null,
+        annotatedHelperText = helperText,
+        helperLink = helperLink,
+        constrainedMaxWidth = constrainedMaxWidth,
+        keyboardOptions = keyboardOptions,
+        onKeyboardAction = onKeyboardAction,
+        onTextLayout = onTextLayout,
+        inputTransformation = inputTransformation,
+        outputTransformation = outputTransformation,
+        interactionSource = interactionSource,
+        autoResize = autoResize,
+        skeleton = skeleton
+    )
+}
+
+@Composable
+private fun OudsChatInput(
+    textFieldState: TextFieldState,
+    onSend: () -> Unit,
+    modifier: Modifier = Modifier,
+    label: String? = null,
+    placeholder: String? = null,
+    bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
+    bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
+    enabled: Boolean = true,
+    readOnly: Boolean = false,
+    loader: OudsTextInputLoader? = null,
+    outlined: Boolean = false,
+    error: OudsError? = null,
+    helperText: String? = null,
+    annotatedHelperText: OudsAnnotatedHelperText? = null,
+    helperLink: OudsTextInputHelperLink? = null,
+    constrainedMaxWidth: Boolean = false,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    onKeyboardAction: KeyboardActionHandler? = null,
+    onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
+    inputTransformation: InputTransformation? = null,
+    outputTransformation: OutputTransformation? = null,
+    interactionSource: MutableInteractionSource? = null,
+    autoResize: Boolean = true,
+    skeleton: OudsSkeleton? = LocalSkeleton.current
+) {
     @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val interactionState by interactionSource.collectInteractionStateAsState()
     val state = getTextInputState(enabled = enabled, readOnly = readOnly, loader = loader, skeleton = skeleton, interactionState = interactionState)
@@ -204,7 +380,7 @@ fun OudsChatInput(
                     null,
                     error,
                     helperText,
-                    null,
+                    annotatedHelperText,
                     helperLink,
                     state
                 )
@@ -239,7 +415,7 @@ fun OudsChatInput(
                             outlined = outlined,
                             error = error,
                             helperText = helperText,
-                            annotatedHelperText = null,
+                            annotatedHelperText = annotatedHelperText,
                             helperLink = helperLink,
                             constrainedMaxWidth = constrainedMaxWidth,
                             scrollState = scrollState,
@@ -546,7 +722,7 @@ internal fun PreviewOudsChatInput(
     parameter: OudsChatInputPreviewParameter
 ) = OudsPreview(theme = theme, darkThemeEnabled = darkThemeEnabled) {
     with(parameter) {
-        PreviewEnumEntries<OudsTextInputState>(maxEnumEntriesInEachRow = 1) { state ->
+        PreviewEnumEntries<OudsTextInputState>(maxEnumEntriesInEachRow = 1) { _ ->
             OudsChatInput(
                 textFieldState = rememberTextFieldState(value),
                 onSend = {},
@@ -627,26 +803,27 @@ internal fun PreviewOudsChatInputAutoResize(
     }
 }
 
-//@OudsPreviewLightDark
-//@Composable
-//@Suppress("PreviewShouldNotBeCalledRecursively")
-//private fun PreviewOudsChatInputWithRichText(@PreviewParameter(OudsChatInputWithRichTextPreviewParameterProvider::class) error: Boolean) {
-//    PreviewOudsChatInputWithRichText(theme = getPreviewTheme(), darkThemeEnabled = isSystemInDarkTheme(), error = error)
-//}
-//
-//@Composable
-//internal fun PreviewOudsChatInputWithRichText(
-//    theme: OudsThemeContract,
-//    darkThemeEnabled: Boolean,
-//    error: Boolean
-//) = OudsPreview(theme = theme, darkThemeEnabled = darkThemeEnabled) {
-//    OudsChatInput(
-//        textFieldState = rememberTextFieldState(),
-//        label = "Label",
-//        error = if (error) OudsError(buildPreviewAnnotatedErrorMessage()) else null,
-//        helperText = buildPreviewAnnotatedHelperText(),
-//    )
-//}
+@OudsPreviewLightDark
+@Composable
+@Suppress("PreviewShouldNotBeCalledRecursively")
+private fun PreviewOudsChatInputWithRichText(@PreviewParameter(OudsChatInputWithRichTextPreviewParameterProvider::class) error: Boolean) {
+    PreviewOudsChatInputWithRichText(theme = getPreviewTheme(), darkThemeEnabled = isSystemInDarkTheme(), error = error)
+}
+
+@Composable
+internal fun PreviewOudsChatInputWithRichText(
+    theme: OudsThemeContract,
+    darkThemeEnabled: Boolean,
+    error: Boolean
+) = OudsPreview(theme = theme, darkThemeEnabled = darkThemeEnabled) {
+    OudsChatInput(
+        textFieldState = rememberTextFieldState(),
+        onSend = {},
+        label = "Label",
+        error = if (error) OudsError(buildPreviewAnnotatedErrorMessage()) else null,
+        helperText = buildPreviewAnnotatedHelperText(),
+    )
+}
 
 @Preview(heightDp = OudsPreviewableComponent.ChatInput.WithUntintedBottomIconButton.PreviewHeightDp, device = OudsPreviewDevice)
 @Composable
@@ -686,6 +863,8 @@ internal class OudsChatInputPreviewParameterProvider : BasicPreviewParameterProv
 internal class OudsChatInputConstrainedMaxWidthPreviewParameterProvider : BasicPreviewParameterProvider<Boolean>(false, true)
 
 internal class OudsChatInputAutoResizePreviewParameterProvider : BasicPreviewParameterProvider<Boolean>(false, true)
+
+internal class OudsChatInputWithRichTextPreviewParameterProvider : BasicPreviewParameterProvider<Boolean>(false, true)
 
 private val previewParameterValues: List<OudsChatInputPreviewParameter>
     get() {
