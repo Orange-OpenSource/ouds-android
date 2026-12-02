@@ -32,6 +32,7 @@ import com.orange.ouds.core.component.OudsChatInputAutoResizePreviewParameterPro
 import com.orange.ouds.core.component.OudsChatInputConstrainedMaxWidthPreviewParameterProvider
 import com.orange.ouds.core.component.OudsChatInputPreviewParameter
 import com.orange.ouds.core.component.OudsChatInputPreviewParameterProvider
+import com.orange.ouds.core.component.OudsChatInputWithRichTextPreviewParameterProvider
 import com.orange.ouds.core.component.OudsCheckboxHighContrastModePreviewParameterProvider
 import com.orange.ouds.core.component.OudsCheckboxItemHighContrastModePreviewParameter
 import com.orange.ouds.core.component.OudsCheckboxItemHighContrastModePreviewParameterProvider
@@ -131,6 +132,7 @@ import com.orange.ouds.core.component.PreviewOudsCenterAlignedTopAppBar
 import com.orange.ouds.core.component.PreviewOudsChatInput
 import com.orange.ouds.core.component.PreviewOudsChatInputAutoResize
 import com.orange.ouds.core.component.PreviewOudsChatInputConstrainedMaxWidth
+import com.orange.ouds.core.component.PreviewOudsChatInputWithRichText
 import com.orange.ouds.core.component.PreviewOudsChatInputWithUntintedBottomIconButton
 import com.orange.ouds.core.component.PreviewOudsChatInputWithoutRoundedCorners
 import com.orange.ouds.core.component.PreviewOudsCheckbox
@@ -823,22 +825,21 @@ interface OudsPreviewableComponent {
             override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
         }
 
-        //        
-//        @InternalOudsApi
-//        object WithRichText : OudsPreviewableComponent {
-//
-//            override val parameters: List<Any> = OudsTextInputWithRichTextPreviewParameterProvider().values.toList()
-//
-//            @Composable
-//            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
-//                PreviewOudsTextInputWithRichText(
-//                    theme = theme,
-//                    darkThemeEnabled = darkThemeEnabled,
-//                    error = parameter as Boolean
-//                )
-//            }
-//        }
-//
+        @InternalOudsApi
+        object WithRichText : OudsPreviewableComponent {
+
+            override val parameters: List<Any> = OudsChatInputWithRichTextPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsChatInputWithRichText(
+                    theme = theme,
+                    darkThemeEnabled = darkThemeEnabled,
+                    error = parameter as Boolean
+                )
+            }
+        }
+
         @InternalOudsApi
         object WithUntintedBottomIconButton : OudsPreviewableComponent {
 
