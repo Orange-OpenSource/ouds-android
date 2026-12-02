@@ -69,19 +69,19 @@ internal class OudsChatInputTest {
         }
     }
 
-//    @RunWith(Parameterized::class)
-//    class WithRichText(parameter: Any) : OudsComponentSnapshotTest(
-//        OudsPreviewableComponent.TextInput.WithRichText,
-//        parameter,
-//        OudsComponentTestSuite.theme
-//    ) {
-//
-//        companion object {
-//            @JvmStatic
-//            @Parameterized.Parameters
-//            internal fun data() = OudsPreviewableComponent.TextInput.WithRichText.parameters
-//        }
-//    }
+    @RunWith(Parameterized::class)
+    class WithRichText(parameter: Any) : OudsComponentSnapshotTest(
+        OudsPreviewableComponent.ChatInput.WithRichText,
+        parameter,
+        OudsComponentTestSuite.theme
+    ) {
+
+        companion object {
+            @JvmStatic
+            @Parameterized.Parameters
+            internal fun data() = OudsPreviewableComponent.ChatInput.WithRichText.parameters
+        }
+    }
 
     class WithUntintedBottomIconButton : OudsComponentSnapshotTest(
         OudsPreviewableComponent.ChatInput.WithUntintedBottomIconButton,
