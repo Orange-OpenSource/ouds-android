@@ -15,11 +15,8 @@ package com.orange.ouds.app.ui.components.listitem
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.material3.PrimaryScrollableTabRow
@@ -27,7 +24,6 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -45,6 +41,7 @@ import com.orange.ouds.app.ui.utilities.FunctionCall
 import com.orange.ouds.app.ui.utilities.FunctionCall.Builder
 import com.orange.ouds.app.ui.utilities.LocalThemeDrawableResources
 import com.orange.ouds.app.ui.utilities.ThemeDrawableResources
+import com.orange.ouds.app.ui.utilities.composable.CustomContentDemo
 import com.orange.ouds.app.ui.utilities.composable.CustomizationFilterChip
 import com.orange.ouds.app.ui.utilities.composable.CustomizationFilterChips
 import com.orange.ouds.app.ui.utilities.composable.CustomizationSwitchItem
@@ -55,8 +52,6 @@ import com.orange.ouds.app.ui.utilities.rememberUntintedIconPainter
 import com.orange.ouds.core.component.OudsAlertMessage
 import com.orange.ouds.core.component.OudsAlertMessageStatus
 import com.orange.ouds.core.component.OudsBadgeStatus
-import com.orange.ouds.core.component.OudsLabelText
-import com.orange.ouds.core.component.OudsLabelTextSize
 import com.orange.ouds.core.component.OudsListItemContent
 import com.orange.ouds.core.component.OudsListItemDefaults
 import com.orange.ouds.core.component.OudsListItemIcon
@@ -75,7 +70,6 @@ import com.orange.ouds.core.component.OudsSmallListItemTrailing
 import com.orange.ouds.core.component.OudsTagAppearance
 import com.orange.ouds.core.component.OudsTagSize
 import com.orange.ouds.core.component.OudsTagStatus
-import com.orange.ouds.core.component.OudsTextWeight
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.foundation.extensions.toSentenceCase
 import kotlinx.coroutines.launch
@@ -209,7 +203,7 @@ private fun GeneralEnabledCustomization(state: BaseListItemDemoState) {
 private fun GeneralBottomContentCustomization(state: BaseListItemDemoState) {
     with(state) {
         CustomizationSwitchItem(
-            label = stringResource(R.string.app_components_listItem_bottomContent_tech),
+            label = stringResource(R.string.app_components_common_bottomContent_tech),
             checked = bottomContent,
             onCheckedChange = { bottomContent = it },
         )
@@ -741,21 +735,7 @@ fun getBaseListItemContentOrNull(contentActivated: Boolean): @Composable (OudsLi
     if (contentActivated) getBaseListItemContent() else null
 
 fun getBaseListItemContent(modifier: Modifier = Modifier): @Composable (OudsListItemScope.() -> Unit) = {
-    val enabled = state != OudsListItemState.Disabled
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(if (enabled) OudsTheme.colorScheme.surface.status.info.muted else OudsTheme.colorScheme.action.disabled)
-            .padding(all = OudsTheme.spaces.fixed.twoExtraSmall),
-        contentAlignment = Alignment.Center
-    ) {
-        OudsLabelText(
-            text = stringResource(R.string.app_components_common_content_tech),
-            size = OudsLabelTextSize.Small,
-            weight = OudsTextWeight.Strong,
-            color = if (enabled) OudsTheme.colorScheme.content.onStatus.info.muted else OudsTheme.colorScheme.content.onAction.disabled
-        )
-    }
+    CustomContentDemo(modifier = modifier, enabled = state != OudsListItemState.Disabled)
 }
 
 fun FunctionCall.Builder.baseListItemArguments(state: BaseListItemDemoState, themeDrawableResources: ThemeDrawableResources) {

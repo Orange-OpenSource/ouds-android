@@ -140,6 +140,11 @@
     <string name="app_components_card_contentExampleTagLabel_label">جديد</string>
     <string name="app_components_card_contentExampleButtonLabel_label">أمر</string>
 
+    <!-- Components: chat input -->
+    <string name="app_components_chatInput_description_text">Chat input هو عنصر واجهة مستخدم يتيح للمستخدمين صياغة الرسائل وإرسالها ضمن واجهة تفاعلية قائمة على المحادثة.</string>
+    <string name="app_components_chatInput_annotatedErrorMessage_text"><![CDATA[الرسالة <b>لا يمكن أن تكون فارغة</b>.]]></string>
+    <string name="app_components_chatInput_annotatedHelperText_text"><![CDATA[أرسل رسالتك واضغط على <b>المبعوث</b>.]]></string>
+
     <!-- Components: checkbox -->
     <string name="app_components_checkbox_description_text">Checkbox هو عنصر واجهة مستخدم يسمح باختيار خيارات متعددة من مجموعة من الخيارات غير الحصرية.</string>
     <string name="app_components_checkbox_checkbox_a11y">وصف محتوى مربع الاختيار %s</string>

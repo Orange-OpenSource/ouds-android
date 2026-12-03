@@ -53,6 +53,8 @@ import com.orange.ouds.core.component.OudsButton
 import com.orange.ouds.core.component.OudsButtonAppearance
 import com.orange.ouds.core.component.OudsCard
 import com.orange.ouds.core.component.OudsCardStyle
+import com.orange.ouds.core.component.OudsChatInput
+import com.orange.ouds.core.component.OudsChatInputBottomIconButton
 import com.orange.ouds.core.component.OudsCheckbox
 import com.orange.ouds.core.component.OudsCircularProgressIndicator
 import com.orange.ouds.core.component.OudsColoredBox
@@ -164,6 +166,27 @@ fun CardIllustration() = ComponentIllustration {
             Box(modifier = Modifier.height(cardHeight))
         }
     }
+}
+
+@Composable
+fun ChatInputIllustration() = ComponentIllustration {
+    OudsChatInput(
+        modifier = Modifier.padding(horizontal = 12.dp),
+        textFieldState = rememberTextFieldState(),
+        onSend = { },
+        label = stringResource(id = R.string.app_components_common_label_label),
+        bottomIconButtons = mutableListOf<OudsChatInputBottomIconButton>().apply {
+            repeat(3) {
+                add(
+                    OudsChatInputBottomIconButton(
+                        painter = painterResource(LocalThemeDrawableResources.current.tipsAndTricks),
+                        contentDescription = "",
+                        onClick = { }
+                    )
+                )
+            }
+        }
+    )
 }
 
 @Composable
