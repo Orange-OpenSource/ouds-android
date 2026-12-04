@@ -15,6 +15,7 @@ package com.orange.ouds.app.ui.components.topappbar
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -132,7 +133,7 @@ class TopAppBarDemoState(
 
     var title: String by mutableStateOf(title)
 
-    var actionCount: Int by mutableStateOf(actionCount)
+    var actionCount: Int by mutableIntStateOf(actionCount)
 
     val actions: List<Action>
         get() = List(actionCount) { index ->

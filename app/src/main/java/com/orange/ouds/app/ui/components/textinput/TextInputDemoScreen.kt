@@ -158,7 +158,7 @@ private fun TextInputDemoBottomSheetContent(state: TextInputDemoState) {
         )
         CustomizationTextInput(
             applyTopPadding = true,
-            label = stringResource(R.string.app_components_textInput_helperLink_tech),
+            label = stringResource(R.string.app_components_common_helperLink_tech),
             value = helperLink,
             onValueChange = { value -> helperLink = value }
         )

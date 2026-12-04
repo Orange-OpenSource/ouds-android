@@ -74,6 +74,16 @@ public final class com/orange/ouds/core/component/ComposableSingletons$OudsCardK
 	public final fun getLambda$856086497$core ()Lkotlin/jvm/functions/Function3;
 }
 
+public final class com/orange/ouds/core/component/ComposableSingletons$OudsChatInputKt {
+	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsChatInputKt;
+	public fun <init> ()V
+	public final fun getLambda$-1176896053$core ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-282681153$core ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-607228242$core ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1736672134$core ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$36662972$core ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class com/orange/ouds/core/component/ComposableSingletons$OudsCheckboxItemKt {
 	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsCheckboxItemKt;
 	public fun <init> ()V
@@ -745,6 +755,49 @@ public final class com/orange/ouds/core/component/OudsCardStyle$Filled : com/ora
 public final class com/orange/ouds/core/component/OudsCardStyle$Outlined : com/orange/ouds/core/component/OudsCardStyle {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/orange/ouds/core/component/OudsCardStyle$Outlined;
+}
+
+public final class com/orange/ouds/core/component/OudsChatInputBottomIconButton : com/orange/ouds/core/component/content/OudsComponentIcon {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/graphics/ImageBitmap;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/ImageBitmap;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/orange/ouds/core/component/OudsChatInputBottomIconButton$ExtraParameters : com/orange/ouds/core/component/content/OudsComponentContent$ExtraParameters {
+	public static final field $stable I
+}
+
+public final class com/orange/ouds/core/component/OudsChatInputKt {
+	public static final fun OudsChatInput (Landroidx/compose/foundation/text/input/TextFieldState;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function3;ZZLcom/orange/ouds/core/component/OudsTextInputLoader;ZLcom/orange/ouds/core/component/common/OudsError;Lcom/orange/ouds/core/component/common/text/OudsAnnotatedHelperText;Lcom/orange/ouds/core/component/OudsTextInputHelperLink;ZLandroidx/compose/foundation/text/KeyboardOptions;Landroidx/compose/foundation/text/input/KeyboardActionHandler;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/text/input/InputTransformation;Landroidx/compose/foundation/text/input/OutputTransformation;Landroidx/compose/foundation/interaction/MutableInteractionSource;ZLcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/runtime/Composer;IIII)V
+	public static final fun OudsChatInput (Landroidx/compose/foundation/text/input/TextFieldState;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function3;ZZLcom/orange/ouds/core/component/OudsTextInputLoader;ZLcom/orange/ouds/core/component/common/OudsError;Ljava/lang/String;Lcom/orange/ouds/core/component/OudsTextInputHelperLink;ZLandroidx/compose/foundation/text/KeyboardOptions;Landroidx/compose/foundation/text/input/KeyboardActionHandler;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/text/input/InputTransformation;Landroidx/compose/foundation/text/input/OutputTransformation;Landroidx/compose/foundation/interaction/MutableInteractionSource;ZLcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/runtime/Composer;IIII)V
+	public static final fun OudsChatInput (Landroidx/compose/ui/text/input/TextFieldValue;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function3;ZZLcom/orange/ouds/core/component/OudsTextInputLoader;ZLcom/orange/ouds/core/component/common/OudsError;Lcom/orange/ouds/core/component/common/text/OudsAnnotatedHelperText;Lcom/orange/ouds/core/component/OudsTextInputHelperLink;ZLandroidx/compose/foundation/text/KeyboardOptions;Landroidx/compose/foundation/text/KeyboardActions;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/text/input/VisualTransformation;Landroidx/compose/foundation/interaction/MutableInteractionSource;ZLcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/runtime/Composer;IIII)V
+	public static final fun OudsChatInput (Landroidx/compose/ui/text/input/TextFieldValue;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function3;ZZLcom/orange/ouds/core/component/OudsTextInputLoader;ZLcom/orange/ouds/core/component/common/OudsError;Ljava/lang/String;Lcom/orange/ouds/core/component/OudsTextInputHelperLink;ZLandroidx/compose/foundation/text/KeyboardOptions;Landroidx/compose/foundation/text/KeyboardActions;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/text/input/VisualTransformation;Landroidx/compose/foundation/interaction/MutableInteractionSource;ZLcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/runtime/Composer;IIII)V
+	public static final fun OudsChatInput (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function3;ZZLcom/orange/ouds/core/component/OudsTextInputLoader;ZLcom/orange/ouds/core/component/common/OudsError;Lcom/orange/ouds/core/component/common/text/OudsAnnotatedHelperText;Lcom/orange/ouds/core/component/OudsTextInputHelperLink;ZLandroidx/compose/foundation/text/KeyboardOptions;Landroidx/compose/foundation/text/KeyboardActions;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/text/input/VisualTransformation;Landroidx/compose/foundation/interaction/MutableInteractionSource;ZLcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/runtime/Composer;IIII)V
+	public static final fun OudsChatInput (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function3;ZZLcom/orange/ouds/core/component/OudsTextInputLoader;ZLcom/orange/ouds/core/component/common/OudsError;Ljava/lang/String;Lcom/orange/ouds/core/component/OudsTextInputHelperLink;ZLandroidx/compose/foundation/text/KeyboardOptions;Landroidx/compose/foundation/text/KeyboardActions;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/text/input/VisualTransformation;Landroidx/compose/foundation/interaction/MutableInteractionSource;ZLcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/runtime/Composer;IIII)V
+}
+
+public final class com/orange/ouds/core/component/OudsChatInputScope {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun getState ()Lcom/orange/ouds/core/component/OudsChatInputState;
+}
+
+public final class com/orange/ouds/core/component/OudsChatInputState : java/lang/Enum, com/orange/ouds/core/component/common/OudsComponentState {
+	public static final field Disabled Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field Enabled Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field Focused Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field Hovered Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field Loading Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field ReadOnly Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static final field Skeleton Lcom/orange/ouds/core/component/OudsChatInputState;
+	public fun getAreInteractionsEnabled ()Z
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/orange/ouds/core/component/OudsChatInputState;
+	public static fun values ()[Lcom/orange/ouds/core/component/OudsChatInputState;
 }
 
 public final class com/orange/ouds/core/component/OudsCheckboxItemKt {

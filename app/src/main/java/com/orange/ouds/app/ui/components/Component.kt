@@ -26,6 +26,7 @@ import com.orange.ouds.app.ui.components.button.ButtonDemoScreen
 import com.orange.ouds.app.ui.components.button.NavigationButtonDemoScreen
 import com.orange.ouds.app.ui.components.card.ActionCardDemoScreen
 import com.orange.ouds.app.ui.components.card.CardDemoScreen
+import com.orange.ouds.app.ui.components.chatinput.ChatInputDemoScreen
 import com.orange.ouds.app.ui.components.checkbox.CheckboxDemoScreen
 import com.orange.ouds.app.ui.components.checkbox.CheckboxItemDemoScreen
 import com.orange.ouds.app.ui.components.chip.FilterChipDemoScreen
@@ -116,6 +117,13 @@ sealed class Component(
         R.string.app_components_card_description_text,
         { CardIllustration() },
         listOf(Variant.Card, Variant.ActionCard)
+    )
+
+    data object ChatInput : Component(
+        R.string.app_components_chatInput_tech,
+        R.string.app_components_chatInput_description_text,
+        { ChatInputIllustration() },
+        demoScreen = { ChatInputDemoScreen() }
     )
 
     data object Checkbox : Component(

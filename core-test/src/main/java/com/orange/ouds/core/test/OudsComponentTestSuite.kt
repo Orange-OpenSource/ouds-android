@@ -26,6 +26,7 @@ import org.junit.runners.Suite
     OudsButtonTest::class,
     OudsCardTest::class,
     OudsCardItemTest::class,
+    OudsChatInputTest::class,
     OudsCheckboxItemTest::class,
     OudsCheckboxTest::class,
     OudsCircularProgressIndicatorTest::class,

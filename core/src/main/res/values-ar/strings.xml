@@ -30,6 +30,8 @@
         <item quantity="other">%1$d عنصر فرعي</item>
     </plurals>
 
+    <string name="core_chatInput_send_a11y">إرسال</string>
+    
     <string name="core_inputTag_remove_a11y">يزيل</string>
 
     <string name="core_navigationButton_next_a11y">التالي</string>
