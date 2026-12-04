@@ -1202,7 +1202,9 @@ internal fun OudsChatInputDecorator(
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-                        innerTextField()
+                        if (visibleContent.contains(OudsTextInputContent.SmallLabel) || visibleContent.contains(OudsTextInputContent.Value)) {
+                            innerTextField()
+                        }
                     }
                 }
 
