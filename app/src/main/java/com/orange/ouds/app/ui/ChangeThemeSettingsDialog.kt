@@ -53,7 +53,26 @@ fun ChangeThemeSettingsDialog(themeState: ThemeState, onThemeSettingsChange: (Ou
 private fun ChangeThemeSettingsDialogContent(themeState: ThemeState, onThemeSettingsChange: (OudsThemeSettings) -> Unit) {
     var themeSettings by rememberSaveable { mutableStateOf(themeState.settings) }
     DialogContent(
-        title = stringResource(R.string.app_themeSettingsDialog_label)
+        title = stringResource(R.string.app_themeSettingsDialog_label),
+        actions = {
+            Column(
+                modifier = Modifier
+                    .padding(horizontal = OudsTheme.grids.margin, vertical = OudsTheme.spaces.fixed.large),
+                verticalArrangement = Arrangement.spacedBy(OudsTheme.spaces.fixed.extraSmall)
+            ) {
+                OudsButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(R.string.app_themeSettingsDialog_apply_label),
+                    onClick = { onThemeSettingsChange(themeSettings) }
+                )
+                OudsButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(R.string.app_themeSettingsDialog_cancel_label),
+                    appearance = OudsButtonAppearance.Minimal,
+                    onClick = { onThemeSettingsChange(themeState.currentTheme.settings) }
+                )
+            }
+        }
     ) {
         getSupportedThemeSettings(themeState.currentTheme).forEach { themeSetting ->
             OudsSwitchItem(
@@ -79,24 +98,6 @@ private fun ChangeThemeSettingsDialogContent(themeState: ThemeState, onThemeSett
                     }
                 },
                 divider = false
-            )
-        }
-
-        Column(
-            modifier = Modifier
-                .padding(horizontal = OudsTheme.grids.margin, vertical = OudsTheme.spaces.fixed.large),
-            verticalArrangement = Arrangement.spacedBy(OudsTheme.spaces.fixed.extraSmall)
-        ) {
-            OudsButton(
-                modifier = Modifier.fillMaxWidth(),
-                label = stringResource(R.string.app_themeSettingsDialog_apply_label),
-                onClick = { onThemeSettingsChange(themeSettings) }
-            )
-            OudsButton(
-                modifier = Modifier.fillMaxWidth(),
-                label = stringResource(R.string.app_themeSettingsDialog_cancel_label),
-                appearance = OudsButtonAppearance.Minimal,
-                onClick = { onThemeSettingsChange(themeState.currentTheme.settings) }
             )
         }
     }
