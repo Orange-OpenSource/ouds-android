@@ -21,15 +21,19 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.orange.ouds.app.R
 import com.orange.ouds.app.ui.components.Component
 import com.orange.ouds.app.ui.components.constrainedMaxWidthArgument
+import com.orange.ouds.app.ui.components.contentDescriptionArgument
 import com.orange.ouds.app.ui.components.enabledArgument
 import com.orange.ouds.app.ui.components.errorArgument
 import com.orange.ouds.app.ui.components.helperTextArgument
 import com.orange.ouds.app.ui.components.labelArgument
 import com.orange.ouds.app.ui.components.onClickArgument
+import com.orange.ouds.app.ui.components.painterArgument
 import com.orange.ouds.app.ui.components.readOnlyArgument
 import com.orange.ouds.app.ui.components.skeletonArgument
+import com.orange.ouds.app.ui.components.tintedArgument
 import com.orange.ouds.app.ui.utilities.Code
 import com.orange.ouds.app.ui.utilities.LocalThemeDrawableResources
+import com.orange.ouds.app.ui.utilities.ThemeDrawableResources
 import com.orange.ouds.app.ui.utilities.appendHtml
 import com.orange.ouds.app.ui.utilities.composable.AccessibilityAnnouncementLaunchedEffect
 import com.orange.ouds.app.ui.utilities.composable.AppPreview
@@ -59,10 +63,11 @@ import com.orange.ouds.theme.OudsVersion
 @Composable
 fun ChatInputDemoScreen() {
     val state = rememberChatInputDemoState()
+    val themeDrawableResources = LocalThemeDrawableResources.current
     DemoScreen(
         description = stringResource(id = Component.ChatInput.descriptionRes),
         bottomSheetContent = { ChatInputDemoBottomSheetContent(state = state) },
-        codeSnippet = { chatInputDemoCodeSnippet(state = state) },
+        codeSnippet = { chatInputDemoCodeSnippet(state = state, themeDrawableResources = themeDrawableResources) },
         demoContent = { ChatInputDemoContent(state = state) },
         version = OudsVersion.Component.ChatInput
     )
@@ -193,7 +198,7 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
                 add(
                     OudsChatInputBottomIconButton(
                         painter = if (tinted) painterResource(id = themeDrawableResources.tipsAndTricks) else rememberUntintedIconPainter(),
-                        contentDescription = "",
+                        contentDescription = getBottomIconButtonContentDescriptionResId(i)?.let { stringResource(it) }.orEmpty(),
                         onClick = {},
                         tinted = tinted
                     )
@@ -272,7 +277,16 @@ fun getChatInputContent(): @Composable (OudsChatInputScope.() -> Unit) = {
     CustomContentDemo(enabled = state != OudsChatInputState.Disabled)
 }
 
-private fun Code.Builder.chatInputDemoCodeSnippet(state: ChatInputDemoState) {
+private fun getBottomIconButtonContentDescriptionResId(index: Int): Int? {
+    return when (index) {
+        0 -> R.string.app_components_chatInput_firstBottomIconButton_a11y
+        1 -> R.string.app_components_chatInput_secondBottomIconButton_a11y
+        2 -> R.string.app_components_chatInput_thirdBottomIconButton_a11y
+        else -> null
+    }
+}
+
+private fun Code.Builder.chatInputDemoCodeSnippet(state: ChatInputDemoState, themeDrawableResources: ThemeDrawableResources) {
     with(state) {
         functionCall("OudsChatInput") {
             functionCallArgument("textFieldState", "rememberTextFieldState")
@@ -281,6 +295,25 @@ private fun Code.Builder.chatInputDemoCodeSnippet(state: ChatInputDemoState) {
             }
             if (label.isNotEmpty()) labelArgument(label)
             if (placeholder.isNotEmpty()) typedArgument("placeholder", placeholder)
+            if (bottomIconButtonCount > 0) {
+                functionCallArgument("bottomIconButtons", "listOf") {
+                    for (i in ChatInputDemoState.MinBottomIconButtonCount until bottomIconButtonCount) {
+                        val tinted = i != bottomIconButtonCount - 1 || lastBottomIconAppearance == ChatInputDemoState.IconAppearance.Tinted
+                        val contentDescriptionResId = getBottomIconButtonContentDescriptionResId(i)
+                        functionCallArgument(null,"OudsChatInputBottomIconButton") {
+                            painterArgument(if (tinted) themeDrawableResources.tipsAndTricks else R.drawable.ic_untinted_square)
+                            contentDescriptionResId?.let { contentDescriptionArgument(contentDescriptionResId) }
+                            onClickArgument()
+                            if (!tinted) tintedArgument(false)
+                        }
+                    }
+                }
+            }
+            if (bottomContent) {
+                lambdaArgument("bottomContent") {
+                    comment("Custom bottom content")
+                }
+            }
             typedArgument("outlined", outlined)
             if (hasLoader) {
                 constructorCallArgument<OudsTextInputLoader>("loader") {

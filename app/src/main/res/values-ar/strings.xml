@@ -145,6 +145,9 @@
     <string name="app_components_chatInput_description_text">Chat input هو عنصر واجهة مستخدم يتيح للمستخدمين صياغة الرسائل وإرسالها ضمن واجهة تفاعلية قائمة على المحادثة.</string>
     <string name="app_components_chatInput_annotatedErrorMessage_text"><![CDATA[الرسالة <b>لا يمكن أن تكون فارغة</b>.]]></string>
     <string name="app_components_chatInput_annotatedHelperText_text"><![CDATA[أرسل رسالتك واضغط على <b>المبعوث</b>.]]></string>
+    <string name="app_components_chatInput_firstBottomIconButton_a11y">الزر السفلي المميز</string>
+    <string name="app_components_chatInput_secondBottomIconButton_a11y">الزر الثاني من الأسفل</string>
+    <string name="app_components_chatInput_thirdBottomIconButton_a11y">الزر الثالث من الأسفل</string>
 
     <!-- Components: checkbox -->
     <string name="app_components_checkbox_description_text">Checkbox هو عنصر واجهة مستخدم يسمح باختيار خيارات متعددة من مجموعة من الخيارات غير الحصرية.</string>

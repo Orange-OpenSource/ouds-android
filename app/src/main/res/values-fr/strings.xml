@@ -143,6 +143,9 @@
     <string name="app_components_chatInput_description_text">Un Chat input (ou zone de chat) est un élément d\'interface qui permet aux utilisateurs de rédiger et d\'envoyer des messages au sein d\'une interface conversationnelle.</string>
     <string name="app_components_chatInput_annotatedErrorMessage_text"><![CDATA[Le message <b>ne peut pas être vide</b>.]]></string>
     <string name="app_components_chatInput_annotatedHelperText_text"><![CDATA[Saisissez votre message et appuyez sur <b>Envoyer</b>.]]></string>
+    <string name="app_components_chatInput_firstBottomIconButton_a11y">Premier bouton du bas</string>
+    <string name="app_components_chatInput_secondBottomIconButton_a11y">Second bouton du bas</string>
+    <string name="app_components_chatInput_thirdBottomIconButton_a11y">Troisième bouton du bas</string>
 
     <!-- Components: checkbox -->
     <string name="app_components_checkbox_description_text">Une Checkbox (ou case à cocher) est un élément d\'interface utilisateur qui permet de sélectionner plusieurs options parmi un ensemble de choix non exclusifs.</string>
