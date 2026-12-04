@@ -432,6 +432,7 @@ private fun OudsChatInput(
                             helperLink = helperLink,
                             constrainedMaxWidth = constrainedMaxWidth,
                             scrollState = scrollState,
+                            visibleContent = visibleContent
                         )
                     },
                     scrollState = scrollState
@@ -764,7 +765,8 @@ private fun OudsChatInput(
                             helperText = helperText,
                             annotatedHelperText = annotatedHelperText,
                             helperLink = helperLink,
-                            constrainedMaxWidth = constrainedMaxWidth
+                            constrainedMaxWidth = constrainedMaxWidth,
+                            visibleContent = visibleContent
                         )
                     }
                 )
@@ -1089,7 +1091,8 @@ private fun OudsChatInput(
                             helperText = helperText,
                             annotatedHelperText = annotatedHelperText,
                             helperLink = helperLink,
-                            constrainedMaxWidth = constrainedMaxWidth
+                            constrainedMaxWidth = constrainedMaxWidth,
+                            visibleContent = visibleContent
                         )
                     }
                 )
@@ -1115,22 +1118,9 @@ internal fun OudsChatInputDecorator(
     annotatedHelperText: OudsAnnotatedHelperText?,
     helperLink: OudsTextInputHelperLink?,
     constrainedMaxWidth: Boolean,
+    visibleContent: List<OudsTextInputContent>,
     scrollState: ScrollState = rememberScrollState(),
 ) {
-    val visibleContent = getVisibleTextInputContent(
-        value,
-        label,
-        placeholder,
-        null,
-        null,
-        null,
-        null,
-        error,
-        helperText,
-        annotatedHelperText,
-        helperLink,
-        state
-    )
     val hasError = error != null
     val textInputTokens = OudsTheme.components.textInput
     val textAreaTokens = OudsTheme.components.textArea
