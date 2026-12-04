@@ -39,6 +39,7 @@
     <string name="app_themeSettingsDialog_roundedCornerButtons_label">Buttons avec coins arrondis</string>
     <string name="app_themeSettingsDialog_roundedCornerCards_label">Cards avec coins arrondis</string>
     <string name="app_themeSettingsDialog_roundedCornerCardItems_label">Card items avec coins arrondis</string>
+    <string name="app_themeSettingsDialog_roundedCornerChatInputs_label">Chat inputs avec coins arrondis</string>
     <string name="app_themeSettingsDialog_roundedCornerProgressIndicators_label">Progress indicators avec coins arrondis</string>
     <string name="app_themeSettingsDialog_roundedCornerTextInputs_label">Text inputs avec coins arrondis</string>
 
