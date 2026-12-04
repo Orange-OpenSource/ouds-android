@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -1151,6 +1152,7 @@ internal fun OudsChatInputDecorator(
                 )
                 .background(color = backgroundColor, shape = chatInputShape)
         ) {
+            val isSmallLabel = visibleContent.contains(OudsTextInputContent.SmallLabel)
             Row(
                 modifier = Modifier
                     .padding(vertical = textAreaTokens.space.paddingBlock)
@@ -1165,26 +1167,36 @@ internal fun OudsChatInputDecorator(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(textInputTokens.space.columnGap.default)
             ) {
-                Box(modifier = Modifier.weight(1.0f)) {
-                    if (visibleContent.contains(OudsTextInputContent.Label)) {
+                // Central content
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(textInputTokens.space.rowGap.labelInput)) {
+                    // Label
+                    if (visibleContent.contains(OudsTextInputContent.Label) || isSmallLabel) {
                         Text(
-                            modifier = Modifier.semantics { hideFromAccessibility() },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .semantics { hideFromAccessibility() },
                             text = label.orEmpty(),
-                            style = OudsTheme.typography.label.large.default,
+                            style = if (isSmallLabel) OudsTheme.typography.label.small.default else OudsTheme.typography.label.large.default,
                             color = labelColor(state = state, error = hasError),
                             overflow = TextOverflow.Ellipsis
                         )
                     }
-                    if (visibleContent.contains(OudsTextInputContent.Placeholder)) {
-                        Text(
-                            modifier = Modifier.semantics { hideFromAccessibility() },
-                            text = placeholder.orEmpty(),
-                            style = OudsTheme.typography.label.large.default,
-                            color = decorativeContentColor(state = state),
-                            overflow = TextOverflow.Ellipsis
-                        )
+
+                    // Placeholder or value
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        if (visibleContent.contains(OudsTextInputContent.Placeholder)) {
+                            Text(
+                                modifier = Modifier.semantics { hideFromAccessibility() },
+                                text = placeholder.orEmpty(),
+                                style = OudsTheme.typography.label.large.default,
+                                color = decorativeContentColor(state = state),
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        innerTextField()
                     }
-                    innerTextField()
                 }
 
                 // Trailing elements (error icon or loader)
