@@ -85,7 +85,7 @@ private fun TextAreaDemoBottomSheetContent(state: TextAreaDemoState) {
             enabled = readOnlySwitchEnabled
         )
         CustomizationSwitchItem(
-            label = stringResource(R.string.app_components_common_autoResize_tech),
+            label = stringResource(R.string.app_components_textArea_autoResize_tech),
             checked = autoResize,
             onCheckedChange = { autoResize = it },
         )
