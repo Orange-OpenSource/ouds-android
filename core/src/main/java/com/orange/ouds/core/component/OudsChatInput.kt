@@ -124,7 +124,7 @@ private const val ComponentName = "OudsChatInput"
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
- * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
+ * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
  * @param readOnly Controls the read-only state of the chat input. When `true`, the text is visible but not editable.
@@ -240,7 +240,7 @@ fun OudsChatInput(
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
- * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
+ * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
  * @param readOnly Controls the read-only state of the chat input. When `true`, the text is visible but not editable.
@@ -469,7 +469,7 @@ private fun OudsChatInput(
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
- * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
+ * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
  * @param readOnly Controls the read-only state of the chat input. When `true`, the text is visible but not editable.
@@ -585,7 +585,7 @@ fun OudsChatInput(
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
- * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
+ * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
  * @param readOnly Controls the read-only state of the chat input. When `true`, the text is visible but not editable.
@@ -801,7 +801,7 @@ private fun OudsChatInput(
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
- * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
+ * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
  * @param readOnly Controls the read-only state of the chat input. When `true`, the text is visible but not editable.
@@ -914,7 +914,7 @@ fun OudsChatInput(
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
- * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
+ * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
  * @param readOnly Controls the read-only state of the chat input. When `true`, the text is visible but not editable.
