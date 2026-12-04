@@ -57,19 +57,6 @@ internal class OudsChatInputTest {
     }
 
     @RunWith(Parameterized::class)
-    class AutoResize(parameter: Any) : OudsComponentSnapshotTest(
-        OudsPreviewableComponent.ChatInput.AutoResize,
-        parameter,
-        OudsComponentTestSuite.theme
-    ) {
-        companion object {
-            @JvmStatic
-            @Parameterized.Parameters
-            internal fun data() = OudsPreviewableComponent.ChatInput.AutoResize.parameters
-        }
-    }
-
-    @RunWith(Parameterized::class)
     class WithRichText(parameter: Any) : OudsComponentSnapshotTest(
         OudsPreviewableComponent.ChatInput.WithRichText,
         parameter,

@@ -155,9 +155,6 @@ private const val ComponentName = "OudsChatInput"
  * @param outputTransformation An optional [OutputTransformation] that transforms how the contents of the text field are presented.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this chat input. Note that if `null`
  *   is provided, interactions will still happen internally.
- * @param autoResize Controls the component expansion. When `true`, above one line of text, the field automatically increases in height as the user types their
- * comment. Otherwise, the height of the field remains fixed even if the text entered by the user exceeds 3 lines.
- *   True by default.
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
@@ -188,7 +185,6 @@ fun OudsChatInput(
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsChatInput(
@@ -214,7 +210,6 @@ fun OudsChatInput(
         inputTransformation = inputTransformation,
         outputTransformation = outputTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize,
         skeleton = skeleton
     )
 }
@@ -271,9 +266,6 @@ fun OudsChatInput(
  * @param outputTransformation An optional [OutputTransformation] that transforms how the contents of the text field are presented.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this chat input. Note that if `null`
  *   is provided, interactions will still happen internally.
- * @param autoResize Controls the component expansion. When `true`, above one line of text, the field automatically increases in height as the user types their
- * comment. Otherwise, the height of the field remains fixed even if the text entered by the user exceeds 3 lines.
- *   True by default.
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
@@ -305,7 +297,6 @@ fun OudsChatInput(
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsChatInput(
@@ -331,7 +322,6 @@ fun OudsChatInput(
         inputTransformation = inputTransformation,
         outputTransformation = outputTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize,
         skeleton = skeleton
     )
 }
@@ -360,7 +350,6 @@ private fun OudsChatInput(
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
@@ -405,7 +394,7 @@ private fun OudsChatInput(
                     textStyle = textInputTextStyle(state = state),
                     lineLimits = TextFieldLineLimits.MultiLine(
                         minHeightInLines = ChatInputMinLines,
-                        maxHeightInLines = if (autoResize) textAreaMaxLines else ChatInputMinLines
+                        maxHeightInLines = textAreaMaxLines
                     ),
                     cursorBrush = textInputCursorBrush(state = state, error = error != null),
                     keyboardOptions = keyboardOptions,
@@ -494,9 +483,6 @@ private fun OudsChatInput(
  * @param visualTransformation The visual transformation filter for changing the visual representation of the input. By default, no visual transformation is applied.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this chat input. Note that if `null`
  *   is provided, interactions will still happen internally.
- * @param autoResize Controls the component expansion. When `true`, above one line of text, the field automatically increases in height as the user types their
- * comment. Otherwise, the height of the field remains fixed even if the text entered by the user exceeds 3 lines.
- *   True by default.
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
@@ -527,7 +513,6 @@ fun OudsChatInput(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsChatInput(
@@ -553,7 +538,6 @@ fun OudsChatInput(
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize,
         skeleton = skeleton
     )
 }
@@ -610,9 +594,6 @@ fun OudsChatInput(
  * @param visualTransformation The visual transformation filter for changing the visual representation of the input. By default, no visual transformation is applied.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this chat input. Note that if `null`
  *   is provided, interactions will still happen internally.
- * @param autoResize Controls the component expansion. When `true`, above one line of text, the field automatically increases in height as the user types their
- * comment. Otherwise, the height of the field remains fixed even if the text entered by the user exceeds 3 lines.
- *   True by default.
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
@@ -644,7 +625,6 @@ fun OudsChatInput(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsChatInput(
@@ -670,7 +650,6 @@ fun OudsChatInput(
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize,
         skeleton = skeleton
     )
 }
@@ -699,7 +678,6 @@ private fun OudsChatInput(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
@@ -742,7 +720,7 @@ private fun OudsChatInput(
                     readOnly = readOnly,
                     textStyle = textInputTextStyle(state = state),
                     minLines = ChatInputMinLines,
-                    maxLines = if (autoResize) textAreaMaxLines else ChatInputMinLines,
+                    maxLines = textAreaMaxLines,
                     cursorBrush = textInputCursorBrush(state = state, error = error != null),
                     keyboardOptions = keyboardOptions,
                     keyboardActions = keyboardActions,
@@ -827,9 +805,6 @@ private fun OudsChatInput(
  * @param visualTransformation The visual transformation filter for changing the visual representation of the input. By default, no visual transformation is applied.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this chat input. Note that if `null`
  *   is provided, interactions will still happen internally.
- * @param autoResize Controls the component expansion. When `true`, above one line of text, the field automatically increases in height as the user types their
- * comment. Otherwise, the height of the field remains fixed even if the text entered by the user exceeds 3 lines.
- *   True by default.
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
@@ -857,7 +832,6 @@ fun OudsChatInput(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsChatInput(
@@ -883,7 +857,6 @@ fun OudsChatInput(
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize,
         skeleton = skeleton
     )
 }
@@ -940,9 +913,6 @@ fun OudsChatInput(
  * @param visualTransformation The visual transformation filter for changing the visual representation of the input. By default, no visual transformation is applied.
  * @param interactionSource An optional hoisted [MutableInteractionSource] for observing and emitting [Interaction]s for this chat input. Note that if `null`
  *   is provided, interactions will still happen internally.
- * @param autoResize Controls the component expansion. When `true`, above one line of text, the field automatically increases in height as the user types their
- * comment. Otherwise, the height of the field remains fixed even if the text entered by the user exceeds 3 lines.
- *   True by default.
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
@@ -970,7 +940,6 @@ fun OudsChatInput(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     OudsChatInput(
@@ -996,7 +965,6 @@ fun OudsChatInput(
         onTextLayout = onTextLayout,
         visualTransformation = visualTransformation,
         interactionSource = interactionSource,
-        autoResize = autoResize,
         skeleton = skeleton
     )
 }
@@ -1025,7 +993,6 @@ private fun OudsChatInput(
     onTextLayout: (TextLayoutResult) -> Unit = {},
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource? = null,
-    autoResize: Boolean = true,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
@@ -1068,7 +1035,7 @@ private fun OudsChatInput(
                     readOnly = readOnly,
                     textStyle = textInputTextStyle(state = state),
                     minLines = ChatInputMinLines,
-                    maxLines = if (autoResize) textAreaMaxLines else ChatInputMinLines,
+                    maxLines = textAreaMaxLines,
                     cursorBrush = textInputCursorBrush(state = state, error = error != null),
                     keyboardOptions = keyboardOptions,
                     keyboardActions = keyboardActions,
@@ -1454,30 +1421,6 @@ internal fun PreviewOudsChatInputConstrainedMaxWidth(
     )
 }
 
-@OudsPreview
-@Composable
-@Suppress("PreviewShouldNotBeCalledRecursively")
-private fun PreviewOudsChatInputAutoResize(@PreviewParameter(OudsChatInputAutoResizePreviewParameterProvider::class) autoResize: Boolean) =
-    PreviewOudsChatInputAutoResize(theme = getPreviewTheme(), autoResize = autoResize)
-
-@Composable
-internal fun PreviewOudsChatInputAutoResize(
-    theme: OudsThemeContract,
-    autoResize: Boolean
-) = OudsPreview(modifier = Modifier.padding(all = PreviewPaddingDefault), theme = theme) {
-    Column(verticalArrangement = Arrangement.spacedBy(OudsTheme.spaces.fixed.medium)) {
-        for (lineCount in listOf(3, 5, 15)) {
-            OudsChatInput(
-                textFieldState = rememberTextFieldState(List(lineCount) { "Line ${it + 1}" }.joinToString("\n")),
-                onSend = {},
-                label = "$lineCount lines",
-                loader = OudsTextInputLoader(progress = 0.75f),
-                autoResize = autoResize
-            )
-        }
-    }
-}
-
 @OudsPreviewLightDark
 @Composable
 @Suppress("PreviewShouldNotBeCalledRecursively")
@@ -1536,8 +1479,6 @@ internal data class OudsChatInputPreviewParameter(
 internal class OudsChatInputPreviewParameterProvider : BasicPreviewParameterProvider<OudsChatInputPreviewParameter>(*previewParameterValues.toTypedArray())
 
 internal class OudsChatInputConstrainedMaxWidthPreviewParameterProvider : BasicPreviewParameterProvider<Boolean>(false, true)
-
-internal class OudsChatInputAutoResizePreviewParameterProvider : BasicPreviewParameterProvider<Boolean>(false, true)
 
 internal class OudsChatInputWithRichTextPreviewParameterProvider : BasicPreviewParameterProvider<Boolean>(false, true)
 

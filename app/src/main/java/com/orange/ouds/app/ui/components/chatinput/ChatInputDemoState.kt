@@ -35,7 +35,6 @@ fun rememberChatInputDemoState(
     hasLoader: Boolean = false,
     enabled: Boolean = true,
     readOnly: Boolean = false,
-    autoResize: Boolean = true,
     lastBottomIconAppearance: ChatInputDemoState.IconAppearance = ChatInputDemoState.IconAppearance.Tinted,
     error: Boolean = false,
     errorMessage: String = stringResource(id = R.string.app_components_common_errorMessage_label),
@@ -54,7 +53,6 @@ fun rememberChatInputDemoState(
     enabled,
     readOnly,
     hasLoader,
-    autoResize,
     lastBottomIconAppearance,
     error,
     errorMessage,
@@ -75,7 +73,6 @@ fun rememberChatInputDemoState(
         hasLoader,
         enabled,
         readOnly,
-        autoResize,
         lastBottomIconAppearance,
         error,
         errorMessage,
@@ -97,7 +94,6 @@ class ChatInputDemoState(
     hasLoader: Boolean,
     enabled: Boolean,
     readOnly: Boolean,
-    autoResize: Boolean,
     lastBottomIconAppearance: IconAppearance,
     error: Boolean,
     errorMessage: String,
@@ -125,7 +121,6 @@ class ChatInputDemoState(
                         hasLoader,
                         enabled,
                         readOnly,
-                        autoResize,
                         lastBottomIconAppearance,
                         error,
                         errorMessage,
@@ -149,15 +144,14 @@ class ChatInputDemoState(
                     list[6] as Boolean,
                     list[7] as Boolean,
                     list[8] as Boolean,
-                    list[9] as Boolean,
-                    list[10] as IconAppearance,
-                    list[11] as Boolean,
+                    list[9] as IconAppearance,
+                    list[10] as Boolean,
+                    list[11] as String,
                     list[12] as String,
                     list[13] as String,
-                    list[14] as String,
+                    list[14] as Boolean,
                     list[15] as Boolean,
-                    list[16] as Boolean,
-                    list[17] as Boolean
+                    list[16] as Boolean
                 )
             }
         )
@@ -174,8 +168,6 @@ class ChatInputDemoState(
     var bottomContent: Boolean by mutableStateOf(bottomContent)
 
     var outlined: Boolean by mutableStateOf(outlined)
-
-    var autoResize: Boolean by mutableStateOf(autoResize)
 
     var lastBottomIconAppearance: IconAppearance by mutableStateOf(lastBottomIconAppearance)
 

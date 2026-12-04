@@ -112,11 +112,6 @@ private fun ChatInputDemoBottomSheetContent(state: ChatInputDemoState) {
             onCheckedChange = { readOnly = it },
             enabled = readOnlySwitchEnabled
         )
-        CustomizationSwitchItem(
-            label = stringResource(R.string.app_components_common_autoResize_tech),
-            checked = autoResize,
-            onCheckedChange = { autoResize = it },
-        )
         CustomizationFilterChips(
             applyTopPadding = true,
             label = stringResource(R.string.app_components_chatInput_lastBottomIconAction_tech),
@@ -238,7 +233,6 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
                 loader = loader,
                 enabled = enabled,
                 readOnly = readOnly,
-                autoResize = autoResize,
                 error = chatInputError,
                 helperText = annotatedHelperText,
                 helperLink = chatInputHelperLink,
@@ -258,7 +252,6 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
                 loader = loader,
                 enabled = enabled,
                 readOnly = readOnly,
-                autoResize = autoResize,
                 error = chatInputError,
                 helperText = helperText,
                 helperLink = chatInputHelperLink,
@@ -322,7 +315,6 @@ private fun Code.Builder.chatInputDemoCodeSnippet(state: ChatInputDemoState, the
             }
             if (!enabled) enabledArgument(false)
             if (readOnly) readOnlyArgument(true)
-            if (!autoResize) typedArgument("autoResize", autoResize)
             if (error) errorArgument(errorMessage, annotatedText)
             helperTextArgument(helperText, annotatedText)
             if (helperLink.isNotEmpty()) {
