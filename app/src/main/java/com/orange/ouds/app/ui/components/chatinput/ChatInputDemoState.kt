@@ -152,15 +152,14 @@ class ChatInputDemoState(
                     list[6] as Boolean,
                     list[7] as Boolean,
                     list[8] as Boolean,
-                    list[9] as Boolean,
-                    list[10] as IconAppearance,
-                    list[11] as Boolean,
+                    list[9] as IconAppearance,
+                    list[10] as Boolean,
+                    list[11] as String,
                     list[12] as String,
                     list[13] as String,
-                    list[14] as String,
+                    list[14] as Boolean,
                     list[15] as Boolean,
-                    list[16] as Boolean,
-                    list[17] as Boolean
+                    list[16] as Boolean
                 )
             }
         )

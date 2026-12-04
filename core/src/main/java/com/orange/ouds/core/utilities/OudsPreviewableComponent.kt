@@ -28,7 +28,6 @@ import com.orange.ouds.core.component.OudsCardItemPreviewParameterProvider
 import com.orange.ouds.core.component.OudsCardItemWithRoundedCornersParameterProvider
 import com.orange.ouds.core.component.OudsCardStyle
 import com.orange.ouds.core.component.OudsCardWithRoundedCornersPreviewParameterProvider
-import com.orange.ouds.core.component.OudsChatInputAutoResizePreviewParameterProvider
 import com.orange.ouds.core.component.OudsChatInputConstrainedMaxWidthPreviewParameterProvider
 import com.orange.ouds.core.component.OudsChatInputPreviewParameter
 import com.orange.ouds.core.component.OudsChatInputPreviewParameterProvider
@@ -130,7 +129,6 @@ import com.orange.ouds.core.component.PreviewOudsButtonWithUntintedIcon
 import com.orange.ouds.core.component.PreviewOudsCardDisabledWithComponents
 import com.orange.ouds.core.component.PreviewOudsCenterAlignedTopAppBar
 import com.orange.ouds.core.component.PreviewOudsChatInput
-import com.orange.ouds.core.component.PreviewOudsChatInputAutoResize
 import com.orange.ouds.core.component.PreviewOudsChatInputConstrainedMaxWidth
 import com.orange.ouds.core.component.PreviewOudsChatInputWithRichText
 import com.orange.ouds.core.component.PreviewOudsChatInputWithUntintedBottomIconButton
@@ -807,19 +805,6 @@ interface OudsPreviewableComponent {
             @Composable
             override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
                 PreviewOudsChatInputConstrainedMaxWidth(theme = theme, constrainedMaxWidth = parameter as Boolean)
-            }
-
-            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
-        }
-
-        @InternalOudsApi
-        object AutoResize : OudsPreviewableComponent {
-
-            override val parameters: List<Any> = OudsChatInputAutoResizePreviewParameterProvider().values.toList()
-
-            @Composable
-            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
-                PreviewOudsChatInputAutoResize(theme = theme, autoResize = parameter as Boolean)
             }
 
             override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
