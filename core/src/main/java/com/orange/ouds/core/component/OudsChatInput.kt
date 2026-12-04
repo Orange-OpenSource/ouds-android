@@ -122,7 +122,8 @@ private const val ComponentName = "OudsChatInput"
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options.
+ * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
+ *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
@@ -237,7 +238,8 @@ fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options.
+ * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
+ *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
@@ -465,7 +467,8 @@ private fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options.
+ * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
+ *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
@@ -580,7 +583,8 @@ fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options.
+ * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
+ *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
@@ -795,7 +799,8 @@ private fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options.
+ * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
+ *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
@@ -907,7 +912,8 @@ fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options.
+ * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
+ *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear bottom icon buttons and the send action button.
  * @param enabled Controls the enabled state of the chat input. When `false`, this chat input will not be focusable and will not react to input events.
  *   True by default.
@@ -1170,7 +1176,8 @@ internal fun OudsChatInputDecorator(
                 // Central content
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(textInputTokens.space.rowGap.labelInput)) {
+                    verticalArrangement = Arrangement.spacedBy(textInputTokens.space.rowGap.labelInput)
+                ) {
                     // Label
                     if (visibleContent.contains(OudsTextInputContent.Label) || isSmallLabel) {
                         Text(
@@ -1220,6 +1227,7 @@ internal fun OudsChatInputDecorator(
                 }
             }
 
+            // Bottom content
             Row(
                 modifier = Modifier
                     .padding(bottom = textInputTokens.space.paddingBlock.default)
