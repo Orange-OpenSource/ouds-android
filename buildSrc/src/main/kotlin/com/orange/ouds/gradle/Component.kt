@@ -31,6 +31,7 @@ enum class Component {
     Button,
     Card,
     Checkbox,
+    ChatInput,
     CircularProgressIndicator,
     Code,
     Display,
@@ -73,6 +74,7 @@ enum class Component {
                 Component.BulletList -> BulletList
                 Component.Button -> Button
                 Component.Card -> Card
+                Component.ChatInput -> ChatInput
                 Component.Checkbox -> Checkbox
                 Component.CircularProgressIndicator -> CircularProgressIndicator
                 Component.Code -> TypographyCode
@@ -123,6 +125,7 @@ enum class Component {
             BottomSheet -> listOf("OudsBottomSheetScaffold", "OudsModalBottomSheet")
             BulletList -> listOf("OudsBulletList")
             Button -> listOf("OudsButton")
+            ChatInput -> listOf("OudsChatInput")
             Checkbox -> listOf("OudsCheckbox", "OudsCheckboxItem")
             CircularProgressIndicator -> listOf("OudsCircularProgressIndicator")
             Code -> listOf("OudsCodeText")
