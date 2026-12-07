@@ -15,6 +15,7 @@ package com.orange.ouds.app.ui.utilities.composable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -36,6 +37,7 @@ fun CustomContentDemo(enabled: Boolean, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
+            .fillMaxHeight()
             .background(if (enabled) OudsTheme.colorScheme.surface.status.info.muted else OudsTheme.colorScheme.action.disabled)
             .padding(all = OudsTheme.spaces.fixed.twoExtraSmall),
         contentAlignment = Alignment.Center
