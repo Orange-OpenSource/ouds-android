@@ -13,7 +13,6 @@
 package com.orange.ouds.app.ui.components.chatinput
 
 import android.widget.Toast
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.Composable
@@ -25,7 +24,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.orange.ouds.app.R
 import com.orange.ouds.app.ui.components.Component
@@ -250,15 +248,7 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
         AccessibilityAnnouncementLaunchedEffect(chatInputError)
 
         val chatInputHelperLink = if (helperLink.isNotEmpty()) OudsTextInputHelperLink(text = helperLink, onClick = { }) else null
-        val keyboardOptions = KeyboardOptions(
-            imeAction = ImeAction.Send
-        )
-        val onKeyboardAction: KeyboardActionHandler = { _ ->
-            focusManager.clearFocus()
-            if (textFieldState.text.isNotBlank()) {
-                onSend()
-            }
-        }
+        val onKeyboardAction: KeyboardActionHandler = { focusManager.clearFocus() }
         val chatInputSkeleton = if (skeleton) OudsSkeleton(rememberOudsSkeletonState()) else null
         if (annotatedText) {
             val helperTextHtml = stringResource(R.string.app_components_chatInput_annotatedHelperText_text)
@@ -282,7 +272,6 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
                 helperText = annotatedHelperText,
                 helperLink = chatInputHelperLink,
                 constrainedMaxWidth = constrainedMaxWidth,
-                keyboardOptions = keyboardOptions,
                 onKeyboardAction = onKeyboardAction,
                 skeleton = chatInputSkeleton
             )
@@ -304,7 +293,6 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
                 helperText = helperText,
                 helperLink = chatInputHelperLink,
                 constrainedMaxWidth = constrainedMaxWidth,
-                keyboardOptions = keyboardOptions,
                 onKeyboardAction = onKeyboardAction,
                 skeleton = chatInputSkeleton
             )
