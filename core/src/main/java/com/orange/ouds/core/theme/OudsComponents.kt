@@ -47,6 +47,7 @@ import com.orange.ouds.theme.tokens.components.OudsTagTokens
 import com.orange.ouds.theme.tokens.components.OudsTextAreaTokens
 import com.orange.ouds.theme.tokens.components.OudsTextInputTokens
 import com.orange.ouds.theme.tokens.components.OudsTypographyTokens
+import com.orange.ouds.theme.tokens.components.deprecated.OudsDeprecatedBarTokens
 import com.orange.ouds.theme.tokens.components.deprecated.OudsDeprecatedComponentsTokens
 import com.orange.ouds.theme.tokens.components.deprecated.OudsDeprecatedIconsTokens
 
@@ -251,7 +252,7 @@ class OudsComponents internal constructor(
                 ) {
 
                     class Selected internal constructor(
-                        val disabled: androidx.compose.ui.graphics.Color,
+                        @Deprecated("This token is no longer used in OUDS.") val disabled: androidx.compose.ui.graphics.Color,
                         val enabled: androidx.compose.ui.graphics.Color,
                         val focus: androidx.compose.ui.graphics.Color,
                         val hover: androidx.compose.ui.graphics.Color,
@@ -259,7 +260,7 @@ class OudsComponents internal constructor(
                     )
 
                     class Unselected internal constructor(
-                        val disabled: androidx.compose.ui.graphics.Color,
+                        @Deprecated("This token is no longer used in OUDS.") val disabled: androidx.compose.ui.graphics.Color,
                         val focus: androidx.compose.ui.graphics.Color,
                         val hover: androidx.compose.ui.graphics.Color,
                         val pressed: androidx.compose.ui.graphics.Color
@@ -673,6 +674,7 @@ class OudsComponents internal constructor(
                 val rounded: Dp
             )
         }
+
         class Color internal constructor(
             val background: Background
         ) {
@@ -1887,7 +1889,7 @@ internal fun OudsComponentsTokens.getComponents(deprecated: OudsDeprecatedCompon
         alert = alert.getAlert(alertMessage),
         alertMessage = alertMessage.getAlertMessage(),
         badge = badge.getBadge(),
-        bar = bar.getBar(),
+        bar = bar.getBar(deprecated.bar),
         bulletList = bulletList.getBulletList(),
         button = button.getButton(),
         buttonMonochrome = buttonMonochrome.getButtonMonochrome(),
@@ -1979,7 +1981,7 @@ private fun OudsBadgeTokens.getBadge(): OudsComponents.Badge {
 }
 
 @Composable
-private fun OudsBarTokens.getBar(): OudsComponents.Bar {
+private fun OudsBarTokens.getBar(deprecated: OudsDeprecatedBarTokens): OudsComponents.Bar {
     return OudsComponents.Bar(
         border = OudsComponents.Bar.Border(
             radius = OudsComponents.Bar.Border.Radius(
@@ -2012,21 +2014,24 @@ private fun OudsBarTokens.getBar(): OudsComponents.Bar {
                 )
             ),
             currentIndicator = OudsComponents.Bar.Color.CurrentIndicator(
-                android = OudsComponents.Bar.Color.CurrentIndicator.Android(
-                    selected = OudsComponents.Bar.Color.CurrentIndicator.Android.Selected(
-                        disabled = colorCurrentIndicatorAndroidSelectedDisabled.value,
-                        enabled = colorCurrentIndicatorAndroidSelectedEnabled.value,
-                        focus = colorCurrentIndicatorAndroidSelectedFocus.value,
-                        hover = colorCurrentIndicatorAndroidSelectedHover.value,
-                        pressed = colorCurrentIndicatorAndroidSelectedPressed.value
-                    ),
-                    unselected = OudsComponents.Bar.Color.CurrentIndicator.Android.Unselected(
-                        disabled = colorCurrentIndicatorAndroidUnselectedDisabled.value,
-                        focus = colorCurrentIndicatorAndroidUnselectedFocus.value,
-                        hover = colorCurrentIndicatorAndroidUnselectedHover.value,
-                        pressed = colorCurrentIndicatorAndroidUnselectedPressed.value
+                android = with(deprecated) {
+                    @Suppress("DEPRECATION")
+                    OudsComponents.Bar.Color.CurrentIndicator.Android(
+                        selected = OudsComponents.Bar.Color.CurrentIndicator.Android.Selected(
+                            disabled = colorCurrentIndicatorAndroidSelectedDisabled.value,
+                            enabled = colorCurrentIndicatorAndroidSelectedEnabled.value,
+                            focus = colorCurrentIndicatorAndroidSelectedFocus.value,
+                            hover = colorCurrentIndicatorAndroidSelectedHover.value,
+                            pressed = colorCurrentIndicatorAndroidSelectedPressed.value
+                        ),
+                        unselected = OudsComponents.Bar.Color.CurrentIndicator.Android.Unselected(
+                            disabled = colorCurrentIndicatorAndroidUnselectedDisabled.value,
+                            focus = colorCurrentIndicatorAndroidUnselectedFocus.value,
+                            hover = colorCurrentIndicatorAndroidUnselectedHover.value,
+                            pressed = colorCurrentIndicatorAndroidUnselectedPressed.value
+                        )
                     )
-                ),
+                },
                 custom = OudsComponents.Bar.Color.CurrentIndicator.Custom(
                     selected = OudsComponents.Bar.Color.CurrentIndicator.Custom.Selected(
                         enabled = colorCurrentIndicatorCustomSelectedEnabled.value,
@@ -2316,20 +2321,20 @@ private fun OudsButtonMonoTokens.getButtonMonochrome(): OudsComponents.ButtonMon
 
 @Composable
 private fun OudsCardTokens.getCard(): OudsComponents.Card {
-   return OudsComponents.Card(
-       border = OudsComponents.Card.Border(
-           radius = OudsComponents.Card.Border.Radius(
-               default = borderRadiusDefault.value,
-               rounded = borderRadiusRounded.value
-           )
-       ),
-       color = OudsComponents.Card.Color(
-           background = OudsComponents.Card.Color.Background(
-               elevatedDisabled = colorBgElevatedDisabled.value,
-               elevatedEnabled = colorBgElevatedEnabled.value
-           )
-       )
-   )
+    return OudsComponents.Card(
+        border = OudsComponents.Card.Border(
+            radius = OudsComponents.Card.Border.Radius(
+                default = borderRadiusDefault.value,
+                rounded = borderRadiusRounded.value
+            )
+        ),
+        color = OudsComponents.Card.Color(
+            background = OudsComponents.Card.Color.Background(
+                elevatedDisabled = colorBgElevatedDisabled.value,
+                elevatedEnabled = colorBgElevatedEnabled.value
+            )
+        )
+    )
 }
 
 @Composable
