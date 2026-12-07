@@ -68,11 +68,11 @@ object OudsVersion {
         const val AndroidCore = "1.0.0"
         const val AndroidSystem = "1.2.0"
         const val OrangeCore = "1.2.0"
-        const val OrangeBrand = "2.8.0"
-        const val OrangeCompactBrand = "2.8.0"
+        const val OrangeBrand = "2.9.0"
+        const val OrangeCompactBrand = "2.9.0"
         const val SoshCore = "1.4.0"
-        const val SoshBrand = "2.8.0"
+        const val SoshBrand = "2.9.0"
         const val WireframeCore = "1.5.0"
-        const val WireframeBrand = "2.8.0"
+        const val WireframeBrand = "2.9.0"
     }
 }
