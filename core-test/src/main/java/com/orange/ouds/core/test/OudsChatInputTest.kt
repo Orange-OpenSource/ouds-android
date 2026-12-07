@@ -57,6 +57,19 @@ internal class OudsChatInputTest {
     }
 
     @RunWith(Parameterized::class)
+    class MaxLines(parameter: Any) : OudsComponentSnapshotTest(
+        OudsPreviewableComponent.ChatInput.MaxLines,
+        parameter,
+        OudsComponentTestSuite.theme
+    ) {
+        companion object {
+            @JvmStatic
+            @Parameterized.Parameters
+            internal fun data() = OudsPreviewableComponent.ChatInput.MaxLines.parameters
+        }
+    }
+
+    @RunWith(Parameterized::class)
     class WithRichText(parameter: Any) : OudsComponentSnapshotTest(
         OudsPreviewableComponent.ChatInput.WithRichText,
         parameter,

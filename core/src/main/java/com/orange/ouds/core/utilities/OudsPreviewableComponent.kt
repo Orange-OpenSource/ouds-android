@@ -29,6 +29,7 @@ import com.orange.ouds.core.component.OudsCardItemWithRoundedCornersParameterPro
 import com.orange.ouds.core.component.OudsCardStyle
 import com.orange.ouds.core.component.OudsCardWithRoundedCornersPreviewParameterProvider
 import com.orange.ouds.core.component.OudsChatInputConstrainedMaxWidthPreviewParameterProvider
+import com.orange.ouds.core.component.OudsChatInputMaxLinesPreviewParameterProvider
 import com.orange.ouds.core.component.OudsChatInputPreviewParameter
 import com.orange.ouds.core.component.OudsChatInputPreviewParameterProvider
 import com.orange.ouds.core.component.OudsChatInputWithRichTextPreviewParameterProvider
@@ -130,6 +131,7 @@ import com.orange.ouds.core.component.PreviewOudsCardDisabledWithComponents
 import com.orange.ouds.core.component.PreviewOudsCenterAlignedTopAppBar
 import com.orange.ouds.core.component.PreviewOudsChatInput
 import com.orange.ouds.core.component.PreviewOudsChatInputConstrainedMaxWidth
+import com.orange.ouds.core.component.PreviewOudsChatInputMaxLines
 import com.orange.ouds.core.component.PreviewOudsChatInputWithRichText
 import com.orange.ouds.core.component.PreviewOudsChatInputWithUntintedBottomIconButton
 import com.orange.ouds.core.component.PreviewOudsChatInputWithoutRoundedCorners
@@ -805,6 +807,19 @@ interface OudsPreviewableComponent {
             @Composable
             override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
                 PreviewOudsChatInputConstrainedMaxWidth(theme = theme, constrainedMaxWidth = parameter as Boolean)
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
+        }
+
+        @InternalOudsApi
+        object MaxLines : OudsPreviewableComponent {
+
+            override val parameters: List<Any> = OudsChatInputMaxLinesPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsChatInputMaxLines(theme = theme, maxLines = parameter as Int)
             }
 
             override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
