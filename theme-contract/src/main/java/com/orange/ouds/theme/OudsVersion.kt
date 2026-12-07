@@ -21,7 +21,6 @@ object OudsVersion {
 
     @InternalOudsApi
     object Component {
-        const val ActionCard = "1.0.0"
         const val AlertMessage = "1.2.0"
         const val AppBar = "1.0.0"
         const val Badge = "1.2.0"
@@ -42,14 +41,14 @@ object OudsVersion {
         const val Link = "2.4.0"
         const val NavigationBar = "1.0.0"
         const val NavigationButton = "3.4.0"
-        const val NavigationCardItem = "0.3.0" // "1.3.0"
-        const val NavigationListItem = "0.3.0" // "1.3.0"
+        const val NavigationCardItem = "1.3.0"
+        const val NavigationListItem = "1.3.0"
         const val PasswordInput = "1.3.1"
         const val PinCodeInput = "1.4.0"
         const val RadioButton = "1.4.0"
         const val Skeleton = "1.0.0"
-        const val StaticCardItem = "0.3.0" // "1.3.0"
-        const val StaticListItem = "0.3.0" // "1.3.0"
+        const val StaticCardItem = "1.3.0"
+        const val StaticListItem = "1.3.0"
         const val SuggestionChip = "1.5.0"
         const val Switch = "1.5.0"
         const val Tag = "1.5.0"
@@ -68,11 +67,11 @@ object OudsVersion {
         const val AndroidCore = "1.0.0"
         const val AndroidSystem = "1.2.0"
         const val OrangeCore = "1.2.0"
-        const val OrangeBrand = "2.8.0"
-        const val OrangeCompactBrand = "2.8.0"
+        const val OrangeBrand = "2.9.0"
+        const val OrangeCompactBrand = "2.9.0"
         const val SoshCore = "1.4.0"
-        const val SoshBrand = "2.8.0"
+        const val SoshBrand = "2.9.0"
         const val WireframeCore = "1.5.0"
-        const val WireframeBrand = "2.8.0"
+        const val WireframeBrand = "2.9.0"
     }
 }
