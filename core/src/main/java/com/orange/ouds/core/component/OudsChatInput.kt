@@ -1157,6 +1157,7 @@ internal fun OudsChatInputDecorator(
             val isSmallLabel = visibleContent.contains(OudsTextInputContent.SmallLabel)
             Row(
                 modifier = Modifier
+                    .heightIn(min = textInputTokens.size.minHeight)
                     .padding(vertical = textAreaTokens.space.paddingBlock)
                     .padding(
                         start = textInputTokens.space.paddingInline.default,
@@ -1164,7 +1165,6 @@ internal fun OudsChatInputDecorator(
                             if (hasError || state == OudsTextInputState.Loading) space.paddingInline.leadingTrailingAction else space.paddingInline.default
                         }
                     )
-                    .heightIn(min = textInputTokens.size.minHeight)
                     .textAreaVerticalScrollBar(scrollState = scrollState),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(textInputTokens.space.columnGap.default)
