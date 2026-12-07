@@ -100,6 +100,7 @@ import com.orange.ouds.foundation.RestrictedOudsApi
 import com.orange.ouds.foundation.utilities.BasicPreviewParameterProvider
 import com.orange.ouds.theme.OudsThemeContract
 import com.orange.ouds.theme.OudsThemeSettings
+import kotlin.math.min
 
 private const val ComponentName = "OudsChatInput"
 
@@ -122,6 +123,8 @@ private const val ComponentName = "OudsChatInput"
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and 10 (inclusive). Values greater
+ *   than 10 will be capped at 10.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
@@ -169,6 +172,7 @@ fun OudsChatInput(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
+    maxLines: Int = ChatInputMaxLines,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -193,6 +197,7 @@ fun OudsChatInput(
         modifier = modifier,
         label = label,
         placeholder = placeholder,
+        maxLines = maxLines,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -233,6 +238,8 @@ fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and 10 (inclusive). Values greater
+ *   than 10 will be capped at 10.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
@@ -281,6 +288,7 @@ fun OudsChatInput(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
+    maxLines: Int = ChatInputMaxLines,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -305,6 +313,7 @@ fun OudsChatInput(
         modifier = modifier,
         label = label,
         placeholder = placeholder,
+        maxLines = maxLines,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -333,6 +342,7 @@ private fun OudsChatInput(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
+    maxLines: Int = ChatInputMaxLines,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -394,7 +404,7 @@ private fun OudsChatInput(
                     textStyle = textInputTextStyle(state = state),
                     lineLimits = TextFieldLineLimits.MultiLine(
                         minHeightInLines = ChatInputMinLines,
-                        maxHeightInLines = textAreaMaxLines
+                        maxHeightInLines = getEffectiveMaxLines(maxLines)
                     ),
                     cursorBrush = textInputCursorBrush(state = state, error = error != null),
                     keyboardOptions = keyboardOptions,
@@ -406,7 +416,6 @@ private fun OudsChatInput(
                     decorator = { innerTextField ->
                         OudsChatInputDecorator(
                             innerTextField = innerTextField,
-                            value = value,
                             onSend = onSend,
                             state = state,
                             label = label,
@@ -457,6 +466,8 @@ private fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and 10 (inclusive). Values greater
+ *   than 10 will be capped at 10.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
@@ -498,6 +509,7 @@ fun OudsChatInput(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
+    maxLines: Int = ChatInputMaxLines,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -522,6 +534,7 @@ fun OudsChatInput(
         modifier = modifier,
         label = label,
         placeholder = placeholder,
+        maxLines = maxLines,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -568,6 +581,8 @@ fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and 10 (inclusive). Values greater
+ *   than 10 will be capped at 10.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
@@ -610,6 +625,7 @@ fun OudsChatInput(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
+    maxLines: Int = ChatInputMaxLines,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -634,6 +650,7 @@ fun OudsChatInput(
         modifier = modifier,
         label = label,
         placeholder = placeholder,
+        maxLines = maxLines,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -662,6 +679,7 @@ private fun OudsChatInput(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
+    maxLines: Int = ChatInputMaxLines,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -720,7 +738,7 @@ private fun OudsChatInput(
                     readOnly = readOnly,
                     textStyle = textInputTextStyle(state = state),
                     minLines = ChatInputMinLines,
-                    maxLines = textAreaMaxLines,
+                    maxLines = getEffectiveMaxLines(maxLines),
                     cursorBrush = textInputCursorBrush(state = state, error = error != null),
                     keyboardOptions = keyboardOptions,
                     keyboardActions = keyboardActions,
@@ -730,7 +748,6 @@ private fun OudsChatInput(
                     decorationBox = { innerTextField ->
                         OudsChatInputDecorator(
                             innerTextField = innerTextField,
-                            value = value,
                             onSend = onSend,
                             state = state,
                             label = label,
@@ -779,6 +796,8 @@ private fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and 10 (inclusive). Values greater
+ *   than 10 will be capped at 10.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
@@ -817,6 +836,7 @@ fun OudsChatInput(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
+    maxLines: Int = ChatInputMaxLines,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -841,6 +861,7 @@ fun OudsChatInput(
         modifier = modifier,
         label = label,
         placeholder = placeholder,
+        maxLines = maxLines,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -887,6 +908,8 @@ fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and 10 (inclusive). Values greater
+ *   than 10 will be capped at 10.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the chat input. It will appear between bottom icon buttons and the send action button.
@@ -925,6 +948,7 @@ fun OudsChatInput(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
+    maxLines: Int = ChatInputMaxLines,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -949,6 +973,7 @@ fun OudsChatInput(
         modifier = modifier,
         label = label,
         placeholder = placeholder,
+        maxLines = maxLines,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -977,6 +1002,7 @@ private fun OudsChatInput(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
+    maxLines: Int = ChatInputMaxLines,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -1035,7 +1061,7 @@ private fun OudsChatInput(
                     readOnly = readOnly,
                     textStyle = textInputTextStyle(state = state),
                     minLines = ChatInputMinLines,
-                    maxLines = textAreaMaxLines,
+                    maxLines = getEffectiveMaxLines(maxLines),
                     cursorBrush = textInputCursorBrush(state = state, error = error != null),
                     keyboardOptions = keyboardOptions,
                     keyboardActions = keyboardActions,
@@ -1045,7 +1071,6 @@ private fun OudsChatInput(
                     decorationBox = { innerTextField ->
                         OudsChatInputDecorator(
                             innerTextField = innerTextField,
-                            value = value.text,
                             onSend = onSend,
                             state = state,
                             label = label,
@@ -1068,10 +1093,19 @@ private fun OudsChatInput(
     )
 }
 
+/**
+ * Maximum lines displayed in an OUDS Chat input.
+ * This value defines the maximum height the component can reach. If the input exceeds this limit, a vertical scrollbar is enabled (in state-based variants)
+ * to allow navigation through the text.
+ *
+ * @param maxLines The wished maximum lines, values greater than [ChatInputMaxLines] will be capped at [ChatInputMaxLines].
+ * @return The effective maximum lines for the chat input.
+ */
+private fun getEffectiveMaxLines(maxLines: Int) = min(maxLines, ChatInputMaxLines)
+
 @Composable
 internal fun OudsChatInputDecorator(
     innerTextField: @Composable () -> Unit,
-    value: String,
     onSend: () -> Unit,
     state: OudsTextInputState,
     label: String?,
@@ -1244,6 +1278,8 @@ private val chatInputShape: Shape
 
 private const val ChatInputMinLines: Int = 1
 
+private const val ChatInputMaxLines: Int = 10
+
 enum class OudsChatInputState : OudsComponentState {
     Enabled, Hovered, Disabled, Focused, ReadOnly, Loading, Skeleton;
 
@@ -1401,7 +1437,7 @@ internal fun PreviewOudsChatInputWithoutRoundedCorners(theme: OudsThemeContract)
 @Preview(widthDp = OudsPreviewableComponent.ChatInput.ConstrainedMaxWidth.PreviewWidthDp, device = OudsPreviewDevice)
 @Composable
 @Suppress("PreviewShouldNotBeCalledRecursively")
-internal fun PreviewOudsChatInputConstrainedMaxWidth(@PreviewParameter(OudsChatInputConstrainedMaxWidthPreviewParameterProvider::class) constrainedMaxWidth: Boolean) {
+private fun PreviewOudsChatInputConstrainedMaxWidth(@PreviewParameter(OudsChatInputConstrainedMaxWidthPreviewParameterProvider::class) constrainedMaxWidth: Boolean) {
     PreviewOudsChatInputConstrainedMaxWidth(theme = getPreviewTheme(), constrainedMaxWidth = constrainedMaxWidth)
 }
 
@@ -1419,6 +1455,29 @@ internal fun PreviewOudsChatInputConstrainedMaxWidth(
         helperLink = OudsTextInputHelperLink("Helper link") {},
         constrainedMaxWidth = constrainedMaxWidth
     )
+}
+
+@OudsPreview
+@Composable
+@Suppress("PreviewShouldNotBeCalledRecursively")
+private fun PreviewOudsChatInputMaxLines(@PreviewParameter(OudsChatInputMaxLinesPreviewParameterProvider::class) maxLines: Int) =
+    PreviewOudsChatInputMaxLines(theme = getPreviewTheme(), maxLines = maxLines)
+
+@Composable
+internal fun PreviewOudsChatInputMaxLines(
+    theme: OudsThemeContract,
+    maxLines: Int
+) = OudsPreview(modifier = Modifier.padding(all = PreviewPaddingDefault), theme = theme) {
+    Column(verticalArrangement = Arrangement.spacedBy(OudsTheme.spaces.fixed.medium)) {
+        for (lineCount in listOf(1, 3, 15)) {
+            OudsChatInput(
+                textFieldState = rememberTextFieldState(List(lineCount) { "Line ${it + 1}" }.joinToString("\n")),
+                label = "$lineCount lines",
+                onSend = {},
+                maxLines = maxLines
+            )
+        }
+    }
 }
 
 @OudsPreviewLightDark
@@ -1446,7 +1505,7 @@ internal fun PreviewOudsChatInputWithRichText(
 @Preview(heightDp = OudsPreviewableComponent.ChatInput.WithUntintedBottomIconButton.PreviewHeightDp, device = OudsPreviewDevice)
 @Composable
 @Suppress("PreviewShouldNotBeCalledRecursively")
-internal fun PreviewOudsChatInputWithUntintedBottomIconButton() {
+private fun PreviewOudsChatInputWithUntintedBottomIconButton() {
     PreviewOudsChatInputWithUntintedBottomIconButton(theme = getPreviewTheme())
 }
 
@@ -1479,6 +1538,8 @@ internal data class OudsChatInputPreviewParameter(
 internal class OudsChatInputPreviewParameterProvider : BasicPreviewParameterProvider<OudsChatInputPreviewParameter>(*previewParameterValues.toTypedArray())
 
 internal class OudsChatInputConstrainedMaxWidthPreviewParameterProvider : BasicPreviewParameterProvider<Boolean>(false, true)
+
+internal class OudsChatInputMaxLinesPreviewParameterProvider : BasicPreviewParameterProvider<Int>(3, 6, 12)
 
 internal class OudsChatInputWithRichTextPreviewParameterProvider : BasicPreviewParameterProvider<Boolean>(false, true)
 
