@@ -148,6 +148,8 @@
     <string name="app_components_chatInput_firstBottomIconButton_a11y">الزر السفلي المميز</string>
     <string name="app_components_chatInput_secondBottomIconButton_a11y">الزر الثاني من الأسفل</string>
     <string name="app_components_chatInput_thirdBottomIconButton_a11y">الزر الثالث من الأسفل</string>
+    <string name="app_components_chatInput_sendTheMessage_a11y">أرسل الرسالة</string>
+    <string name="app_components_chatInput_messageSent_a11y">تم إرسال الرسالة</string>
 
     <!-- Components: checkbox -->
     <string name="app_components_checkbox_description_text">Checkbox هو عنصر واجهة مستخدم يسمح باختيار خيارات متعددة من مجموعة من الخيارات غير الحصرية.</string>

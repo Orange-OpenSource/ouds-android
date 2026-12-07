@@ -12,11 +12,20 @@
 
 package com.orange.ouds.app.ui.components.chatinput
 
+import android.widget.Toast
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.orange.ouds.app.R
 import com.orange.ouds.app.ui.components.Component
@@ -194,6 +203,23 @@ private fun ChatInputDemoBottomSheetContent(state: ChatInputDemoState) {
 @Composable
 private fun ChatInputDemoContent(state: ChatInputDemoState) {
     with(state) {
+        val context = LocalContext.current
+        val accessibilityActionLabel = stringResource(R.string.app_components_chatInput_sendTheMessage_a11y)
+        val toastText = stringResource(R.string.app_components_chatInput_messageSent_a11y)
+        val onSend = {
+            Toast.makeText(context, toastText, Toast.LENGTH_SHORT).show()
+            textFieldState.clearText()
+        }
+        val modifier = Modifier.semantics {
+            if (textFieldState.text.isNotBlank()) {
+                customActions = listOf(
+                    CustomAccessibilityAction(label = accessibilityActionLabel) {
+                        onSend()
+                        true
+                    }
+                )
+            }
+        }
         val themeDrawableResources = LocalThemeDrawableResources.current
         val focusManager = LocalFocusManager.current
         val bottomIconButtons = mutableListOf<OudsChatInputBottomIconButton>().apply {
@@ -224,7 +250,15 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
         AccessibilityAnnouncementLaunchedEffect(chatInputError)
 
         val chatInputHelperLink = if (helperLink.isNotEmpty()) OudsTextInputHelperLink(text = helperLink, onClick = { }) else null
-        val onKeyboardAction: KeyboardActionHandler = { focusManager.clearFocus() }
+        val keyboardOptions = KeyboardOptions(
+            imeAction = ImeAction.Send
+        )
+        val onKeyboardAction: KeyboardActionHandler = { _ ->
+            focusManager.clearFocus()
+            if (textFieldState.text.isNotBlank()) {
+                onSend()
+            }
+        }
         val chatInputSkeleton = if (skeleton) OudsSkeleton(rememberOudsSkeletonState()) else null
         if (annotatedText) {
             val helperTextHtml = stringResource(R.string.app_components_chatInput_annotatedHelperText_text)
@@ -232,8 +266,9 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
                 appendHtml(helperTextHtml)
             }
             OudsChatInput(
+                modifier = modifier,
                 textFieldState = textFieldState,
-                onSend = { },
+                onSend = onSend,
                 label = label,
                 placeholder = placeholder,
                 maxLines = maxLines,
@@ -247,13 +282,15 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
                 helperText = annotatedHelperText,
                 helperLink = chatInputHelperLink,
                 constrainedMaxWidth = constrainedMaxWidth,
+                keyboardOptions = keyboardOptions,
                 onKeyboardAction = onKeyboardAction,
                 skeleton = chatInputSkeleton
             )
         } else {
             OudsChatInput(
+                modifier = modifier,
                 textFieldState = textFieldState,
-                onSend = { },
+                onSend = onSend,
                 label = label,
                 placeholder = placeholder,
                 maxLines = maxLines,
@@ -267,6 +304,7 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
                 helperText = helperText,
                 helperLink = chatInputHelperLink,
                 constrainedMaxWidth = constrainedMaxWidth,
+                keyboardOptions = keyboardOptions,
                 onKeyboardAction = onKeyboardAction,
                 skeleton = chatInputSkeleton
             )
@@ -305,7 +343,7 @@ private fun Code.Builder.chatInputDemoCodeSnippet(state: ChatInputDemoState, the
                     for (i in ChatInputDemoState.MinBottomIconButtonCount until bottomIconButtonCount) {
                         val tinted = i != bottomIconButtonCount - 1 || lastBottomIconAppearance == ChatInputDemoState.IconAppearance.Tinted
                         val contentDescriptionResId = getBottomIconButtonContentDescriptionResId(i)
-                        functionCallArgument(null,"OudsChatInputBottomIconButton") {
+                        functionCallArgument(null, "OudsChatInputBottomIconButton") {
                             painterArgument(if (tinted) themeDrawableResources.tipsAndTricks else R.drawable.ic_untinted_square)
                             contentDescriptionResId?.let { contentDescriptionArgument(contentDescriptionResId) }
                             onClickArgument()

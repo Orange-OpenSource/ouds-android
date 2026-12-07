@@ -275,6 +275,8 @@
     <string name="app_components_chatInput_firstBottomIconButton_a11y">First bottom icon button</string>
     <string name="app_components_chatInput_secondBottomIconButton_a11y">Second bottom icon button</string>
     <string name="app_components_chatInput_thirdBottomIconButton_a11y">Third bottom icon button</string>
+    <string name="app_components_chatInput_sendTheMessage_a11y">Send the message</string>
+    <string name="app_components_chatInput_messageSent_a11y">Message sent</string>
 
     <!-- Components: checkbox -->
     <string name="app_components_checkbox_tech" translatable="false">Checkbox</string>
