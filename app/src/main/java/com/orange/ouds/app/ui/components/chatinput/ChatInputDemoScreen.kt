@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.orange.ouds.app.R
 import com.orange.ouds.app.ui.components.Component
+import com.orange.ouds.app.ui.components.chatinput.ChatInputDemoState.Companion.maxLinesDemoValues
 import com.orange.ouds.app.ui.components.constrainedMaxWidthArgument
 import com.orange.ouds.app.ui.components.contentDescriptionArgument
 import com.orange.ouds.app.ui.components.enabledArgument
@@ -46,6 +47,7 @@ import com.orange.ouds.app.ui.utilities.composable.DemoScreen
 import com.orange.ouds.app.ui.utilities.rememberUntintedIconPainter
 import com.orange.ouds.core.component.OudsChatInput
 import com.orange.ouds.core.component.OudsChatInputBottomIconButton
+import com.orange.ouds.core.component.OudsChatInputMaxLines
 import com.orange.ouds.core.component.OudsChatInputScope
 import com.orange.ouds.core.component.OudsChatInputState
 import com.orange.ouds.core.component.OudsSkeleton
@@ -76,9 +78,16 @@ fun ChatInputDemoScreen() {
 @Composable
 private fun ChatInputDemoBottomSheetContent(state: ChatInputDemoState) {
     with(state) {
+        CustomizationFilterChips(
+            applyTopPadding = true,
+            label = stringResource(R.string.app_components_chatInput_maxLines_tech),
+            chipLabels = maxLinesDemoValues.map { it.toString() },
+            selectedChipIndex = maxLinesDemoValues.indexOf(maxLines),
+            onSelectionChange = { index -> maxLines = maxLinesDemoValues[index] }
+        )
         val bottomActionCountOptions = (ChatInputDemoState.MinBottomIconButtonCount..ChatInputDemoState.MaxBottomIconButtonCount).toList()
         CustomizationFilterChips(
-            applyTopPadding = false,
+            applyTopPadding = true,
             label = stringResource(R.string.app_components_chatInput_bottomIconButtonCount_tech),
             chipLabels = bottomActionCountOptions.map { it.toString() },
             selectedChipIndex = bottomActionCountOptions.indexOf(bottomIconButtonCount),
@@ -227,6 +236,7 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
                 onSend = { },
                 label = label,
                 placeholder = placeholder,
+                maxLines = maxLines,
                 bottomIconButtons = bottomIconButtons,
                 bottomContent = getChatInputContentOrNull(bottomContent),
                 outlined = outlined,
@@ -246,6 +256,7 @@ private fun ChatInputDemoContent(state: ChatInputDemoState) {
                 onSend = { },
                 label = label,
                 placeholder = placeholder,
+                maxLines = maxLines,
                 bottomIconButtons = bottomIconButtons,
                 bottomContent = getChatInputContentOrNull(bottomContent),
                 outlined = outlined,
@@ -288,6 +299,7 @@ private fun Code.Builder.chatInputDemoCodeSnippet(state: ChatInputDemoState, the
             }
             if (label.isNotEmpty()) labelArgument(label)
             if (placeholder.isNotEmpty()) typedArgument("placeholder", placeholder)
+            if (maxLines != OudsChatInputMaxLines) typedArgument("maxLines", maxLines)
             if (bottomIconButtonCount > 0) {
                 functionCallArgument("bottomIconButtons", "listOf") {
                     for (i in ChatInputDemoState.MinBottomIconButtonCount until bottomIconButtonCount) {

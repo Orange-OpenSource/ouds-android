@@ -23,12 +23,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.orange.ouds.app.R
+import com.orange.ouds.core.component.OudsChatInputMaxLines
 
 @Composable
 fun rememberChatInputDemoState(
     textFieldState: TextFieldState = rememberTextFieldState(),
     label: String = stringResource(id = R.string.app_components_common_label_label),
     placeholder: String = "",
+    maxLines: Int = OudsChatInputMaxLines,
     bottomIconButtonCount: Int = ChatInputDemoState.MinBottomIconButtonCount,
     bottomContent: Boolean = false,
     outlined: Boolean = false,
@@ -47,6 +49,7 @@ fun rememberChatInputDemoState(
     textFieldState,
     label,
     placeholder,
+    maxLines,
     bottomIconButtonCount,
     bottomContent,
     outlined,
@@ -67,6 +70,7 @@ fun rememberChatInputDemoState(
         textFieldState,
         label,
         placeholder,
+        maxLines,
         bottomIconButtonCount,
         bottomContent,
         outlined,
@@ -88,6 +92,7 @@ class ChatInputDemoState(
     textFieldState: TextFieldState,
     label: String,
     placeholder: String,
+    maxLines: Int,
     bottomIconButtonCount: Int,
     bottomContent: Boolean,
     outlined: Boolean,
@@ -108,6 +113,8 @@ class ChatInputDemoState(
         const val MinBottomIconButtonCount = 0
         const val MaxBottomIconButtonCount = 3
 
+        val maxLinesDemoValues = listOf(3, 6, OudsChatInputMaxLines)
+
         val Saver = listSaver(
             save = { state ->
                 with(state) {
@@ -115,6 +122,7 @@ class ChatInputDemoState(
                         with(TextFieldState.Saver) { save(textFieldState) },
                         label,
                         placeholder,
+                        maxLines,
                         bottomIconButtonCount,
                         bottomContent,
                         outlined,
@@ -139,19 +147,20 @@ class ChatInputDemoState(
                     list[1] as String,
                     list[2] as String,
                     list[3] as Int,
-                    list[4] as Boolean,
+                    list[4] as Int,
                     list[5] as Boolean,
                     list[6] as Boolean,
                     list[7] as Boolean,
                     list[8] as Boolean,
-                    list[9] as IconAppearance,
-                    list[10] as Boolean,
-                    list[11] as String,
+                    list[9] as Boolean,
+                    list[10] as IconAppearance,
+                    list[11] as Boolean,
                     list[12] as String,
                     list[13] as String,
-                    list[14] as Boolean,
+                    list[14] as String,
                     list[15] as Boolean,
-                    list[16] as Boolean
+                    list[16] as Boolean,
+                    list[17] as Boolean
                 )
             }
         )
@@ -160,6 +169,8 @@ class ChatInputDemoState(
     var textFieldState: TextFieldState by mutableStateOf(textFieldState)
 
     var label: String by mutableStateOf(label)
+
+    var maxLines: Int by mutableIntStateOf(maxLines)
 
     var placeholder: String by mutableStateOf(placeholder)
 
