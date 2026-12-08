@@ -1515,7 +1515,8 @@ internal fun OudsTextInputBottomContent(
     helperLink: OudsTextInputHelperLink?,
     modifier: Modifier = Modifier,
     horizontalPadding: Dp = 0.dp,
-    visibleContent: List<OudsTextInputContent>
+    visibleContent: List<OudsTextInputContent>,
+    helperLinkDensity: OudsLinkDensity = OudsLinkDensity.Default
 ) {
     // The clickable modifier should be applied to the root composable in order to intercept interactions on the basic text field
     // However adding the clickable modifier to the root composable breaks the vocalization of the OudsTextInputHelperTextErrorMessage composable
@@ -1543,7 +1544,7 @@ internal fun OudsTextInputBottomContent(
                         .padding(horizontal = horizontalPadding)
                 ) {
                     EnabledClickableDecorations {
-                        helperLink?.Content(extraParameters = OudsTextInputHelperLink.ExtraParameters(state = state))
+                        helperLink?.Content(extraParameters = OudsTextInputHelperLink.ExtraParameters(state = state, density = helperLinkDensity))
                     }
                 }
             }
@@ -1767,7 +1768,8 @@ class OudsTextInputHelperLink(
 ) : OudsComponentContent<OudsTextInputHelperLink.ExtraParameters>(ExtraParameters::class.java) {
 
     class ExtraParameters internal constructor(
-        internal val state: OudsTextInputState
+        internal val state: OudsTextInputState,
+        internal val density: OudsLinkDensity = OudsLinkDensity.Default
     ) : OudsComponentContent.ExtraParameters()
 
     @Composable
@@ -1778,6 +1780,7 @@ class OudsTextInputHelperLink(
                 label = text,
                 onClick = onClick,
                 size = OudsLinkSize.Small,
+                density = extraParameters.density,
                 enabled = extraParameters.state != OudsTextInputState.Disabled
             )
         }

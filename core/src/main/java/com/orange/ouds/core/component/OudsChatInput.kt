@@ -1266,7 +1266,8 @@ internal fun OudsChatInputDecorator(
             annotatedHelperText = annotatedHelperText,
             helperLink = helperLink,
             horizontalPadding = OudsTheme.components.textInput.space.paddingInline.default,
-            visibleContent = visibleContent
+            visibleContent = visibleContent,
+            helperLinkDensity = OudsLinkDensity.Compact
         )
     }
 }
