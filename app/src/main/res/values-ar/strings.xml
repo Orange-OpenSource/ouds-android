@@ -39,6 +39,7 @@
     <string name="app_themeSettingsDialog_roundedCornerButtons_label">زر بزوايا مستديرة</string>
     <string name="app_themeSettingsDialog_roundedCornerCards_label">بطاقات ذات زوايا مستديرة</string>
     <string name="app_themeSettingsDialog_roundedCornerCardItems_label">عناصر بطاقات ذات زوايا مستديرة</string>
+    <string name="app_themeSettingsDialog_roundedCornerChatInputs_label">حقول إدخال دردشة ذات زوايا مستديرة</string>
     <string name="app_themeSettingsDialog_roundedCornerProgressIndicators_label">مؤشرات التقدم ذات الزوايا المستديرة</string>
     <string name="app_themeSettingsDialog_roundedCornerTextInputs_label">حقول إدخال نص بزوايا مستديرة</string>
 
@@ -139,6 +140,16 @@
     <string name="app_components_card_actionCard_description_text">Action card هي عنصر من عناصر واجهة المستخدم الرسومية، يجمع المعلومات ذات الصلة ضمن مساحة تفاعلية، مما يتيح للمستخدم تنفيذ إجراء رئيسي واحد أو الانتقال إلى وجهة محددة.</string>
     <string name="app_components_card_contentExampleTagLabel_label">جديد</string>
     <string name="app_components_card_contentExampleButtonLabel_label">أمر</string>
+
+    <!-- Components: chat input -->
+    <string name="app_components_chatInput_description_text">Chat input هو عنصر واجهة مستخدم يتيح للمستخدمين صياغة الرسائل وإرسالها ضمن واجهة تفاعلية قائمة على المحادثة.</string>
+    <string name="app_components_chatInput_annotatedErrorMessage_text"><![CDATA[الرسالة <b>لا يمكن أن تكون فارغة</b>.]]></string>
+    <string name="app_components_chatInput_annotatedHelperText_text"><![CDATA[أرسل رسالتك واضغط على <b>المبعوث</b>.]]></string>
+    <string name="app_components_chatInput_firstBottomIconButton_a11y">الزر السفلي المميز</string>
+    <string name="app_components_chatInput_secondBottomIconButton_a11y">الزر الثاني من الأسفل</string>
+    <string name="app_components_chatInput_thirdBottomIconButton_a11y">الزر الثالث من الأسفل</string>
+    <string name="app_components_chatInput_sendTheMessage_a11y">أرسل الرسالة</string>
+    <string name="app_components_chatInput_messageSent_a11y">تم إرسال الرسالة</string>
 
     <!-- Components: checkbox -->
     <string name="app_components_checkbox_description_text">Checkbox هو عنصر واجهة مستخدم يسمح باختيار خيارات متعددة من مجموعة من الخيارات غير الحصرية.</string>

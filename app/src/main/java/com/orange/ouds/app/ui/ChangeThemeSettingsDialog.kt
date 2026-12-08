@@ -53,7 +53,26 @@ fun ChangeThemeSettingsDialog(themeState: ThemeState, onThemeSettingsChange: (Ou
 private fun ChangeThemeSettingsDialogContent(themeState: ThemeState, onThemeSettingsChange: (OudsThemeSettings) -> Unit) {
     var themeSettings by rememberSaveable { mutableStateOf(themeState.settings) }
     DialogContent(
-        title = stringResource(R.string.app_themeSettingsDialog_label)
+        title = stringResource(R.string.app_themeSettingsDialog_label),
+        actions = {
+            Column(
+                modifier = Modifier
+                    .padding(horizontal = OudsTheme.grids.margin, vertical = OudsTheme.spaces.fixed.large),
+                verticalArrangement = Arrangement.spacedBy(OudsTheme.spaces.fixed.extraSmall)
+            ) {
+                OudsButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(R.string.app_themeSettingsDialog_apply_label),
+                    onClick = { onThemeSettingsChange(themeSettings) }
+                )
+                OudsButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(R.string.app_themeSettingsDialog_cancel_label),
+                    appearance = OudsButtonAppearance.Minimal,
+                    onClick = { onThemeSettingsChange(themeState.currentTheme.settings) }
+                )
+            }
+        }
     ) {
         getSupportedThemeSettings(themeState.currentTheme).forEach { themeSetting ->
             OudsSwitchItem(
@@ -62,6 +81,7 @@ private fun ChangeThemeSettingsDialogContent(themeState: ThemeState, onThemeSett
                     ThemeSetting.RoundedCornerButtons -> themeSettings.roundedCornerButtons.orElse { false }
                     ThemeSetting.RoundedCornerCards -> themeSettings.roundedCornerCards.orElse { false }
                     ThemeSetting.RoundedCornerCardItems -> themeSettings.roundedCornerCardItems.orElse { false }
+                    ThemeSetting.RoundedCornerChatInputs -> themeSettings.roundedCornerChatInputs.orElse { true }
                     ThemeSetting.RoundedCornerProgressIndicators -> themeSettings.roundedCornerProgressIndicators.orElse { false }
                     ThemeSetting.RoundedCornerTextInputs -> themeSettings.roundedCornerTextInputs.orElse { false }
                 },
@@ -72,29 +92,12 @@ private fun ChangeThemeSettingsDialogContent(themeState: ThemeState, onThemeSett
                         ThemeSetting.RoundedCornerButtons -> themeSettings.copy(roundedCornerButtons = checked)
                         ThemeSetting.RoundedCornerCards -> themeSettings.copy(roundedCornerCards = checked)
                         ThemeSetting.RoundedCornerCardItems -> themeSettings.copy(roundedCornerCardItems = checked)
+                        ThemeSetting.RoundedCornerChatInputs -> themeSettings.copy(roundedCornerChatInputs = checked)
                         ThemeSetting.RoundedCornerProgressIndicators -> themeSettings.copy(roundedCornerProgressIndicators = checked)
                         ThemeSetting.RoundedCornerTextInputs -> themeSettings.copy(roundedCornerTextInputs = checked)
                     }
                 },
                 divider = false
-            )
-        }
-
-        Column(
-            modifier = Modifier
-                .padding(horizontal = OudsTheme.grids.margin, vertical = OudsTheme.spaces.fixed.large),
-            verticalArrangement = Arrangement.spacedBy(OudsTheme.spaces.fixed.extraSmall)
-        ) {
-            OudsButton(
-                modifier = Modifier.fillMaxWidth(),
-                label = stringResource(R.string.app_themeSettingsDialog_apply_label),
-                onClick = { onThemeSettingsChange(themeSettings) }
-            )
-            OudsButton(
-                modifier = Modifier.fillMaxWidth(),
-                label = stringResource(R.string.app_themeSettingsDialog_cancel_label),
-                appearance = OudsButtonAppearance.Minimal,
-                onClick = { onThemeSettingsChange(themeState.currentTheme.settings) }
             )
         }
     }
@@ -108,6 +111,7 @@ private fun getSupportedThemeSettings(theme: OudsThemeContract): List<ThemeSetti
                 ThemeSetting.RoundedCornerButtons -> roundedCornerButtons != null
                 ThemeSetting.RoundedCornerCards -> roundedCornerCards != null
                 ThemeSetting.RoundedCornerCardItems -> roundedCornerCardItems != null
+                ThemeSetting.RoundedCornerChatInputs -> roundedCornerChatInputs != null
                 ThemeSetting.RoundedCornerProgressIndicators -> roundedCornerProgressIndicators != null
                 ThemeSetting.RoundedCornerTextInputs -> roundedCornerTextInputs != null
             }
@@ -124,7 +128,7 @@ object ChangeThemeSettingsDialog {
 
 private enum class ThemeSetting {
 
-    RoundedCornerAlertMessages, RoundedCornerButtons, RoundedCornerCards, RoundedCornerCardItems, RoundedCornerProgressIndicators, RoundedCornerTextInputs;
+    RoundedCornerAlertMessages, RoundedCornerButtons, RoundedCornerCards, RoundedCornerCardItems, RoundedCornerChatInputs, RoundedCornerProgressIndicators, RoundedCornerTextInputs;
 
     val titleResId: Int
         @StringRes
@@ -133,6 +137,7 @@ private enum class ThemeSetting {
             RoundedCornerButtons -> R.string.app_themeSettingsDialog_roundedCornerButtons_label
             RoundedCornerCards -> R.string.app_themeSettingsDialog_roundedCornerCards_label
             RoundedCornerCardItems -> R.string.app_themeSettingsDialog_roundedCornerCardItems_label
+            RoundedCornerChatInputs -> R.string.app_themeSettingsDialog_roundedCornerChatInputs_label
             RoundedCornerProgressIndicators -> R.string.app_themeSettingsDialog_roundedCornerProgressIndicators_label
             RoundedCornerTextInputs -> R.string.app_themeSettingsDialog_roundedCornerTextInputs_label
         }
