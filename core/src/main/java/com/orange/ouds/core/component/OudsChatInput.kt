@@ -1205,22 +1205,24 @@ internal fun OudsChatInputDecorator(
                 }
 
                 // Trailing elements (error icon or loader)
-                Box(
-                    modifier = Modifier
-                        .widthIn(min = buttonTokens.size.minWidthDefault)
-                        .padding(
-                            horizontal = buttonTokens.space.inset.iconOnlyDefault,
-                            vertical = textAreaTokens.space.paddingBlockEmptyTrailingContainer
-                        )
-                ) {
-                    // Error icon
-                    if (visibleContent.contains(OudsTextInputContent.ErrorIcon)) {
-                        OudsTextInputErrorIcon(errorMessage = error?.message, state = state)
-                    }
+                if (visibleContent.contains(OudsTextInputContent.ErrorIcon) || visibleContent.contains(OudsTextInputContent.Loader)) {
+                    Box(
+                        modifier = Modifier
+                            .widthIn(min = buttonTokens.size.minWidthDefault)
+                            .padding(
+                                horizontal = buttonTokens.space.inset.iconOnlyDefault,
+                                vertical = textAreaTokens.space.paddingBlockEmptyTrailingContainer
+                            )
+                    ) {
+                        // Error icon
+                        if (visibleContent.contains(OudsTextInputContent.ErrorIcon)) {
+                            OudsTextInputErrorIcon(errorMessage = error?.message, state = state)
+                        }
 
-                    // Loader
-                    if (visibleContent.contains(OudsTextInputContent.Loader)) {
-                        OudsTextInputCircularProgressIndicator(loader)
+                        // Loader
+                        if (visibleContent.contains(OudsTextInputContent.Loader)) {
+                            OudsTextInputCircularProgressIndicator(loader)
+                        }
                     }
                 }
             }
