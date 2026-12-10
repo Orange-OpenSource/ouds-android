@@ -22,6 +22,7 @@ enum class Component {
     ActionCard,
     AlertMessage,
     AppBar,
+    AssistantChatInput,
     Badge,
     BadgeCount,
     BadgeIcon,
@@ -66,6 +67,7 @@ enum class Component {
                 Component.ActionCard -> ActionCard
                 Component.AlertMessage -> AlertMessage
                 Component.AppBar -> AppBar
+                Component.AssistantChatInput -> AssistantChatInput
                 Component.Badge -> Badge
                 Component.BadgeCount -> BadgeCount
                 Component.BadgeIcon -> BadgeIcon
@@ -125,6 +127,7 @@ enum class Component {
             BottomSheet -> listOf("OudsBottomSheetScaffold", "OudsModalBottomSheet")
             BulletList -> listOf("OudsBulletList")
             Button -> listOf("OudsButton")
+            AssistantChatInput -> listOf("OudsAssistantChatInput")
             ChatInput -> listOf("OudsChatInput")
             Checkbox -> listOf("OudsCheckbox", "OudsCheckboxItem")
             CircularProgressIndicator -> listOf("OudsCircularProgressIndicator")

@@ -143,6 +143,7 @@
 
     <!-- Components: chat input -->
     <string name="app_components_chatInput_description_text">Chat input هو عنصر واجهة مستخدم يتيح للمستخدمين صياغة الرسائل وإرسالها ضمن واجهة تفاعلية قائمة على المحادثة.</string>
+    <string name="app_components_chatInput_assistantChatInput_description_text">Assistant chat input هو عنصر واجهة مصمم للتفاعل مع مساعدين يعتمدون على الذكاء الاصطناعي، وذلك عبر واجهة قائمة على المحادثة.</string>
     <string name="app_components_chatInput_annotatedErrorMessage_text"><![CDATA[الرسالة <b>لا يمكن أن تكون فارغة</b>.]]></string>
     <string name="app_components_chatInput_annotatedHelperText_text"><![CDATA[أرسل رسالتك واضغط على <b>المبعوث</b>.]]></string>
     <string name="app_components_chatInput_firstBottomIconButton_a11y">الزر السفلي المميز</string>
