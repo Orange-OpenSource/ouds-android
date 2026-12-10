@@ -1129,6 +1129,7 @@ internal fun OudsChatInputDecorator(
     scrollState: ScrollState = rememberScrollState(),
     assistant: Boolean = false,
     aiLegalNotice: String? = null,
+    aboveTextFieldContent: @Composable (OudsChatInputScope.() -> Unit)? = null
 ) {
     val hasError = error != null
     val textInputTokens = OudsTheme.components.textInput
@@ -1137,6 +1138,7 @@ internal fun OudsChatInputDecorator(
     val borderWidth = textInputBorderWidth(state = state)
     val borderColor = textInputBorderColor(state = state, outlined = outlined, error = hasError)
     val backgroundColor = textInputBackgroundColor(state = state, outlined = outlined, error = hasError)
+    val scope = remember { OudsChatInputScope() }
 
     Column(
         modifier = Modifier.widthIn(
@@ -1166,6 +1168,19 @@ internal fun OudsChatInputDecorator(
                 )
                 .background(color = backgroundColor, shape = chatInputShape)
         ) {
+            aboveTextFieldContent?.let {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = textInputTokens.space.paddingInline.default)
+                        .padding(top = textInputTokens.space.paddingBlock.default)
+                ) {
+                    with(scope) {
+                        this.state = OudsChatInputState.fromTextInputState(state)
+                        aboveTextFieldContent(this)
+                    }
+                }
+            }
             val isSmallLabel = visibleContent.contains(OudsTextInputContent.SmallLabel)
             Row(
                 modifier = Modifier
@@ -1254,7 +1269,6 @@ internal fun OudsChatInputDecorator(
                         )
                     )
                 }
-                val scope = remember { OudsChatInputScope() }
                 Box(modifier = Modifier.weight(1.0f)) {
                     with(scope) {
                         this.state = OudsChatInputState.fromTextInputState(state)
@@ -1581,7 +1595,8 @@ internal data class OudsChatInputPreviewParameter(
     val helperText: String? = null,
     val helperLink: OudsTextInputHelperLink? = null,
     val assistant: Boolean = false,
-    val aiLegalNotice: String? = null
+    val aiLegalNotice: String? = null,
+    val aboveTextFieldContent: @Composable (OudsChatInputScope.() -> Unit)? = null
 )
 
 internal class OudsChatInputPreviewParameterProvider : BasicPreviewParameterProvider<OudsChatInputPreviewParameter>(*previewParameterValues.toTypedArray())
