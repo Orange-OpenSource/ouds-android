@@ -118,7 +118,7 @@ internal class OudsChatInputTest {
     }
 
     @Test
-    fun oudsChatInput_withLabel_labelNotDisplayed() {
+    fun oudsChatInput_withBlankLabel_labelNotDisplayed() {
         with(composeTestRule) {
             val label = "   "
 
