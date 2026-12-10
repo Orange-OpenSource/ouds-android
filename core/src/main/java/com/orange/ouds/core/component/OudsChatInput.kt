@@ -1153,7 +1153,9 @@ internal fun OudsChatInputDecorator(
                     .padding(bottom = textInputTokens.space.paddingBlock.helperText),
                 text = aiLegalNotice,
                 size = OudsLabelTextSize.Medium,
-                color = if (state == OudsTextInputState.Disabled) OudsTheme.colorScheme.content.disabled else OudsTheme.colorScheme.content.muted
+                color = if (state == OudsTextInputState.Disabled) OudsTheme.colorScheme.content.disabled else OudsTheme.colorScheme.content.muted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
         Column(
