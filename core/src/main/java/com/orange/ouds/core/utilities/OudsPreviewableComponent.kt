@@ -768,7 +768,7 @@ interface OudsPreviewableComponent {
         @InternalOudsApi
         object Default : OudsPreviewableComponent {
 
-            const val PreviewHeightDp = 1720
+            const val PreviewHeightDp = 1500
 
             override val parameters: List<Any> = OudsChatInputPreviewParameterProvider().values.toList()
 
@@ -785,7 +785,7 @@ interface OudsPreviewableComponent {
         @InternalOudsApi
         object WithoutRoundedCorners : OudsPreviewableComponent {
 
-            const val PreviewHeightDp = 1250
+            const val PreviewHeightDp = 1090
 
             override val parameters: List<Any> = emptyList()
 
