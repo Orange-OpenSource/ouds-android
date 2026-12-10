@@ -58,7 +58,7 @@ class CardDemoState(
                         style,
                         background,
                         alternativeBackground,
-                        this.onBackgroundColor,
+                        onBackgroundColor,
                         divider,
                         contentExample,
                         enabled,

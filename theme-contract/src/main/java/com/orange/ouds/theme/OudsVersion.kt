@@ -24,6 +24,7 @@ object OudsVersion {
         const val ActionCard = "1.0.0"
         const val AlertMessage = "1.2.0"
         const val AppBar = "1.0.0"
+        const val AssistantChatInput = "1.0.0"
         const val Badge = "1.2.0"
         const val BadgeCount = "1.2.0"
         const val BadgeIcon = "1.3.0"
