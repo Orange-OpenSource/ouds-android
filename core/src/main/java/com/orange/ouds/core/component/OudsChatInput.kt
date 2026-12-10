@@ -56,6 +56,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
@@ -409,7 +410,7 @@ private fun OudsChatInput(
                     textStyle = textInputTextStyle(state = state),
                     lineLimits = TextFieldLineLimits.MultiLine(
                         minHeightInLines = ChatInputMinLines,
-                        maxHeightInLines = getEffectiveMaxLines(maxLines)
+                        maxHeightInLines = getChatInputEffectiveMaxLines(maxLines)
                     ),
                     cursorBrush = textInputCursorBrush(state = state, error = error != null),
                     keyboardOptions = keyboardOptions,
@@ -743,7 +744,7 @@ private fun OudsChatInput(
                     readOnly = readOnly,
                     textStyle = textInputTextStyle(state = state),
                     minLines = ChatInputMinLines,
-                    maxLines = getEffectiveMaxLines(maxLines),
+                    maxLines = getChatInputEffectiveMaxLines(maxLines),
                     cursorBrush = textInputCursorBrush(state = state, error = error != null),
                     keyboardOptions = keyboardOptions,
                     keyboardActions = keyboardActions,
@@ -1066,7 +1067,7 @@ private fun OudsChatInput(
                     readOnly = readOnly,
                     textStyle = textInputTextStyle(state = state),
                     minLines = ChatInputMinLines,
-                    maxLines = getEffectiveMaxLines(maxLines),
+                    maxLines = getChatInputEffectiveMaxLines(maxLines),
                     cursorBrush = textInputCursorBrush(state = state, error = error != null),
                     keyboardOptions = keyboardOptions,
                     keyboardActions = keyboardActions,
@@ -1106,7 +1107,7 @@ private fun OudsChatInput(
  * @param maxLines The wished maximum lines, values greater than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @return The effective maximum lines for the chat input.
  */
-private fun getEffectiveMaxLines(maxLines: Int) = min(maxLines, OudsChatInputMaxLines)
+internal fun getChatInputEffectiveMaxLines(maxLines: Int) = min(maxLines, OudsChatInputMaxLines)
 
 @Composable
 internal fun OudsChatInputDecorator(
@@ -1126,6 +1127,8 @@ internal fun OudsChatInputDecorator(
     constrainedMaxWidth: Boolean,
     visibleContent: List<OudsTextInputContent>,
     scrollState: ScrollState = rememberScrollState(),
+    assistant: Boolean = false,
+    aiLegalNotice: String? = null,
 ) {
     val hasError = error != null
     val textInputTokens = OudsTheme.components.textInput
@@ -1141,13 +1144,22 @@ internal fun OudsChatInputDecorator(
             max = if (constrainedMaxWidth) textAreaTokens.size.maxWidth else Dp.Unspecified
         )
     ) {
+        if (!aiLegalNotice.isNullOrBlank()) {
+            OudsLabelText(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = textInputTokens.space.paddingBlock.helperText),
+                text = aiLegalNotice,
+                size = OudsLabelTextSize.Medium,
+                color = if (state == OudsTextInputState.Disabled) OudsTheme.colorScheme.content.disabled else OudsTheme.colorScheme.content.muted
+            )
+        }
         Column(
             modifier = Modifier
-                .textInputBorder(
+                .chatInputBorder(
+                    assistant = assistant,
                     borderWidth = borderWidth,
                     borderColor = borderColor,
-                    shape = chatInputShape,
-                    cornerRadius = chatInputBorderRadius,
                     state = state,
                     outlined = outlined,
                     error = error
@@ -1274,17 +1286,46 @@ internal fun OudsChatInputDecorator(
     }
 }
 
-private val chatInputBorderRadius: Dp
+internal val chatInputBorderRadius: Dp
     @Composable
     get() = with(OudsTheme.components.textInput) {
         if (LocalThemeSettings.current.roundedCornerChatInputs == true) border.radius.rounded else border.radius.default
     }
 
-private val chatInputShape: Shape
+internal val chatInputShape: Shape
     @Composable
     get() = RoundedCornerShape(chatInputBorderRadius)
 
-private const val ChatInputMinLines: Int = 1
+@Composable
+private fun Modifier.chatInputBorder(
+    assistant: Boolean,
+    borderWidth: Dp?,
+    borderColor: Color?,
+    state: OudsTextInputState,
+    outlined: Boolean,
+    error: OudsError?
+) = if (assistant) {
+    assistantChatInputBorder(
+        borderWidth = borderWidth,
+        shape = chatInputShape,
+        cornerRadius = chatInputBorderRadius,
+        state = state,
+        outlined = outlined,
+        error = error
+    )
+} else {
+    textInputBorder(
+        borderWidth = borderWidth,
+        borderColor = borderColor,
+        shape = chatInputShape,
+        cornerRadius = chatInputBorderRadius,
+        state = state,
+        outlined = outlined,
+        error = error
+    )
+}
+
+internal const val ChatInputMinLines: Int = 1
 
 enum class OudsChatInputState : OudsComponentState {
     Enabled, Hovered, Disabled, Focused, ReadOnly, Loading, Skeleton;
@@ -1538,7 +1579,9 @@ internal data class OudsChatInputPreviewParameter(
     val bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     val error: OudsError? = null,
     val helperText: String? = null,
-    val helperLink: OudsTextInputHelperLink? = null
+    val helperLink: OudsTextInputHelperLink? = null,
+    val assistant: Boolean = false,
+    val aiLegalNotice: String? = null
 )
 
 internal class OudsChatInputPreviewParameterProvider : BasicPreviewParameterProvider<OudsChatInputPreviewParameter>(*previewParameterValues.toTypedArray())
