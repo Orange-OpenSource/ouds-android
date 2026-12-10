@@ -20,6 +20,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
@@ -94,6 +95,7 @@ private const val ComponentName = "OudsAssistantChatInput"
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
+ * @param aboveTextFieldContent Optional custom content displayed above the entry area.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
  *   These actions are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the assistant chat input. It will appear between bottom icon buttons and the send
@@ -145,6 +147,7 @@ fun OudsAssistantChatInput(
     label: String? = null,
     placeholder: String? = null,
     maxLines: Int = OudsChatInputMaxLines,
+    aboveTextFieldContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -171,6 +174,7 @@ fun OudsAssistantChatInput(
         label = label,
         placeholder = placeholder,
         maxLines = maxLines,
+        aboveTextFieldContent = aboveTextFieldContent,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -215,6 +219,7 @@ fun OudsAssistantChatInput(
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
+ * @param aboveTextFieldContent Optional custom content displayed above the entry area.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
  *   These actions are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the assistant chat input. It will appear between bottom icon buttons and the send
@@ -267,6 +272,7 @@ fun OudsAssistantChatInput(
     label: String? = null,
     placeholder: String? = null,
     maxLines: Int = OudsChatInputMaxLines,
+    aboveTextFieldContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -293,6 +299,7 @@ fun OudsAssistantChatInput(
         label = label,
         placeholder = placeholder,
         maxLines = maxLines,
+        aboveTextFieldContent = aboveTextFieldContent,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -323,6 +330,7 @@ private fun OudsAssistantChatInput(
     label: String? = null,
     placeholder: String? = null,
     maxLines: Int = OudsChatInputMaxLines,
+    aboveTextFieldContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -401,6 +409,7 @@ private fun OudsAssistantChatInput(
                             state = state,
                             label = label,
                             placeholder = placeholder,
+                            aboveTextFieldContent = aboveTextFieldContent,
                             bottomIconButtons = bottomIconButtons,
                             bottomContent = bottomContent,
                             loader = loader,
@@ -452,6 +461,7 @@ private fun OudsAssistantChatInput(
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
+ * @param aboveTextFieldContent Optional custom content displayed above the entry area.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
  *   These actions are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the assistant chat input. It will appear between bottom icon buttons and the send
@@ -498,6 +508,7 @@ fun OudsAssistantChatInput(
     label: String? = null,
     placeholder: String? = null,
     maxLines: Int = OudsChatInputMaxLines,
+    aboveTextFieldContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -524,6 +535,7 @@ fun OudsAssistantChatInput(
         label = label,
         placeholder = placeholder,
         maxLines = maxLines,
+        aboveTextFieldContent = aboveTextFieldContent,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -574,6 +586,7 @@ fun OudsAssistantChatInput(
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
+ * @param aboveTextFieldContent Optional custom content displayed above the entry area.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
  *   These actions are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the assistant chat input. It will appear between bottom icon buttons and the send
@@ -621,6 +634,7 @@ fun OudsAssistantChatInput(
     label: String? = null,
     placeholder: String? = null,
     maxLines: Int = OudsChatInputMaxLines,
+    aboveTextFieldContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -647,6 +661,7 @@ fun OudsAssistantChatInput(
         label = label,
         placeholder = placeholder,
         maxLines = maxLines,
+        aboveTextFieldContent = aboveTextFieldContent,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -677,6 +692,7 @@ private fun OudsAssistantChatInput(
     label: String? = null,
     placeholder: String? = null,
     maxLines: Int = OudsChatInputMaxLines,
+    aboveTextFieldContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -750,6 +766,7 @@ private fun OudsAssistantChatInput(
                             state = state,
                             label = label,
                             placeholder = placeholder,
+                            aboveTextFieldContent = aboveTextFieldContent,
                             bottomIconButtons = bottomIconButtons,
                             bottomContent = bottomContent,
                             loader = loader,
@@ -799,6 +816,7 @@ private fun OudsAssistantChatInput(
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
+ * @param aboveTextFieldContent Optional custom content displayed above the entry area.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
  *   These actions are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the assistant chat input. It will appear between bottom icon buttons and the send
@@ -842,6 +860,7 @@ fun OudsAssistantChatInput(
     label: String? = null,
     placeholder: String? = null,
     maxLines: Int = OudsChatInputMaxLines,
+    aboveTextFieldContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -868,6 +887,7 @@ fun OudsAssistantChatInput(
         label = label,
         placeholder = placeholder,
         maxLines = maxLines,
+        aboveTextFieldContent = aboveTextFieldContent,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -918,6 +938,7 @@ fun OudsAssistantChatInput(
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
  * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
+ * @param aboveTextFieldContent Optional custom content displayed above the entry area
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
  *   These actions are limited to three.
  * @param bottomContent Optional custom content displayed at the bottom of the assistant chat input. It will appear between bottom icon buttons and the send
@@ -961,6 +982,7 @@ fun OudsAssistantChatInput(
     label: String? = null,
     placeholder: String? = null,
     maxLines: Int = OudsChatInputMaxLines,
+    aboveTextFieldContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -987,6 +1009,7 @@ fun OudsAssistantChatInput(
         label = label,
         placeholder = placeholder,
         maxLines = maxLines,
+        aboveTextFieldContent = aboveTextFieldContent,
         bottomIconButtons = bottomIconButtons,
         bottomContent = bottomContent,
         enabled = enabled,
@@ -1017,6 +1040,7 @@ private fun OudsAssistantChatInput(
     label: String? = null,
     placeholder: String? = null,
     maxLines: Int = OudsChatInputMaxLines,
+    aboveTextFieldContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     bottomIconButtons: List<OudsChatInputBottomIconButton> = emptyList(),
     bottomContent: @Composable (OudsChatInputScope.() -> Unit)? = null,
     enabled: Boolean = true,
@@ -1091,6 +1115,7 @@ private fun OudsAssistantChatInput(
                             label = label,
                             placeholder = placeholder,
                             bottomIconButtons = bottomIconButtons,
+                            aboveTextFieldContent = aboveTextFieldContent,
                             bottomContent = bottomContent,
                             loader = loader,
                             outlined = outlined,
@@ -1168,6 +1193,7 @@ internal fun PreviewOudsAssistantChatInput(
                 label = label,
                 placeholder = placeholder,
                 aiLegalNotice = aiLegalNotice,
+                aboveTextFieldContent = aboveTextFieldContent,
                 bottomIconButtons = bottomIconButtons,
                 bottomContent = bottomContent,
                 outlined = outlined,
@@ -1305,7 +1331,8 @@ private val previewParameterValues: List<OudsChatInputPreviewParameter>
                     OudsChatInputBottomIconButton(Icons.Filled.FavoriteBorder, "") {}
                 ),
                 bottomContent = { PreviewCustomContent(modifier = Modifier.fillMaxHeight(), state = state) },
-                aiLegalNotice = aiLegalNotice
+                aiLegalNotice = aiLegalNotice,
+                aboveTextFieldContent = { PreviewCustomContent(modifier = Modifier.fillMaxWidth(), state = state) }
             ),
             OudsChatInputPreviewParameter(errorText, label = label, error = error, helperText = helperText, aiLegalNotice = aiLegalNotice),
             OudsChatInputPreviewParameter("", label = label, outlined = true, aiLegalNotice = aiLegalNotice),
