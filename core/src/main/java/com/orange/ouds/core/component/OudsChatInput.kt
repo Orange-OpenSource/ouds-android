@@ -129,7 +129,7 @@ private const val ComponentName = "OudsChatInput"
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
@@ -244,7 +244,7 @@ fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
@@ -472,7 +472,7 @@ private fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
@@ -587,7 +587,7 @@ fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
@@ -802,7 +802,7 @@ private fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.
@@ -914,7 +914,7 @@ fun OudsChatInput(
  * @param modifier [Modifier] applied to the chat input.
  * @param label Label of the chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the chat input for additional customizable options. These actions
  *   are limited to three.

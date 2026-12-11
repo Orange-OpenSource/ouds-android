@@ -93,7 +93,7 @@ private const val ComponentName = "OudsAssistantChatInput"
  * @param modifier [Modifier] applied to the assistant chat input.
  * @param label Label of the assistant chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param aboveTextFieldContent Optional custom content displayed above the entry area.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
@@ -217,7 +217,7 @@ fun OudsAssistantChatInput(
  * @param modifier [Modifier] applied to the assistant chat input.
  * @param label Label of the assistant chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param aboveTextFieldContent Optional custom content displayed above the entry area.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
@@ -459,7 +459,7 @@ private fun OudsAssistantChatInput(
  * @param modifier [Modifier] applied to the assistant chat input.
  * @param label Label of the assistant chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param aboveTextFieldContent Optional custom content displayed above the entry area.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
@@ -584,7 +584,7 @@ fun OudsAssistantChatInput(
  * @param modifier [Modifier] applied to the assistant chat input.
  * @param label Label of the assistant chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param aboveTextFieldContent Optional custom content displayed above the entry area.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
@@ -814,7 +814,7 @@ private fun OudsAssistantChatInput(
  * @param modifier [Modifier] applied to the assistant chat input.
  * @param label Label of the assistant chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param aboveTextFieldContent Optional custom content displayed above the entry area.
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
@@ -936,7 +936,7 @@ fun OudsAssistantChatInput(
  * @param modifier [Modifier] applied to the assistant chat input.
  * @param label Label of the assistant chat input. It describes the purpose of the input.
  * @param placeholder Text displayed when the assistant chat input is empty. It provides a hint or guidance inside the field to suggest expected input.
- * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 3 and [OudsChatInputMaxLines] (inclusive). Values greater
+ * @param maxLines The maximum height in terms of maximum number of visible lines. Must be between 2 and [OudsChatInputMaxLines] (inclusive). Values greater
  *   than [OudsChatInputMaxLines] will be capped at [OudsChatInputMaxLines].
  * @param aboveTextFieldContent Optional custom content displayed above the entry area
  * @param bottomIconButtons The [OudsChatInputBottomIconButton] displayed at the bottom of the assistant chat input for additional customizable options.
