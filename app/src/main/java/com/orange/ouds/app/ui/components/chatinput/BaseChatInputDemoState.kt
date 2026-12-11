@@ -46,7 +46,7 @@ open class BaseChatInputDemoState(
         const val MinBottomIconButtonCount = 0
         const val MaxBottomIconButtonCount = 3
 
-        val maxLinesDemoValues = listOf(3, 6, OudsChatInputMaxLines)
+        val maxLinesDemoValues = (2..OudsChatInputMaxLines).toList()
 
         val Saver = listSaver(
             save = { state ->
