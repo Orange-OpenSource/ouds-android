@@ -109,10 +109,10 @@ internal fun Modifier.aiBorder(
         drawContent()
         val strokeWidth = width.toPx()
         val gradient = if (outlined) {
-            Brush.sweepGradient(colorStops = angularColorStops)
+            Brush.sweepGradient(*angularColorStops)
         } else {
             Brush.linearGradient(
-                colorStops = colorStops,
+                *colorStops,
                 start = Offset.Zero,
                 end = Offset(size.width, 0f)
             )
