@@ -59,7 +59,7 @@ fun AssistantChatInputDemoScreen() {
         bottomSheetContent = { AssistantChatInputDemoBottomSheetContent(state = state) },
         codeSnippet = { assistantChatInputDemoCodeSnippet(state = state, themeDrawableResources = themeDrawableResources) },
         demoContent = { AssistantChatInputDemoContent(state = state) },
-        version = OudsVersion.Component.ChatInput
+        version = OudsVersion.Component.AssistantChatInput
     )
 }
 
