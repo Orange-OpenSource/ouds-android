@@ -383,10 +383,11 @@ private fun OudsAssistantChatInput(
                     helperText,
                     annotatedHelperText,
                     helperLink,
-                    state
+                    state,
+                    aiLegalNotice
                 )
                 BasicTextField(
-                    modifier = contentModifier.textInputSemantics(value, label, placeholder, null, null, visibleContent),
+                    modifier = contentModifier.textInputSemantics(value, label, placeholder, null, null, visibleContent, aiLegalNotice),
                     state = textFieldState,
                     enabled = state.areInteractionsEnabled,
                     readOnly = readOnly,
@@ -742,10 +743,11 @@ private fun OudsAssistantChatInput(
                     helperText,
                     annotatedHelperText,
                     helperLink,
-                    state
+                    state,
+                    aiLegalNotice
                 )
                 BasicTextField(
-                    modifier = contentModifier.textInputSemantics(value, label, placeholder, null, null, visibleContent),
+                    modifier = contentModifier.textInputSemantics(value, label, placeholder, null, null, visibleContent, aiLegalNotice),
                     value = value,
                     onValueChange = onValueChange,
                     enabled = state.areInteractionsEnabled,
@@ -1090,10 +1092,11 @@ private fun OudsAssistantChatInput(
                     helperText,
                     annotatedHelperText,
                     helperLink,
-                    state
+                    state,
+                    aiLegalNotice
                 )
                 BasicTextField(
-                    modifier = contentModifier.textInputSemantics(value.text, label, placeholder, null, null, visibleContent),
+                    modifier = contentModifier.textInputSemantics(value.text, label, placeholder, null, null, visibleContent, aiLegalNotice),
                     value = value,
                     onValueChange = onValueChange,
                     enabled = state.areInteractionsEnabled,

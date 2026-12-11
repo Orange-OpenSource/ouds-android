@@ -1146,12 +1146,13 @@ internal fun OudsChatInputDecorator(
             max = if (constrainedMaxWidth) textAreaTokens.size.maxWidth else Dp.Unspecified
         )
     ) {
-        if (!aiLegalNotice.isNullOrBlank()) {
+        if (visibleContent.contains(OudsTextInputContent.AILegalNotice)) {
             OudsLabelText(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = textInputTokens.space.paddingBlock.helperText),
-                text = aiLegalNotice,
+                    .padding(bottom = textInputTokens.space.paddingBlock.helperText)
+                    .semantics { hideFromAccessibility() },
+                text = aiLegalNotice.orEmpty(),
                 size = OudsLabelTextSize.Medium,
                 color = if (state == OudsTextInputState.Disabled) OudsTheme.colorScheme.content.disabled else OudsTheme.colorScheme.content.muted,
                 maxLines = 1,

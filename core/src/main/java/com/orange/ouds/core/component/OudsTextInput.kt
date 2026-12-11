@@ -1126,7 +1126,7 @@ private fun OudsTextInput(
 
 internal enum class OudsTextInputContent {
 
-    Value, Label, SmallLabel, LeadingIcon, TrailingIconButton, Placeholder, Prefix, Suffix, Loader, ErrorIcon, ErrorMessage, HelperText, HelperLink
+    Value, Label, SmallLabel, LeadingIcon, TrailingIconButton, Placeholder, Prefix, Suffix, Loader, ErrorIcon, ErrorMessage, HelperText, HelperLink, AILegalNotice
 }
 
 internal fun getVisibleTextInputContent(
@@ -1141,7 +1141,8 @@ internal fun getVisibleTextInputContent(
     helperText: String?,
     annotatedHelperText: OudsAnnotatedHelperText?,
     helperLink: OudsTextInputHelperLink?,
-    state: OudsTextInputState
+    state: OudsTextInputState,
+    aiLegalNotice: String? = null
 ): List<OudsTextInputContent> {
     return buildList {
         val isSmallLabel = value.isNotEmpty() || !placeholder.isNullOrBlank() || state == OudsTextInputState.Focused
@@ -1184,6 +1185,9 @@ internal fun getVisibleTextInputContent(
         if (helperLink != null) {
             add(OudsTextInputContent.HelperLink)
         }
+        if (!aiLegalNotice.isNullOrBlank()) {
+            add(OudsTextInputContent.AILegalNotice)
+        }
     }
 }
 
@@ -1193,13 +1197,15 @@ internal fun Modifier.textInputSemantics(
     placeholder: String?,
     prefix: String?,
     suffix: String?,
-    visibleContent: List<OudsTextInputContent>
+    visibleContent: List<OudsTextInputContent>,
+    aiLegalNotice: String? = null
 ): Modifier {
     return semantics {
         editableText = AnnotatedString("") // This removes the default vocalization of the text field value
         contentDescription = visibleContent
             .sortedBy {
                 listOf(
+                    OudsTextInputContent.AILegalNotice,
                     OudsTextInputContent.SmallLabel,
                     OudsTextInputContent.Prefix,
                     OudsTextInputContent.Value,
@@ -1210,6 +1216,7 @@ internal fun Modifier.textInputSemantics(
             }
             .mapNotNull { content ->
                 when (content) {
+                    OudsTextInputContent.AILegalNotice -> aiLegalNotice
                     OudsTextInputContent.Value -> value
                     OudsTextInputContent.Label,
                     OudsTextInputContent.SmallLabel -> label
