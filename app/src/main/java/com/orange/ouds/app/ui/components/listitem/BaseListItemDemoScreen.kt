@@ -89,7 +89,7 @@ fun BaseListItemDemoBottomSheetTabs(state: BaseListItemDemoState) {
         PrimaryScrollableTabRow(
             selectedTabIndex = pagerState.currentPage,
             tabs = {
-                tabs.mapIndexed { index, customizationTab ->
+                tabs.forEachIndexed { index, customizationTab ->
                     Tab(
                         selected = pagerState.currentPage == index,
                         text = { Text(text = customizationTab.name.toSentenceCase()) },
