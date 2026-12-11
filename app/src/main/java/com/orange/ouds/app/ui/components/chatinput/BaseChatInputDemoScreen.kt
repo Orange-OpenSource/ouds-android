@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.orange.ouds.app.R
+import com.orange.ouds.app.ui.components.chatinput.BaseChatInputDemoState.Companion.maxLinesDemoValues
 import com.orange.ouds.app.ui.components.constrainedMaxWidthArgument
 import com.orange.ouds.app.ui.components.contentDescriptionArgument
 import com.orange.ouds.app.ui.components.enabledArgument
@@ -30,6 +31,8 @@ import com.orange.ouds.app.ui.components.skeletonArgument
 import com.orange.ouds.app.ui.components.tintedArgument
 import com.orange.ouds.app.ui.utilities.FunctionCall
 import com.orange.ouds.app.ui.utilities.ThemeDrawableResources
+import com.orange.ouds.app.ui.utilities.composable.CustomizationDropdownMenu
+import com.orange.ouds.app.ui.utilities.composable.CustomizationDropdownMenuItem
 import com.orange.ouds.app.ui.utilities.composable.CustomizationFilterChip
 import com.orange.ouds.app.ui.utilities.composable.CustomizationFilterChips
 import com.orange.ouds.app.ui.utilities.composable.CustomizationSwitchItem
@@ -75,12 +78,14 @@ fun BaseChatInputDemoBottomSheetContent(state: BaseChatInputDemoState, extraCust
 @Composable
 private fun ChatInputMaxLinesCustomization(state: BaseChatInputDemoState) {
     with(state) {
-        CustomizationFilterChips(
-            applyTopPadding = true,
-            label = stringResource(R.string.app_components_chatInput_maxLines_tech),
-            chipLabels = BaseChatInputDemoState.maxLinesDemoValues.map { it.toString() },
-            selectedChipIndex = BaseChatInputDemoState.maxLinesDemoValues.indexOf(maxLines),
-            onSelectionChange = { index -> maxLines = BaseChatInputDemoState.maxLinesDemoValues[index] }
+        CustomizationDropdownMenu(
+            applyTopPadding = false,
+            label = stringResource(id = R.string.app_components_chatInput_maxLines_tech),
+            items = maxLinesDemoValues.map {
+                CustomizationDropdownMenuItem(label = it.toString())
+            },
+            selectedItemIndex = maxLinesDemoValues.indexOfFirst { it == maxLines },
+            onSelectionChange = { maxLines = maxLinesDemoValues[it] }
         )
     }
 }
