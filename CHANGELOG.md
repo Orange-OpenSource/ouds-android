@@ -51,8 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **deps** update dokka to v2.3.0 ([#1738](https://github.com/Orange-OpenSource/ouds-android/issues/1738))
 - **password-input** **text-area** **text-input** fix TalkBack reading order of Password Input, Text Area and Text Input ([#1708](https://github.com/Orange-OpenSource/ouds-android/issues/1708))
 - **deps** update haze to v2.1.0 ([#1735](https://github.com/Orange-OpenSource/ouds-android/issues/1735))
-- **checkbox-item** **radio-button-item** **switch-item** **text-input** **pin-code-input** **password-input** **text-area** error message and helper text are
-  not vocalized by Talkback ([#1665](https://github.com/Orange-OpenSource/ouds-android/issues/1665))
+- **checkbox-item** **radio-button-item** **switch-item** **text-input** **pin-code-input** **password-input** **text-area** error message and helper text are not vocalized by Talkback ([#1665](https://github.com/Orange-OpenSource/ouds-android/issues/1665))
 - **top-app-bar** adjust the font size of the title in the small top app bar ([#1734](https://github.com/Orange-OpenSource/ouds-android/issues/1734))
 - **progress-indicator** progress indicator helper text should be read grouped with the component ([#1720](https://github.com/Orange-OpenSource/ouds-android/issues/1720))
 - **link** chevron and external link are wrongly vocalized in link ([#1707](https://github.com/Orange-OpenSource/ouds-android/issues/1707))
@@ -95,8 +94,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **pin-code-input** update API to allow to display full value instead of bullets ([#1597](https://github.com/Orange-OpenSource/ouds-android/issues/1597))
 - **button** **navigation-button** update button and navigation button components to version 3.4.0 ([#1582](https://github.com/Orange-OpenSource/ouds-android/issues/1582))
 - **alert-message** update alert message component to version 1.2.0 ([#1584](https://github.com/Orange-OpenSource/ouds-android/issues/1584))
-- **linear-progress-indicator** **circular-progress-indicator** update circular progress indicator to 1.2.0 and linear progress indicator to 1.1.0
-  ([#1543](https://github.com/Orange-OpenSource/ouds-android/issues/1543))
+- **linear-progress-indicator** **circular-progress-indicator** update circular progress indicator to 1.2.0 and linear progress indicator to 1.1.0 ([#1543](https://github.com/Orange-OpenSource/ouds-android/issues/1543))
 
 ### Bug Fixes
 
