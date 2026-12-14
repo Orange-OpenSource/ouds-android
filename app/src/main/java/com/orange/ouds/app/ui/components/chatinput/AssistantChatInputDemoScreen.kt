@@ -13,6 +13,7 @@
 package com.orange.ouds.app.ui.components.chatinput
 
 import android.widget.Toast
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.Composable
@@ -24,6 +25,7 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import com.orange.ouds.app.R
 import com.orange.ouds.app.ui.components.Variant
 import com.orange.ouds.app.ui.utilities.Code
@@ -187,7 +189,7 @@ private fun getAssistantChatInputContentOrNull(contentActivated: Boolean): @Comp
     if (contentActivated) getAssistantChatInputContent() else null
 
 private fun getAssistantChatInputContent(): @Composable (OudsChatInputScope.() -> Unit) = {
-    CustomContentDemo(enabled = state != OudsChatInputState.Disabled)
+    CustomContentDemo(modifier = Modifier.height(40.dp), enabled = state != OudsChatInputState.Disabled)
 }
 
 private fun Code.Builder.assistantChatInputDemoCodeSnippet(state: AssistantChatInputDemoState, themeDrawableResources: ThemeDrawableResources) {
