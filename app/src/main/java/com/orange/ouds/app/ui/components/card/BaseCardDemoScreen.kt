@@ -14,6 +14,7 @@ package com.orange.ouds.app.ui.components.card
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -123,19 +124,19 @@ fun BaseCardDemoBottomSheetContent(state: BaseCardDemoState) {
 }
 
 @Composable
-fun BaseCardContentExample(state: BaseCardDemoState) {
+fun BaseCardContentExample(state: BaseCardDemoState, interactionSource: MutableInteractionSource? = null) {
     when (state.contentExample) {
         BaseCardDemoState.ContentExample.Empty -> Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(80.dp)
         )
-        BaseCardDemoState.ContentExample.UseCase -> BaseCardUseCaseContent()
+        BaseCardDemoState.ContentExample.UseCase -> BaseCardUseCaseContent(interactionSource = interactionSource)
     }
 }
 
 @Composable
-private fun BaseCardUseCaseContent() {
+private fun BaseCardUseCaseContent(interactionSource: MutableInteractionSource?) {
     Box(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.fillMaxWidth()) {
             OudsTag(label = stringResource(R.string.app_components_card_contentExampleTagLabel_label), status = OudsTagStatus.Warning(), roundedCorners = false)
@@ -148,7 +149,8 @@ private fun BaseCardUseCaseContent() {
                         .padding(top = OudsTheme.spaces.fixed.large),
                     label = stringResource(R.string.app_components_card_contentExampleButtonLabel_label),
                     onClick = {},
-                    appearance = OudsButtonAppearance.Strong
+                    appearance = OudsButtonAppearance.Strong,
+                    interactionSource = interactionSource
                 )
             }
         }
