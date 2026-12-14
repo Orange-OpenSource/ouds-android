@@ -12,8 +12,10 @@
 
 package com.orange.ouds.app.ui.components.card
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.orange.ouds.app.R
@@ -63,6 +65,7 @@ private fun ActionCardDemoContent(state: ActionCardDemoState) {
         val modifier = Modifier.width(BaseCardDemoState.DemoCardWidth)
         val loader = if (hasLoader) OudsCardLoader() else null
         val skeleton = if (skeleton) OudsSkeleton(rememberOudsSkeletonState()) else null
+        val interactionSource = remember { MutableInteractionSource() }
         when (style) {
             BaseCardDemoState.Style.Filled -> OudsCard(
                 onClick = {},
@@ -73,18 +76,20 @@ private fun ActionCardDemoContent(state: ActionCardDemoState) {
                 ),
                 enabled = enabled,
                 loader = loader,
-                skeleton = skeleton
+                skeleton = skeleton,
+                interactionSource = interactionSource
             ) {
-                BaseCardContentExample(state = state)
+                BaseCardContentExample(state = state, interactionSource = interactionSource)
             }
             BaseCardDemoState.Style.Outlined -> OudsOutlinedCard(
                 onClick = {},
                 modifier = modifier,
                 enabled = enabled,
                 loader = loader,
-                skeleton = skeleton
+                skeleton = skeleton,
+                interactionSource = interactionSource
             ) {
-                BaseCardContentExample(state = state)
+                BaseCardContentExample(state = state, interactionSource = interactionSource)
             }
             BaseCardDemoState.Style.Elevated -> OudsElevatedCard(
                 onClick = {},
@@ -92,9 +97,10 @@ private fun ActionCardDemoContent(state: ActionCardDemoState) {
                 alternativeBackground = alternativeBackground,
                 enabled = enabled,
                 loader = loader,
-                skeleton = skeleton
+                skeleton = skeleton,
+                interactionSource = interactionSource
             ) {
-                BaseCardContentExample(state = state)
+                BaseCardContentExample(state = state, interactionSource = interactionSource)
             }
         }
     }
