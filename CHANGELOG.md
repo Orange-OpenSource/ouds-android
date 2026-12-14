@@ -131,8 +131,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **link** display trailing icon inline after the last character ([#1550](https://github.com/Orange-OpenSource/ouds-android/issues/1550))
 - **deps** update dependency androidx.compose:compose-bom to v2026.09.00 ([#1560](https://github.com/Orange-OpenSource/ouds-android/issues/1560))
 - **deps** update dependency com.google.firebase:firebase-bom to v34.19.0 ([#1558](https://github.com/Orange-OpenSource/ouds-android/issues/1558))
-- **password-input** **pin-code-input** **text-area** **text-input** fix a bug where the modifier was not applied to helper text and error message in input
-  components ([#1536](https://github.com/Orange-OpenSource/ouds-android/issues/1536))
+- **password-input** **pin-code-input** **text-area** **text-input** fix a bug where the modifier was not applied to helper text and error message in input components ([#1536](https://github.com/Orange-OpenSource/ouds-android/issues/1536))
 - **deps** update kotlin monorepo to v2.4.20 ([#1553](https://github.com/Orange-OpenSource/ouds-android/issues/1553))
 - **deps** update dependency com.google.auth:google-auth-library-oauth2-http to v1.52.0 ([#1545](https://github.com/Orange-OpenSource/ouds-android/issues/1545))
 - **deps** update dependency com.android.tools:sdk-common to v32.4.0 ([#1538](https://github.com/Orange-OpenSource/ouds-android/issues/1538))
@@ -211,8 +210,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - create components - circular progress indicator and linear progress indicator ([#1322](https://github.com/Orange-OpenSource/ouds-android/issues/1322))
 - **tokens** update OudsTypography hierarchy and apply modifications in files ([#1371](https://github.com/Orange-OpenSource/ouds-android/issues/1371))
 - **suggestion-chip** facilitate the creation of local components ([#1360](https://github.com/Orange-OpenSource/ouds-android/issues/1360))
-- **alert-message** **inline-alert** **badge** **button** **checkbox-item** **fab** **filter-chip** **link** **radio-button-item** **suggestion-chip**
-  **switch-item** **tag** **text-input** allow the use of untinted fixed images ([#1320](https://github.com/Orange-OpenSource/ouds-android/issues/1320))
+- **alert-message** **inline-alert** **badge** **button** **checkbox-item** **fab** **filter-chip** **link** **radio-button-item** **suggestion-chip** **switch-item** **tag** **text-input** allow the use of untinted fixed images ([#1320](https://github.com/Orange-OpenSource/ouds-android/issues/1320))
 - **text-area** allow to fix the height of the component despite the number of entered lines ([#1329](https://github.com/Orange-OpenSource/ouds-android/issues/1329))
 - **alert-message** **bullet-list** **switch** **radio-button** **checkbox** **text-area** **text-input** **pin-code-input** update api to use rich text ([#1217](https://github.com/Orange-OpenSource/ouds-android/issues/1217))
 - create component - navigation button ([#1232](https://github.com/Orange-OpenSource/ouds-android/issues/1232))
