@@ -267,6 +267,11 @@
     <!-- Components: chat input -->
     <string name="app_components_chatInput_tech" translatable="false">Chat input</string>
     <string name="app_components_chatInput_description_text">Chat input is a UI element that enables users to compose and send messages within a conversational interface.</string>
+    <string name="app_components_chatInput_chatInput_tech" translatable="false">Chat input</string>
+    <string name="app_components_chatInput_assistantChatInput_tech" translatable="false">Assistant chat input</string>
+    <string name="app_components_chatInput_assistantChatInput_description_text">Assistant chat input is a UI element designed for interacting with AI assistants through a conversational interface.</string>
+    <string name="app_components_chatInput_assistantChatInput_aiLegalNotice_tech" translatable="false">AI legal notice</string>
+    <string name="app_components_chatInput_assistantChatInput_aboveTextFieldContent_tech" translatable="false">Above text field content</string>
     <string name="app_components_chatInput_maxLines_tech" translatable="false">Max lines</string>
     <string name="app_components_chatInput_bottomIconButtonCount_tech" translatable="false">Bottom icon button count</string>
     <string name="app_components_chatInput_lastBottomIconAction_tech" translatable="false">Last bottom icon action</string>

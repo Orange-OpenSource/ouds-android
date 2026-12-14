@@ -141,6 +141,7 @@
 
     <!-- Components: chat input -->
     <string name="app_components_chatInput_description_text">Un Chat input (ou zone de chat) est un élément d\'interface qui permet aux utilisateurs de rédiger et d\'envoyer des messages au sein d\'une interface conversationnelle.</string>
+    <string name="app_components_chatInput_assistantChatInput_description_text">Un Assistant chat input est un élément d\'interface conçu pour interagir avec des assistants IA via une interface conversationnelle.</string>
     <string name="app_components_chatInput_annotatedErrorMessage_text"><![CDATA[Le message <b>ne peut pas être vide</b>.]]></string>
     <string name="app_components_chatInput_annotatedHelperText_text"><![CDATA[Saisissez votre message et appuyez sur <b>Envoyer</b>.]]></string>
     <string name="app_components_chatInput_firstBottomIconButton_a11y">Premier bouton du bas</string>
