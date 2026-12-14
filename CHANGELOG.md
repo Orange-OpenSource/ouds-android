@@ -36,8 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - create OudsCard component ([#1697](https://github.com/Orange-OpenSource/ouds-android/issues/1697))
 - add White Label theme ([#1670](https://github.com/Orange-OpenSource/ouds-android/issues/1670))
-- **list-item** update component to version 0.3 adding custom contents, badge and tag as trailing elements
-  ([#1603](https://github.com/Orange-OpenSource/ouds-android/issues/1603))
+- **list-item** update component to version 0.3 adding custom contents, badge and tag as trailing elements ([#1603](https://github.com/Orange-OpenSource/ouds-android/issues/1603))
 
 ### Bug Fixes
 
@@ -50,14 +49,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **deps** update dependency com.android.tools:sdk-common to v32.5.1 ([#1739](https://github.com/Orange-OpenSource/ouds-android/issues/1739))
 - **deps** update gradle to v9.5.1 ([#1740](https://github.com/Orange-OpenSource/ouds-android/issues/1740))
 - **deps** update dokka to v2.3.0 ([#1738](https://github.com/Orange-OpenSource/ouds-android/issues/1738))
-- **password-input** **text-area** **text-input** fix TalkBack reading order of Password Input, Text Area and Text Input
-  ([#1708](https://github.com/Orange-OpenSource/ouds-android/issues/1708))
+- **password-input** **text-area** **text-input** fix TalkBack reading order of Password Input, Text Area and Text Input ([#1708](https://github.com/Orange-OpenSource/ouds-android/issues/1708))
 - **deps** update haze to v2.1.0 ([#1735](https://github.com/Orange-OpenSource/ouds-android/issues/1735))
 - **checkbox-item** **radio-button-item** **switch-item** **text-input** **pin-code-input** **password-input** **text-area** error message and helper text are
   not vocalized by Talkback ([#1665](https://github.com/Orange-OpenSource/ouds-android/issues/1665))
 - **top-app-bar** adjust the font size of the title in the small top app bar ([#1734](https://github.com/Orange-OpenSource/ouds-android/issues/1734))
-- **progress-indicator** progress indicator helper text should be read grouped with the component
-  ([#1720](https://github.com/Orange-OpenSource/ouds-android/issues/1720))
+- **progress-indicator** progress indicator helper text should be read grouped with the component ([#1720](https://github.com/Orange-OpenSource/ouds-android/issues/1720))
 - **link** chevron and external link are wrongly vocalized in link ([#1707](https://github.com/Orange-OpenSource/ouds-android/issues/1707))
 - (link): update the semantic label for the onClick action on OudsLink ([#1703](https://github.com/Orange-OpenSource/ouds-android/issues/1703))
 - update icons pack to version 2.4 ([#1714](https://github.com/Orange-OpenSource/ouds-android/issues/1714))
@@ -75,22 +72,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Features
 
-- create OudsBodyText, OudsLabelText, OudsHeadingText, OudsDisplayText and OudsCodeText components
-  ([#1515](https://github.com/Orange-OpenSource/ouds-android/issues/1515))
+- create OudsBodyText, OudsLabelText, OudsHeadingText, OudsDisplayText and OudsCodeText components ([#1515](https://github.com/Orange-OpenSource/ouds-android/issues/1515))
 
 ### Bug Fixes
 
 - **top-app-bar** add heading semantic on top app bar title ([#1668](https://github.com/Orange-OpenSource/ouds-android/issues/1668))
 - **navigation-button** TalkBack doesn&#x27;t reach the icon-only button ([#1669](https://github.com/Orange-OpenSource/ouds-android/issues/1669))
 - **deps** update grpc-java monorepo to v1.85.0 ([#1667](https://github.com/Orange-OpenSource/ouds-android/issues/1667))
-- **navigation-bar** TalkBack doesn&#x27;t vocalize navigation bar item name when selected
-  ([#1660](https://github.com/Orange-OpenSource/ouds-android/issues/1660))
+- **navigation-bar** TalkBack doesn&#x27;t vocalize navigation bar item name when selected ([#1660](https://github.com/Orange-OpenSource/ouds-android/issues/1660))
 - **link** prevent next chevron or external link icon to be alone on a line ([#1644](https://github.com/Orange-OpenSource/ouds-android/issues/1644))
 - **deps** update grpc-java monorepo to v1.84.2 ([#1654](https://github.com/Orange-OpenSource/ouds-android/issues/1654))
 - **deps** update kotlin monorepo to v2.4.21 ([#1649](https://github.com/Orange-OpenSource/ouds-android/issues/1649))
 - **deps** update grpc-java monorepo to v1.84.1 ([#1646](https://github.com/Orange-OpenSource/ouds-android/issues/1646))
-- **deps** update dependency se.bjurr.gitchangelog:git-changelog-gradle-plugin to v3.4.2
-  ([#1638](https://github.com/Orange-OpenSource/ouds-android/issues/1638))
+- **deps** update dependency se.bjurr.gitchangelog:git-changelog-gradle-plugin to v3.4.2 ([#1638](https://github.com/Orange-OpenSource/ouds-android/issues/1638))
 - **deps** update dependency se.bjurr.gitchangelog:git-changelog-lib to v5 ([#1637](https://github.com/Orange-OpenSource/ouds-android/issues/1637))
 
 ## [2.2.0](https://github.com/Orange-OpenSource/ouds-android/compare/2.1.0...2.2.0) (2026-10-09)
@@ -99,41 +93,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **top-app-bar** update API to allow a fully transparent background ([#1596](https://github.com/Orange-OpenSource/ouds-android/issues/1596))
 - **pin-code-input** update API to allow to display full value instead of bullets ([#1597](https://github.com/Orange-OpenSource/ouds-android/issues/1597))
-- **button** **navigation-button** update button and navigation button components to version 3.4.0
-  ([#1582](https://github.com/Orange-OpenSource/ouds-android/issues/1582))
+- **button** **navigation-button** update button and navigation button components to version 3.4.0 ([#1582](https://github.com/Orange-OpenSource/ouds-android/issues/1582))
 - **alert-message** update alert message component to version 1.2.0 ([#1584](https://github.com/Orange-OpenSource/ouds-android/issues/1584))
 - **linear-progress-indicator** **circular-progress-indicator** update circular progress indicator to 1.2.0 and linear progress indicator to 1.1.0
   ([#1543](https://github.com/Orange-OpenSource/ouds-android/issues/1543))
 
 ### Bug Fixes
 
-- **text-input** **password-input** **text-area** **pin-code-input** modifier is not applied to the inner text field
-  ([#1625](https://github.com/Orange-OpenSource/ouds-android/issues/1625))
-- **checkbox** **checkbox-item** border color of unselected checkbox in enabled state is wrong
-  ([#1630](https://github.com/Orange-OpenSource/ouds-android/issues/1630))
+- **text-input** **password-input** **text-area** **pin-code-input** modifier is not applied to the inner text field ([#1625](https://github.com/Orange-OpenSource/ouds-android/issues/1625))
+- **checkbox** **checkbox-item** border color of unselected checkbox in enabled state is wrong ([#1630](https://github.com/Orange-OpenSource/ouds-android/issues/1630))
 - **deps** update dependency com.google.auth:google-auth-library-oauth2-http to v1.54.0 ([#1626](https://github.com/Orange-OpenSource/ouds-android/issues/1626))
 - **deps** update paparazzi to v2.0.0-alpha05.1 ([#1620](https://github.com/Orange-OpenSource/ouds-android/issues/1620))
-- Fix binary compatibility issue with version 2.1 and add binary compatibility validator plugin
-  ([#1598](https://github.com/Orange-OpenSource/ouds-android/issues/1598))
+- Fix binary compatibility issue with version 2.1 and add binary compatibility validator plugin ([#1598](https://github.com/Orange-OpenSource/ouds-android/issues/1598))
 - **deps** update dependency com.google.auth:google-auth-library-oauth2-http to v1.53.0 ([#1612](https://github.com/Orange-OpenSource/ouds-android/issues/1612))
 - **deps** update dependency androidx.annotation:annotation to v1.11.0 ([#1609](https://github.com/Orange-OpenSource/ouds-android/issues/1609))
 - **deps** update dependency androidx.core:core to v1.19.1 ([#1608](https://github.com/Orange-OpenSource/ouds-android/issues/1608))
 - **deps** update dependency org.mockito:mockito-android to v5.24.0 ([#1606](https://github.com/Orange-OpenSource/ouds-android/issues/1606))
 - **deps** update dependency org.mockito.kotlin:mockito-kotlin to v6.4.0 ([#1607](https://github.com/Orange-OpenSource/ouds-android/issues/1607))
 - **deps** update dependency dev.chrisbanes.haze:haze to v2.0.1 ([#1600](https://github.com/Orange-OpenSource/ouds-android/issues/1600))
-- **list-item** **card-item** apply disabled color on trailing text when item is disabled
-  ([#1586](https://github.com/Orange-OpenSource/ouds-android/issues/1586))
+- **list-item** **card-item** apply disabled color on trailing text when item is disabled ([#1586](https://github.com/Orange-OpenSource/ouds-android/issues/1586))
 - **deps** update gradle to v9.4.1 ([#1594](https://github.com/Orange-OpenSource/ouds-android/issues/1594))
 - **deps** update dependency com.android.tools:sdk-common to v32.4.1 ([#1593](https://github.com/Orange-OpenSource/ouds-android/issues/1593))
 - **deps** update dependency se.bjurr.gitchangelog:git-changelog-lib to v3.4.0 ([#1588](https://github.com/Orange-OpenSource/ouds-android/issues/1588))
-- **deps** update dependency se.bjurr.gitchangelog:git-changelog-gradle-plugin to v3.4.0
-  ([#1587](https://github.com/Orange-OpenSource/ouds-android/issues/1587))
+- **deps** update dependency se.bjurr.gitchangelog:git-changelog-gradle-plugin to v3.4.0 ([#1587](https://github.com/Orange-OpenSource/ouds-android/issues/1587))
 - **deps** update dependency se.bjurr.gitchangelog:git-changelog-lib to v3.2.0 ([#1581](https://github.com/Orange-OpenSource/ouds-android/issues/1581))
-- **deps** update dependency se.bjurr.gitchangelog:git-changelog-gradle-plugin to v3.3.0
-  ([#1577](https://github.com/Orange-OpenSource/ouds-android/issues/1577))
+- **deps** update dependency se.bjurr.gitchangelog:git-changelog-gradle-plugin to v3.3.0 ([#1577](https://github.com/Orange-OpenSource/ouds-android/issues/1577))
 - **deps** update dependency se.bjurr.gitchangelog:git-changelog-lib to v3 ([#1573](https://github.com/Orange-OpenSource/ouds-android/issues/1573))
-- **deps** update dependency se.bjurr.gitchangelog:git-changelog-gradle-plugin to v3.2.0
-  ([#1574](https://github.com/Orange-OpenSource/ouds-android/issues/1574))
+- **deps** update dependency se.bjurr.gitchangelog:git-changelog-gradle-plugin to v3.2.0 ([#1574](https://github.com/Orange-OpenSource/ouds-android/issues/1574))
 
 ## [2.1.0](https://github.com/Orange-OpenSource/ouds-android/compare/2.0.0...2.1.0) (2026-09-14)
 
@@ -173,24 +159,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Features
 
-- **list-item** add OudsListItem, OudsSmallListItem, OudsCardItem and OudsSmallCardItem version 0.1.0
-  ([#1412](https://github.com/Orange-OpenSource/ouds-android/issues/1412))
+- **list-item** add OudsListItem, OudsSmallListItem, OudsCardItem and OudsSmallCardItem version 0.1.0 ([#1412](https://github.com/Orange-OpenSource/ouds-android/issues/1412))
 - add testTag property on OudsComponentContent ([#1423](https://github.com/Orange-OpenSource/ouds-android/issues/1423))
 - **link** update link to version 2.4.0 ([#1418](https://github.com/Orange-OpenSource/ouds-android/issues/1418))
-- **linear-progress-indicator** **circular-progress-indicator** add functional statuses and gap size parameter to progress indicators
-  ([#1449](https://github.com/Orange-OpenSource/ouds-android/issues/1449))
+- **linear-progress-indicator** **circular-progress-indicator** add functional statuses and gap size parameter to progress indicators ([#1449](https://github.com/Orange-OpenSource/ouds-android/issues/1449))
 - **progress-indicator** add monochrome progress indicator variants ([#1392](https://github.com/Orange-OpenSource/ouds-android/issues/1392))
 - **text-area** update text area to version 1.2.1 ([#1421](https://github.com/Orange-OpenSource/ouds-android/issues/1421))
 - update themes drawable resources to version 2.0 ([#1425](https://github.com/Orange-OpenSource/ouds-android/issues/1425))
-- **text-input** **password-input** update text input to version 1.4.1 and password input to version 1.3.1
-  ([#1420](https://github.com/Orange-OpenSource/ouds-android/issues/1420))
-- **filter-chip** **suggestion-chip** update filter chip and suggestion chip to version 1.5.0
-  ([#1419](https://github.com/Orange-OpenSource/ouds-android/issues/1419))
+- **text-input** **password-input** update text input to version 1.4.1 and password input to version 1.3.1 ([#1420](https://github.com/Orange-OpenSource/ouds-android/issues/1420))
+- **filter-chip** **suggestion-chip** update filter chip and suggestion chip to version 1.5.0 ([#1419](https://github.com/Orange-OpenSource/ouds-android/issues/1419))
 
 ### Bug Fixes
 
-- **deps** update dependency androidx.constraintlayout:constraintlayout-compose to v1.1.2
-  ([#1470](https://github.com/Orange-OpenSource/ouds-android/issues/1470))
+- **deps** update dependency androidx.constraintlayout:constraintlayout-compose to v1.1.2 ([#1470](https://github.com/Orange-OpenSource/ouds-android/issues/1470))
 - **deps** update grpc-java monorepo to v1.83.1 ([#1474](https://github.com/Orange-OpenSource/ouds-android/issues/1474))
 - **deps** update dependency com.google.firebase:firebase-bom to v34.17.0 ([#1477](https://github.com/Orange-OpenSource/ouds-android/issues/1477))
 - texts in all components are not vertically aligned correctly ([#1461](https://github.com/Orange-OpenSource/ouds-android/issues/1461))
@@ -234,10 +215,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **suggestion-chip** facilitate the creation of local components ([#1360](https://github.com/Orange-OpenSource/ouds-android/issues/1360))
 - **alert-message** **inline-alert** **badge** **button** **checkbox-item** **fab** **filter-chip** **link** **radio-button-item** **suggestion-chip**
   **switch-item** **tag** **text-input** allow the use of untinted fixed images ([#1320](https://github.com/Orange-OpenSource/ouds-android/issues/1320))
-- **text-area** allow to fix the height of the component despite the number of entered lines
-  ([#1329](https://github.com/Orange-OpenSource/ouds-android/issues/1329))
-- **alert-message** **bullet-list** **switch** **radio-button** **checkbox** **text-area** **text-input** **pin-code-input** update api to use rich text
-  ([#1217](https://github.com/Orange-OpenSource/ouds-android/issues/1217))
+- **text-area** allow to fix the height of the component despite the number of entered lines ([#1329](https://github.com/Orange-OpenSource/ouds-android/issues/1329))
+- **alert-message** **bullet-list** **switch** **radio-button** **checkbox** **text-area** **text-input** **pin-code-input** update api to use rich text ([#1217](https://github.com/Orange-OpenSource/ouds-android/issues/1217))
 - create component - navigation button ([#1232](https://github.com/Orange-OpenSource/ouds-android/issues/1232))
 
 ### Bug Fixes
@@ -297,8 +276,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - 8-digit PIN code input is not displayed correctly on small devices ([#1219](https://github.com/Orange-OpenSource/ouds-android/issues/1219))
 - **deps** update dependency com.google.auth:google-auth-library-oauth2-http to v1.45.0 ([#1221](https://github.com/Orange-OpenSource/ouds-android/issues/1221))
-- user input in OudsTextInput, OudsPasswordInput and OudsTextArea disappears when theme changes
-  ([#1208](https://github.com/Orange-OpenSource/ouds-android/issues/1208))
+- user input in OudsTextInput, OudsPasswordInput and OudsTextArea disappears when theme changes ([#1208](https://github.com/Orange-OpenSource/ouds-android/issues/1208))
 - **deps** update dependency com.google.firebase:firebase-bom to v34.12.0 ([#1212](https://github.com/Orange-OpenSource/ouds-android/issues/1212))
 
 ## [1.3.0](https://github.com/Orange-OpenSource/ouds-android/compare/1.2.0...1.3.0) (2026-03-30)
@@ -319,11 +297,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **deps** update dependency androidx.compose:compose-bom to v2026.03.01 ([#1185](https://github.com/Orange-OpenSource/ouds-android/issues/1185))
 - **deps** update dependency androidx.browser:browser to v1.10.0 ([#1186](https://github.com/Orange-OpenSource/ouds-android/issues/1186))
 - **deps** update dokka to v2.2.0 ([#1187](https://github.com/Orange-OpenSource/ouds-android/issues/1187))
-- **alert-message** **inline-alert** **tag** add contentDescription for error and warning default icons
-  ([#1167](https://github.com/Orange-OpenSource/ouds-android/issues/1167))
+- **alert-message** **inline-alert** **tag** add contentDescription for error and warning default icons ([#1167](https://github.com/Orange-OpenSource/ouds-android/issues/1167))
 - **bullet-list** improve `OudsBulletList` accessibility ([#1163](https://github.com/Orange-OpenSource/ouds-android/issues/1163))
-- **floating-action-button** [a11y] Talkback now reads label of the FAB if icon and label are present
-  ([#1151](https://github.com/Orange-OpenSource/ouds-android/issues/1151))
+- **floating-action-button** [a11y] Talkback now reads label of the FAB if icon and label are present ([#1151](https://github.com/Orange-OpenSource/ouds-android/issues/1151))
 - **deps** update grpc-java monorepo to v1.80.0 ([#1170](https://github.com/Orange-OpenSource/ouds-android/issues/1170))
 - **deps** update dependency com.google.firebase:firebase-bom to v34.11.0 ([#1172](https://github.com/Orange-OpenSource/ouds-android/issues/1172))
 - **deps** update dependency org.mockito.kotlin:mockito-kotlin to v6.3.0 ([#1173](https://github.com/Orange-OpenSource/ouds-android/issues/1173))
@@ -342,8 +318,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **link** chevrons are not oriented correctly in RTL ([#1124](https://github.com/Orange-OpenSource/ouds-android/issues/1124))
 - **button** text in OudsButton should be centered ([#1116](https://github.com/Orange-OpenSource/ouds-android/issues/1116))
 - **deps** update gradle to v9.0.1 ([#1113](https://github.com/Orange-OpenSource/ouds-android/issues/1113))
-- **password-input** hide/show button in PasswordInput must be disabled in read only state and the API should allow to set password hidden or visible by default
-  ([#1092](https://github.com/Orange-OpenSource/ouds-android/issues/1092))
+- **password-input** hide/show button in PasswordInput must be disabled in read only state and the API should allow to set password hidden or visible by default ([#1092](https://github.com/Orange-OpenSource/ouds-android/issues/1092))
 - **deps** update dependency androidx.compose:compose-bom to v2026.02.00 ([#1106](https://github.com/Orange-OpenSource/ouds-android/issues/1106))
 - **deps** update dependency androidx.activity:activity-compose to v1.12.4 ([#1105](https://github.com/Orange-OpenSource/ouds-android/issues/1105))
 - **deps** update dependency dev.chrisbanes.haze:haze to v1.7.2 ([#1104](https://github.com/Orange-OpenSource/ouds-android/issues/1104))
@@ -366,8 +341,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **deps** update firebaseappdistribution to v5.2.1 ([#1088](https://github.com/Orange-OpenSource/ouds-android/issues/1088))
 - **deps** update dependency com.google.firebase:firebase-bom to v34.9.0 ([#1089](https://github.com/Orange-OpenSource/ouds-android/issues/1089))
 - **deps** update grpc-java monorepo to v1.79.0 ([#1085](https://github.com/Orange-OpenSource/ouds-android/issues/1085))
-- **deps** update dependency se.bjurr.gitchangelog:git-changelog-gradle-plugin to v3.1.2
-  ([#1084](https://github.com/Orange-OpenSource/ouds-android/issues/1084))
+- **deps** update dependency se.bjurr.gitchangelog:git-changelog-gradle-plugin to v3.1.2 ([#1084](https://github.com/Orange-OpenSource/ouds-android/issues/1084))
 - **deps** update dependency androidx.navigation:navigation-compose to v2.9.7 ([#1077](https://github.com/Orange-OpenSource/ouds-android/issues/1077))
 - **deps** update dependency androidx.activity:activity-compose to v1.12.3 ([#1078](https://github.com/Orange-OpenSource/ouds-android/issues/1078))
 - **deps** update dependency androidx.compose:compose-bom to v2026.01.01 ([#1079](https://github.com/Orange-OpenSource/ouds-android/issues/1079))
@@ -379,10 +353,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Features
 
-- **navigation-bar** manage display of items with a start icon position for large screens
-  ([#1032](https://github.com/Orange-OpenSource/ouds-android/issues/1032))
-- **navigation-bar** Use ShortNavigationBar of Material 3 Expressive for a more compact display
-  ([#1018](https://github.com/Orange-OpenSource/ouds-android/issues/1018))
+- **navigation-bar** manage display of items with a start icon position for large screens ([#1032](https://github.com/Orange-OpenSource/ouds-android/issues/1032))
+- **navigation-bar** Use ShortNavigationBar of Material 3 Expressive for a more compact display ([#1018](https://github.com/Orange-OpenSource/ouds-android/issues/1018))
 - **a11y** text input placeholder is now read by TalkBack if there is no helper text ([#1044](https://github.com/Orange-OpenSource/ouds-android/issues/1044))
 - management of Helvetica Neue 75 font for Orange themes ([#1017](https://github.com/Orange-OpenSource/ouds-android/issues/1017))
 
@@ -409,16 +381,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Features
 
 - **button** remove background for minimal buttons in loading state ([#995](https://github.com/Orange-OpenSource/ouds-android/issues/995))
-- **checkbox-item** **radio-button-item** **switch-item** **text-input** add a constrained max width parameter to these components
-  ([#985](https://github.com/Orange-OpenSource/ouds-android/issues/985))
+- **checkbox-item** **radio-button-item** **switch-item** **text-input** add a constrained max width parameter to these components ([#985](https://github.com/Orange-OpenSource/ouds-android/issues/985))
 - create component - top app bar ([#954](https://github.com/Orange-OpenSource/ouds-android/issues/954))
 - update OUDS icons to 1.4 and change the structure to access to icons drawable resources ([#974](https://github.com/Orange-OpenSource/ouds-android/issues/974))
-- **checkbox-item** **radio-button-item** **switch-item** Update edge-to-edge padding management on control items
-  ([#939](https://github.com/Orange-OpenSource/ouds-android/issues/939))
-- **checkbox-item** **radio-button-item** **switch-item** update to switch 1.5, checkbox v2.4 and radio button 1.4
-  ([#922](https://github.com/Orange-OpenSource/ouds-android/issues/922))
-- **checkbox-item** **radio-button-item** **switch-item** update design of OudsCheckboxItem to 2.3, OudsRadioButtonItem to 1.3 and OudsSwitchItem to 1.4
-  ([#896](https://github.com/Orange-OpenSource/ouds-android/issues/896))
+- **checkbox-item** **radio-button-item** **switch-item** Update edge-to-edge padding management on control items ([#939](https://github.com/Orange-OpenSource/ouds-android/issues/939))
+- **checkbox-item** **radio-button-item** **switch-item** update to switch 1.5, checkbox v2.4 and radio button 1.4 ([#922](https://github.com/Orange-OpenSource/ouds-android/issues/922))
+- **checkbox-item** **radio-button-item** **switch-item** update design of OudsCheckboxItem to 2.3, OudsRadioButtonItem to 1.3 and OudsSwitchItem to 1.4 ([#896](https://github.com/Orange-OpenSource/ouds-android/issues/896))
 - create component - navigation bar ([#631](https://github.com/Orange-OpenSource/ouds-android/issues/631))
 
 ### Bug Fixes
@@ -462,8 +430,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Bug Fixes
 
-- standalone checkbox and radio button should have rounded corners with sosh and wireframe themes
-  ([#875](https://github.com/Orange-OpenSource/ouds-android/issues/875))
+- standalone checkbox and radio button should have rounded corners with sosh and wireframe themes ([#875](https://github.com/Orange-OpenSource/ouds-android/issues/875))
 - **deps** update dependency androidx.compose:compose-bom to v2025.10.01 ([#878](https://github.com/Orange-OpenSource/ouds-android/issues/878))
 - **deps** update firebaseappdistribution to v5.2.0 ([#886](https://github.com/Orange-OpenSource/ouds-android/issues/886))
 - **deps** update kotlin monorepo to v2.2.21 ([#879](https://github.com/Orange-OpenSource/ouds-android/issues/879))
@@ -486,10 +453,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **deps** update dependency org.mockito:mockito-android to v5.20.0 ([#784](https://github.com/Orange-OpenSource/ouds-android/issues/784))
 - **deps** update dependency se.bjurr.gitchangelog:git-changelog-gradle-plugin to v3.1.0 ([#783](https://github.com/Orange-OpenSource/ouds-android/issues/783))
 - **deps** update dependency com.google.auth:google-auth-library-oauth2-http to v1.39.1 ([#766](https://github.com/Orange-OpenSource/ouds-android/issues/766))
-- **checkbox** **radio-button** [a11y] error status and description not returned by talkback
-  ([#760](https://github.com/Orange-OpenSource/ouds-android/issues/760))
-- **checkbox** **radio-button** **switch** [bug][a11y] error status not returned by TalkBack
-  ([#727](https://github.com/Orange-OpenSource/ouds-android/issues/727))
+- **checkbox** **radio-button** [a11y] error status and description not returned by talkback ([#760](https://github.com/Orange-OpenSource/ouds-android/issues/760))
+- **checkbox** **radio-button** **switch** [bug][a11y] error status not returned by TalkBack ([#727](https://github.com/Orange-OpenSource/ouds-android/issues/727))
 - **deps** update dependency androidx.hilt:hilt-navigation-compose to v1.3.0 ([#748](https://github.com/Orange-OpenSource/ouds-android/issues/748))
 - **deps** update kotlin to v2.2.20 ([#744](https://github.com/Orange-OpenSource/ouds-android/issues/744))
 - **deps** update dependency androidx.activity:activity-compose to v1.11.0 ([#746](https://github.com/Orange-OpenSource/ouds-android/issues/746))
@@ -574,8 +539,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **design toolbox** set maximum bottom sheet height to half screen ([#381](https://github.com/Orange-OpenSource/ouds-android/issues/381))
 - create checkbox item component ([#367](https://github.com/Orange-OpenSource/ouds-android/issues/367))
 - **checkbox** use new selector assets and remove usage of obsolete tokens ([#380](https://github.com/Orange-OpenSource/ouds-android/issues/380))
-- **design toolbox** add the token file version in the about page and the corresponding documentation
-  ([#350](https://github.com/Orange-OpenSource/ouds-android/issues/350))
+- **design toolbox** add the token file version in the about page and the corresponding documentation ([#350](https://github.com/Orange-OpenSource/ouds-android/issues/350))
 - **design toolbox** display code implementation for each component ([#343](https://github.com/Orange-OpenSource/ouds-android/issues/343))
 - create checkbox component ([#337](https://github.com/Orange-OpenSource/ouds-android/issues/337))
 - **design toolbox** use Material color tokens generated by Tokenator ([#354](https://github.com/Orange-OpenSource/ouds-android/issues/354))
@@ -589,8 +553,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **deps** update dependency androidx.datastore:datastore-preferences to v1.1.7 ([#531](https://github.com/Orange-OpenSource/ouds-android/issues/531))
 - **deps** update dependency org.mockito:mockito-android to v5.18.0 ([#532](https://github.com/Orange-OpenSource/ouds-android/issues/532))
 - **deps** update dependency org.json:json to v20250517 ([#526](https://github.com/Orange-OpenSource/ouds-android/issues/526))
-- **design toolbox** correct color tokens values in Arabic and adapt wording to change language in about screen
-  ([#519](https://github.com/Orange-OpenSource/ouds-android/issues/519))
+- **design toolbox** correct color tokens values in Arabic and adapt wording to change language in about screen ([#519](https://github.com/Orange-OpenSource/ouds-android/issues/519))
 - divider in a control item increases the height of the component ([#502](https://github.com/Orange-OpenSource/ouds-android/issues/502))
 - **deps** update gradle to v8.10.0 ([#508](https://github.com/Orange-OpenSource/ouds-android/issues/508))
 - visual aspect of focused or hovered components does not change when pressed ([#506](https://github.com/Orange-OpenSource/ouds-android/issues/506))
