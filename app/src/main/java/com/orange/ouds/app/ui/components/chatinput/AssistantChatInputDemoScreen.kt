@@ -189,7 +189,7 @@ private fun getAssistantChatInputContentOrNull(contentActivated: Boolean): @Comp
     if (contentActivated) getAssistantChatInputContent() else null
 
 private fun getAssistantChatInputContent(): @Composable (OudsChatInputScope.() -> Unit) = {
-    CustomContentDemo(modifier = Modifier.height(40.dp), enabled = state != OudsChatInputState.Disabled)
+    CustomContentDemo(modifier = Modifier.height(48.dp), enabled = state != OudsChatInputState.Disabled)
 }
 
 private fun Code.Builder.assistantChatInputDemoCodeSnippet(state: AssistantChatInputDemoState, themeDrawableResources: ThemeDrawableResources) {

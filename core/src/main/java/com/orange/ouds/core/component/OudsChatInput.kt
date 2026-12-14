@@ -1176,7 +1176,7 @@ internal fun OudsChatInputDecorator(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = textInputTokens.space.paddingInline.default)
-                        .padding(top = textInputTokens.space.paddingBlock.default)
+                        .padding(top = textAreaTokens.space.paddingBlock)
                 ) {
                     with(scope) {
                         this.state = OudsChatInputState.fromTextInputState(state)
