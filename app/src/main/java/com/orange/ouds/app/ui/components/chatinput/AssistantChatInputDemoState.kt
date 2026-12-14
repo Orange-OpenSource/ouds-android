@@ -44,7 +44,7 @@ fun rememberAssistantChatInputDemoState(
     constrainedMaxWidth: Boolean = false,
     annotatedText: Boolean = false,
     skeleton: Boolean = false,
-    aiLegalNotice: String = "",
+    aiLegalNotice: String = stringResource(id = R.string.app_components_chatInput_assistantChatInput_aiLegalNotice_tech),
     aboveTextFieldContent: Boolean = false
 ) = rememberSaveable(
     textFieldState,
