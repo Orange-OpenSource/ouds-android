@@ -70,7 +70,7 @@ class OudsThemeSettings @OptIn(ExperimentalVersionOverloading::class) constructo
     @IntroducedAt("1.6.0") val roundedCornerProgressIndicators: Boolean? = null,
     @IntroducedAt("2.0.0") val roundedCornerCardItems: Boolean? = null,
     @IntroducedAt("3.0.0") val roundedCornerCards: Boolean? = null,
-    @IntroducedAt("3.1.0-Unreleased") val roundedCornerChatInputs: Boolean? = null
+    @IntroducedAt("3.1.0") val roundedCornerChatInputs: Boolean? = null
 ) : Parcelable {
 
     // This constructor overload has been added to avoid binary compatibility issues following the replacement of @JvmOverloads with @IntroducedAt
@@ -88,7 +88,7 @@ class OudsThemeSettings @OptIn(ExperimentalVersionOverloading::class) constructo
         roundedCornerProgressIndicators: Boolean? = this.roundedCornerProgressIndicators,
         roundedCornerCardItems: Boolean? = this.roundedCornerCardItems,
         @IntroducedAt("3.0.0") roundedCornerCards: Boolean? = this.roundedCornerCards,
-        @IntroducedAt("3.1.0-Unreleased") roundedCornerChatInputs: Boolean? = this.roundedCornerChatInputs
+        @IntroducedAt("3.1.0") roundedCornerChatInputs: Boolean? = this.roundedCornerChatInputs
     ) = OudsThemeSettings(
         roundedCornerButtons,
         roundedCornerTextInputs,

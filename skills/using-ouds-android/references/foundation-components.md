@@ -3,7 +3,7 @@
 Foundation components provide the typography primitives for building consistent text hierarchies across your app.
 
 All components are in the `com.orange.ouds.core.component` package.  
-All user-visible strings must use `stringResource(R.string.*)` — never hardcode.
+Use `stringResource(R.string.*)` for user-visible strings in applications. Official samples below retain their original demonstration strings.
 
 > **Naming Convention:** All OUDS components follow the `Ouds*` prefix naming pattern (e.g., `OudsButton`, `OudsTag`, `OudsTextInput`).
 
@@ -21,7 +21,7 @@ All user-visible strings must use `stringResource(R.string.*)` — never hardcod
 
 Body styles are designed for everyday text content such as paragraphs, descriptions, and informational messages. They prioritize readability and provide a comfortable reading experience across all screen sizes.
 
-**Sizes:** `OudsBodyTextSize` — `Large`, `Medium` (default), `Small`  
+**Sizes:** `OudsBodyTextSize` — `Large` (default), `Medium`, `Small`
 **Weights:** `OudsTextWeight` — `Default` (default), `Moderate`, `Strong`
 
 ```kotlin
@@ -83,7 +83,7 @@ OudsCodeText(
 
 Display styles are the largest and most prominent typography option, designed for maximum visual impact. Use them for hero sections, landing pages, or major content introductions.
 
-**Sizes:** `OudsDisplayTextSize` — `Large`, `Medium` (default), `Small`
+**Sizes:** `OudsDisplayTextSize` — `Large` (default), `Medium`, `Small`
 
 ```kotlin
 // Basic display text
@@ -153,8 +153,8 @@ OudsHeadingText(
 
 Label styles are designed for UI controls and interface elements. They provide clear, concise text for buttons, form fields, and other interactive components.
 
-**Sizes:** `OudsLabelTextSize` — `Large` (default), `Medium`, `Small`  
-**Weights:** `OudsTextWeight` — `Default`, `Moderate`, `Strong` (default)
+**Sizes:** `OudsLabelTextSize` — `ExtraLarge` (default), `Large`, `Medium`, `Small`
+**Weights:** `OudsTextWeight` — `Default` (default), `Moderate`, `Strong`
 
 ```kotlin
 // Basic label text
