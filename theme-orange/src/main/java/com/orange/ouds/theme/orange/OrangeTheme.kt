@@ -143,7 +143,7 @@ open class OrangeTheme @OptIn(ExperimentalVersionOverloading::class) constructor
     @IntroducedAt("1.6.0") private val roundedCornerProgressIndicators: Boolean = false,
     @IntroducedAt("2.0.0") private val roundedCornerCardItems: Boolean = false,
     @IntroducedAt("3.0.0") private val roundedCornerCards: Boolean = false,
-    @IntroducedAt("3.1.0-Unreleased") val roundedCornerChatInputs: Boolean = true
+    @IntroducedAt("3.1.0") val roundedCornerChatInputs: Boolean = true
 ) : OudsThemeContract {
 
     /**
