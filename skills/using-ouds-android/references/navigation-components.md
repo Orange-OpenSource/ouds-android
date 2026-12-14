@@ -1,7 +1,7 @@
 # OUDS Android — Navigation Components
 
 All components are in the `com.orange.ouds.core.component` package.  
-All user-visible strings must use `stringResource(R.string.*)` — never hardcode.
+Use `stringResource(R.string.*)` for user-visible strings in applications. Official samples below retain their original demonstration strings.
 
 > **Naming Convention:** All OUDS components follow the `Ouds*` prefix naming pattern (e.g., `OudsButton`, `OudsTag`, `OudsTextInput`).
 
@@ -43,39 +43,32 @@ The `edgeToEdge` parameter controls how list items manage their horizontal paddi
 
 **Indicators:** `OudsLinkIndicator` — `Next`, `Back`, `External`
 
+Sample: [`OudsLinkSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsLinkSamples.kt).
+
 ```kotlin
-// Text only
 OudsLink(
-    label = stringResource(R.string.link_label),
-    onClick = { }
+    label = "Link",
+    onClick = { /* Do something! */ },
 )
+```
 
-// With icon
+Sample: [`OudsLinkWithIconSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsLinkSamples.kt).
+
+```kotlin
 OudsLink(
-    label = stringResource(R.string.link_label),
+    label = "Link",
     icon = OudsLinkIcon(imageVector = Icons.Filled.FavoriteBorder),
-    onClick = { }
+    onClick = { /* Do something! */ },
 )
+```
 
-// With indicator
+Sample: [`OudsLinkWithIndicatorSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsLinkSamples.kt).
+
+```kotlin
 OudsLink(
-    label = stringResource(R.string.link_label),
+    label = "Link",
     indicator = OudsLinkIndicator.Next,
-    onClick = { }
-)
-
-// With external indicator
-OudsLink(
-    label = stringResource(R.string.link_label),
-    indicator = OudsLinkIndicator.External,
-    onClick = { }
-)
-
-// With untinted icon
-OudsLink(
-    label = stringResource(R.string.link_label),
-    icon = OudsLinkIcon(painter = myPainter, tinted = false),
-    onClick = { }
+    onClick = { /* Do something! */ },
 )
 ```
 
@@ -487,28 +480,35 @@ OudsSmallListItem(
 
 ## NavigationBar
 
+Sample: [`OudsNavigationBarSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsNavigationBarSamples.kt).
+
 ```kotlin
-var selectedIndex by rememberSaveable { mutableIntStateOf(0) }
+data class Item(val label: String, val imageVector: ImageVector, val count: Int? = null)
+
+val items = listOf(
+    Item("Call", Icons.Default.Call),
+    Item("Email", Icons.Default.Email, count = 27),
+    Item("Agenda", Icons.Default.DateRange),
+    Item("Settings", Icons.Default.Settings)
+)
+var selectedItemIndex: Int by rememberSaveable { mutableIntStateOf(0) }
 
 OudsNavigationBar(
-    items = listOf(
+    items = items.mapIndexed { index, item ->
+        val isSelected = index == selectedItemIndex
         OudsNavigationBarItem(
-            selected = selectedIndex == 0,
-            onClick = { selectedIndex = 0 },
-            icon = OudsNavigationBarItemIcon(imageVector = Icons.Default.Home),
-            label = stringResource(R.string.home)
-        ),
-        OudsNavigationBarItem(
-            selected = selectedIndex == 1,
-            onClick = { selectedIndex = 1 },
-            icon = OudsNavigationBarItemIcon(imageVector = Icons.Default.Email),
-            label = stringResource(R.string.messages),
-            badge = OudsNavigationBarItemBadge(
-                contentDescription = stringResource(R.string.unread_count, 5),
-                count = 5
-            )
+            selected = isSelected,
+            onClick = {
+                selectedItemIndex = index
+                // Do something else here
+            },
+            icon = OudsNavigationBarItemIcon(imageVector = item.imageVector),
+            label = item.label,
+            badge = item.count?.let { count ->
+                OudsNavigationBarItemBadge(contentDescription = "$count unread emails", count = count)
+            }
         )
-    )
+    }
 )
 ```
 
@@ -520,23 +520,61 @@ Four variants: `OudsTopAppBar`, `OudsCenterAlignedTopAppBar`, `OudsMediumTopAppB
 **Navigation icons:** `OudsTopAppBarNavigationIcon.Back { }` · `OudsTopAppBarNavigationIcon.Menu { }`  
 **Actions:** `OudsTopAppBarAction.Icon(…)` · `OudsTopAppBarAction.Avatar(…)`
 
+Requires `@OptIn(ExperimentalMaterial3Api::class)` on the enclosing composable.
+The official preview samples below use empty action descriptions; in application code, provide meaningful, localized `contentDescription` values for icon and avatar actions.
+
+Sample: [`OudsTopAppBarSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsTopAppBarSamples.kt).
+
 ```kotlin
-@OptIn(ExperimentalMaterial3Api::class)
 OudsTopAppBar(
-    title = stringResource(R.string.screen_title),
-    navigationIcon = OudsTopAppBarNavigationIcon.Back { /* navigate back */ },
+    title = "Title",
+    background = OudsTopAppBarBackground.Opaque,
+    navigationIcon = OudsTopAppBarNavigationIcon.Back {},
     actions = listOf(
-        OudsTopAppBarAction.Icon(
-            imageVector = Icons.Outlined.Settings,
-            contentDescription = stringResource(R.string.settings_desc)
-        ) { /* open settings */ }
+        OudsTopAppBarAction.Icon(Icons.Outlined.FavoriteBorder, "") {},
+        OudsTopAppBarAction.Avatar(monogram = 'A', color = Color.White, backgroundColor = Color(0xffd5204e), "") {}
     )
 )
+```
 
-// Large top app bar
-@OptIn(ExperimentalMaterial3Api::class)
+Sample: [`OudsCenterAlignedTopAppBarSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsTopAppBarSamples.kt).
+
+```kotlin
+OudsCenterAlignedTopAppBar(
+    title = "Title",
+    background = OudsTopAppBarBackground.Opaque,
+    navigationIcon = OudsTopAppBarNavigationIcon.Back {},
+    actions = listOf(
+        OudsTopAppBarAction.Icon(Icons.Outlined.FavoriteBorder, "") {},
+        OudsTopAppBarAction.Avatar(monogram = 'A', color = Color.White, backgroundColor = Color(0xff247a85), "") {}
+    )
+)
+```
+
+Sample: [`OudsMediumTopAppBarSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsTopAppBarSamples.kt).
+
+```kotlin
+OudsMediumTopAppBar(
+    title = "Title",
+    background = OudsTopAppBarBackground.Opaque,
+    navigationIcon = OudsTopAppBarNavigationIcon.Back {},
+    actions = listOf(
+        OudsTopAppBarAction.Icon(Icons.Outlined.FavoriteBorder, "") {},
+        OudsTopAppBarAction.Avatar(monogram = 'A', color = Color.Black, backgroundColor = Color(0xfffbcd00), "") {}
+    )
+)
+```
+
+Sample: [`OudsLargeTopAppBarSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsTopAppBarSamples.kt).
+
+```kotlin
 OudsLargeTopAppBar(
-    title = stringResource(R.string.screen_title),
-    navigationIcon = OudsTopAppBarNavigationIcon.Back { }
+    title = "Title",
+    background = OudsTopAppBarBackground.Opaque,
+    navigationIcon = OudsTopAppBarNavigationIcon.Back {},
+    actions = listOf(
+        OudsTopAppBarAction.Icon(Icons.Outlined.FavoriteBorder, "") {},
+        OudsTopAppBarAction.Avatar(monogram = 'A', color = Color.White, backgroundColor = Color(0xff0073b2), "") {}
+    )
 )
 ```

@@ -1,12 +1,14 @@
 # OUDS Android — Input Components
 
 All components are in the `com.orange.ouds.core.component` package.  
-All user-visible strings must use `stringResource(R.string.*)` — never hardcode.
+Use `stringResource(R.string.*)` for user-visible strings in applications. Official samples below retain their original demonstration strings.
 
 > **Naming Convention:** All OUDS components follow the `Ouds*` prefix naming pattern (e.g., `OudsButton`, `OudsTag`, `OudsTextInput`).
 
 ## Table of Contents
 
+- [OudsAssistantChatInput](#assistantchatinput) — Message composer for AI assistants
+- [OudsChatInput](#chatinput) — Message composer with a send action
 - [OudsInputTag](#inputtag) — Input tag with removal action
 - [OudsPasswordInput](#passwordinput) — Password field with visibility toggle
 - [OudsPinCodeInput](#pincodeinput) — PIN code input (4, 6 or 8 digits)
@@ -15,9 +17,81 @@ All user-visible strings must use `stringResource(R.string.*)` — never hardcod
 
 ---
 
+## ChatInput
+
+Message composer with a text entry area, a send action, and optional bottom actions (3.1.0+).
+
+**APIs:** state-based (`textFieldState`) or value-based (`String` / `TextFieldValue` + `onValueChange`); plain or annotated helper text.
+**Styles:** filled (default) or `outlined = true`.
+**Options:** `maxLines` (capped at `OudsChatInputMaxLines`, 10), up to three `bottomIconButtons`, `bottomContent`, `helperLink`, `error`, `loader`, and `skeleton`.
+Custom content receives an `OudsChatInputScope` exposing `state`. Bottom icon buttons use `OudsChatInputBottomIconButton` with a required `contentDescription` and optional `tinted = false`.
+
+Official samples: [`OudsChatInputSamples.kt`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsChatInputSamples.kt).
+
+```kotlin
+OudsChatInput(
+    textFieldState = rememberTextFieldState("Hello! How can I help you today?"),
+    onSend = { /* Handle send action */ },
+    label = "Message",
+    placeholder = "Type your message here...",
+    helperText = "Press send to submit your message",
+    helperLink = OudsTextInputHelperLink(text = "Guidelines", onClick = { /* Open guidelines */ })
+)
+```
+
+```kotlin
+OudsChatInput(
+    textFieldState = rememberTextFieldState(),
+    onSend = { /* Handle send action */ },
+    label = "Message",
+    placeholder = "Type your message...",
+    outlined = true,
+    error = OudsError(message = "Message cannot be empty")
+)
+```
+
+Rounded corners are controlled by the theme's `roundedCornerChatInputs` setting; see [theme configuration](../SKILL.md#orangetheme--optional-rounded-corner-settings).
+
+---
+
+## AssistantChatInput
+
+Message composer for AI assistants, sharing the [ChatInput](#chatinput) APIs and options (3.1.0+).
+
+Adds `aboveTextFieldContent` (an `OudsChatInputScope` slot) and `aiLegalNotice`. Keep the notice short: it is displayed on one line with ellipsis.
+The notice is included in the text field's accessibility description. The assistant variant uses an AI-colored border.
+
+Official samples: [`OudsAssistantChatInputSamples.kt`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsAssistantChatInputSamples.kt).
+
+```kotlin
+OudsAssistantChatInput(
+    textFieldState = rememberTextFieldState("Hello! How can I help you today?"),
+    onSend = { /* Handle send action */ },
+    label = "Message",
+    placeholder = "Type your message here...",
+    aiLegalNotice = "AI-generated answers",
+    helperText = "Press send to submit your message",
+    helperLink = OudsTextInputHelperLink(text = "Guidelines", onClick = { /* Open guidelines */ })
+)
+```
+
+```kotlin
+OudsAssistantChatInput(
+    textFieldState = rememberTextFieldState(),
+    onSend = { /* Handle send action */ },
+    label = "Message",
+    placeholder = "Type your message...",
+    aiLegalNotice = "AI-generated answers",
+    outlined = true,
+    error = OudsError(message = "Message cannot be empty")
+)
+```
+
+---
+
 ## InputTag
 
-Input tag allows users to enter multiple values, each represented as a tag. As users type and submit values (usually by pressing enter, comma, or tab), each value is transformed into a tag.
+Represents an entered value with a removal action. Manage the collection of values and removal behavior in the calling application.
 
 ```kotlin
 OudsInputTag(
@@ -33,57 +107,58 @@ OudsInputTag(
 Two API variants for OudsTextInput: **state-based** (`textFieldState`) and **value-based** (`value` + `onValueChange`).  
 Prefer the state-based API for new code.
 
+Sample: [`OudsTextInputStateBasedSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsTextInputSamples.kt).
+
 ```kotlin
-// State-based — basic
 OudsTextInput(
-    textFieldState = rememberTextFieldState(),
-    label = stringResource(R.string.label)
+    textFieldState = rememberTextFieldState("Text"),
+    label = "Label",
+    placeholder = "Placeholder",
+    leadingIcon = OudsTextInputLeadingIcon(
+        imageVector = Icons.Filled.FavoriteBorder,
+        contentDescription = ""
+    ),
+    prefix = "Prefix",
+    suffix = "Suffix",
+    helperText = "Helper text",
+    helperLink = OudsTextInputHelperLink(text = "Helper link", onClick = { })
 )
+```
 
-// State-based — full featured
+Sample: [`OudsTextInputStateBasedErrorSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsTextInputSamples.kt).
+
+```kotlin
 OudsTextInput(
     textFieldState = rememberTextFieldState(),
-    label = stringResource(R.string.label),
-    placeholder = stringResource(R.string.placeholder),
-    leadingIcon = OudsTextInputLeadingIcon(imageVector = Icons.Filled.Search, contentDescription = ""),
-    prefix = stringResource(R.string.prefix),
-    suffix = stringResource(R.string.suffix),
-    helperText = stringResource(R.string.helper),
-    helperLink = OudsTextInputHelperLink(text = stringResource(R.string.more), onClick = { })
-)
-
-// With trailing action button
-OudsTextInput(
-    textFieldState = rememberTextFieldState(),
-    label = stringResource(R.string.date),
+    label = "Label",
+    placeholder = "Placeholder",
     trailingIconButton = OudsTextInputTrailingIconButton(
         imageVector = Icons.Filled.DateRange,
-        contentDescription = stringResource(R.string.open_calendar),
-        onClick = { }
-    ),
-    outlined = true
+        contentDescription = "Display calendar",
+        onClick = { }),
+    outlined = true,
+    error = OudsError(message = "This field can't be empty.")
 )
+```
 
-// With error
-OudsTextInput(
-    textFieldState = rememberTextFieldState(),
-    label = stringResource(R.string.label),
-    error = OudsError(message = stringResource(R.string.field_required))
-)
+Sample: [`OudsTextInputValueBasedSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsTextInputSamples.kt).
 
-// Value-based
-var value by remember { mutableStateOf("") }
+```kotlin
+var value by remember { mutableStateOf("Text") }
 OudsTextInput(
     value = value,
     onValueChange = { value = it },
-    label = stringResource(R.string.label)
-)
-
-// Untinted leading icon
-OudsTextInput(
-    textFieldState = rememberTextFieldState(),
-    label = stringResource(R.string.label),
-    leadingIcon = OudsTextInputLeadingIcon(painter = myPainter, contentDescription = "", tinted = false)
+    label = "Label",
+    placeholder = "Placeholder",
+    leadingIcon = OudsTextInputLeadingIcon(
+        imageVector = Icons.Filled.FavoriteBorder,
+        contentDescription = ""
+    ),
+    prefix = "Prefix",
+    suffix = "Suffix",
+    loader = OudsTextInputLoader(null),
+    helperText = "Helper text",
+    helperLink = OudsTextInputHelperLink(text = "Helper link", onClick = { })
 )
 ```
 
@@ -93,29 +168,43 @@ OudsTextInput(
 
 Same two API variants as `OudsTextInput` (state-based / value-based).
 
+Sample: [`OudsTextAreaStateBasedSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsTextAreaSamples.kt).
+
 ```kotlin
-// State-based
 OudsTextArea(
-    textFieldState = rememberTextFieldState(),
-    label = stringResource(R.string.feedback),
-    placeholder = stringResource(R.string.feedback_placeholder),
-    helperText = stringResource(R.string.feedback_helper)
+    textFieldState = rememberTextFieldState("I would like to report an issue with my recent order. The product arrived damaged and I would appreciate a replacement or refund."),
+    label = "Feedback",
+    placeholder = "Share your thoughts or report an issue",
+    loader = OudsTextInputLoader(null),
+    helperText = "Please provide as much detail as possible (minimum 20 characters)",
+    helperLink = OudsTextInputHelperLink(text = "Guidelines", onClick = { /* Open guidelines */ })
 )
+```
 
-// With error
+Sample: [`OudsTextAreaStateBasedErrorSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsTextAreaSamples.kt).
+
+```kotlin
 OudsTextArea(
     textFieldState = rememberTextFieldState(),
-    label = stringResource(R.string.comment),
+    label = "Comment",
+    placeholder = "Add your comment here",
     outlined = true,
-    error = OudsError(message = stringResource(R.string.min_chars_error))
+    error = OudsError(message = "Please enter at least 10 characters.")
 )
+```
 
-// Value-based
-var value by remember { mutableStateOf("") }
+Sample: [`OudsTextAreaValueBasedSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsTextAreaSamples.kt).
+
+```kotlin
+var value by remember { mutableStateOf("I would like to report an issue with my recent order. The product arrived damaged and I would appreciate a replacement or refund.") }
 OudsTextArea(
     value = value,
     onValueChange = { value = it },
-    label = stringResource(R.string.description)
+    label = "Feedback",
+    placeholder = "Share your thoughts or report an issue",
+    loader = OudsTextInputLoader(null),
+    helperText = "Please provide as much detail as possible (minimum 20 characters)",
+    helperLink = OudsTextInputHelperLink(text = "Guidelines", onClick = { /* Open guidelines */ })
 )
 ```
 
@@ -125,19 +214,24 @@ OudsTextArea(
 
 Uses `OudsPasswordInputState` to manage visibility toggle. Create the state with `rememberOudsPasswordInputState()`.
 
+Sample: [`OudsPasswordInputSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsPasswordInputSamples.kt).
+
 ```kotlin
 OudsPasswordInput(
     state = rememberOudsPasswordInputState(),
-    label = stringResource(R.string.password),
     lockIcon = true,
-    helperText = stringResource(R.string.password_helper)
+    label = "Password",
+    helperText = "Your password must be between 8 and 20 characters long.",
 )
+```
 
-// With error
+Sample: [`OudsPasswordInputErrorSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsPasswordInputSamples.kt).
+
+```kotlin
 OudsPasswordInput(
     state = rememberOudsPasswordInputState(),
-    label = stringResource(R.string.password),
-    error = OudsError(message = stringResource(R.string.password_error))
+    label = "Password",
+    error = OudsError("Password must be at least 8 characters.")
 )
 ```
 
@@ -147,21 +241,40 @@ OudsPasswordInput(
 
 **Lengths:** `OudsPinCodeInputLength` — `Four`, `Six`, `Eight`
 
+Sample: [`OudsPinCodeInputSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsPinCodeInputSamples.kt).
+
 ```kotlin
 var value by remember { mutableStateOf("") }
-
 OudsPinCodeInput(
     value = value,
     onValueChange = { value = it },
     length = OudsPinCodeInputLength.Four,
-    helperText = stringResource(R.string.pin_helper)
+    helperText = "Enter the 4-digit code sent to your phone."
 )
+```
 
-// With error
+Sample: [`OudsPinCodeInputErrorSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsPinCodeInputSamples.kt).
+
+```kotlin
+var value by remember { mutableStateOf("1234") }
 OudsPinCodeInput(
     value = value,
     onValueChange = { value = it },
     length = OudsPinCodeInputLength.Four,
-    error = OudsError(message = stringResource(R.string.pin_error))
+    error = OudsError("Verification failed. Check and enter the correct code."),
+    helperText = "Enter the 4-digit code sent to your phone."
+)
+```
+
+Sample: [`OudsPinCodeInputWithVisibleCharactersSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsPinCodeInputSamples.kt).
+
+```kotlin
+var value by remember { mutableStateOf("1234") }
+OudsPinCodeInput(
+    value = value,
+    onValueChange = { value = it },
+    length = OudsPinCodeInputLength.Four,
+    hiddenCharacters = false,
+    helperText = "Enter the 4-digit code sent to your phone."
 )
 ```

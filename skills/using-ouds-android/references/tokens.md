@@ -63,8 +63,8 @@ Interactive element colors for buttons, links, and actionable items.
 | `OudsTheme.colorScheme.action.highlighted` | Highlighted state |
 | `OudsTheme.colorScheme.action.selected` | Selected state |
 | `OudsTheme.colorScheme.action.visited` | Visited link state |
-| `OudsTheme.colorScheme.action.readOnlyPrimary` | Read-only primary |
-| `OudsTheme.colorScheme.action.readOnlySecondary` | Read-only secondary |
+| `OudsTheme.colorScheme.action.readOnly.primary` | Read-only primary |
+| `OudsTheme.colorScheme.action.readOnly.secondary` | Read-only secondary |
 | `OudsTheme.colorScheme.action.negative.enabled` | Destructive action enabled |
 | `OudsTheme.colorScheme.action.negative.hover` | Destructive action hover |
 | `OudsTheme.colorScheme.action.negative.pressed` | Destructive action pressed |
