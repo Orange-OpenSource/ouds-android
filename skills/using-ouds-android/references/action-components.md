@@ -1,7 +1,7 @@
 # OUDS Android — Action Components
 
 All components are in the `com.orange.ouds.core.component` package.  
-All user-visible strings must use `stringResource(R.string.*)` — never hardcode.
+Use `stringResource(R.string.*)` for user-visible strings in applications. Official samples below retain their original demonstration strings.
 
 > **Naming Convention:** All OUDS components follow the `Ouds*` prefix naming pattern (e.g., `OudsButton`, `OudsTag`, `OudsTextInput`).
 
@@ -22,45 +22,36 @@ All user-visible strings must use `stringResource(R.string.*)` — never hardcod
 **Note:** `Negative` appearance is forbidden inside `OudsColoredBox`.  
 Inside `OudsColoredBox`, the button automatically adopts its monochrome variant.
 
-```kotlin
-// Text only
-OudsButton(
-    label = stringResource(R.string.action),
-    onClick = { }
-)
+Sample: [`OudsButtonTextOnlySample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsButtonSamples.kt).
 
-// Icon only — contentDescription required
+```kotlin
+OudsButton(
+    label = "Label",
+    onClick = { /* Do something! */ }
+)
+```
+
+Sample: [`OudsButtonIconOnlySample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsButtonSamples.kt).
+
+```kotlin
 OudsButton(
     icon = OudsButtonIcon(
         imageVector = Icons.Filled.FavoriteBorder,
-        contentDescription = stringResource(R.string.favorite_desc)
+        contentDescription = "Content description"
     ),
-    onClick = { }
+    onClick = { /* Do something! */ }
 )
+```
 
-// Text + icon
-OudsButton(
-    icon = OudsButtonIcon(imageVector = Icons.Filled.FavoriteBorder, contentDescription = ""),
-    label = stringResource(R.string.action),
-    onClick = { }
-)
+Sample: [`OudsButtonTextOnlyOnColoredBackgroundSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsButtonSamples.kt).
 
-// Untinted icon (multi-color / brand icon)
-OudsButton(
-    icon = OudsButtonIcon(painter = myPainter, contentDescription = "", tinted = false),
-    onClick = { }
-)
-
-// With loading state
-OudsButton(
-    label = stringResource(R.string.action),
-    loader = OudsButtonLoader(progress = null), // indeterminate
-    onClick = { }
-)
-
-// On colored background — colors adjusted automatically
+```kotlin
 OudsColoredBox(color = OudsColoredBoxColor.StatusInfoEmphasized) {
-    OudsButton(label = stringResource(R.string.action), onClick = { })
+    // The colors of this button are automatically adjusted to maximize the contrast with the colored background.
+    OudsButton(
+        label = "Label",
+        onClick = { /* Do something! */ }
+    )
 }
 ```
 
@@ -70,13 +61,25 @@ OudsColoredBox(color = OudsColoredBoxColor.StatusInfoEmphasized) {
 
 Same API as `OudsButton` but uses the small size variant.
 
-```kotlin
-OudsSmallButton(label = stringResource(R.string.action), onClick = { })
+Sample: [`OudsSmallButtonTextOnlySample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsSmallButtonSamples.kt).
 
+```kotlin
 OudsSmallButton(
-    icon = OudsButtonIcon(imageVector = Icons.Filled.FavoriteBorder, contentDescription = ""),
-    label = stringResource(R.string.action),
-    onClick = { }
+    label = "Label",
+    onClick = { /* Do something! */ }
+)
+```
+
+Sample: [`OudsSmallButtonTextAndIconSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsSmallButtonSamples.kt).
+
+```kotlin
+OudsSmallButton(
+    icon = OudsButtonIcon(
+        imageVector = Icons.Filled.FavoriteBorder,
+        contentDescription = ""
+    ),
+    label = "Label",
+    onClick = { /* Do something! */ }
 )
 ```
 
@@ -87,59 +90,52 @@ OudsSmallButton(
 **Sizes:** `OudsFloatingActionButton` (default) · `OudsSmallFloatingActionButton` · `OudsLargeFloatingActionButton` · `OudsExtendedFloatingActionButton` (with text)  
 **Appearances:** `OudsFloatingActionButtonAppearance` — `Primary`, `Secondary`
 
+Sample: [`OudsFloatingActionButtonSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsFloatingActionButtonSamples.kt).
+
 ```kotlin
-// Icon only (default size)
 OudsFloatingActionButton(
-    icon = OudsFloatingActionButtonIcon(
-        imageVector = Icons.Filled.Add,
-        contentDescription = stringResource(R.string.add)
-    ),
-    onClick = { }
-)
-
-// Small size
-OudsSmallFloatingActionButton(
-    icon = OudsFloatingActionButtonIcon(
-        imageVector = Icons.Filled.Edit,
-        contentDescription = stringResource(R.string.edit)
-    ),
-    onClick = { }
-)
-
-// Large size
-OudsLargeFloatingActionButton(
     icon = OudsFloatingActionButtonIcon(
         imageVector = Icons.Filled.FavoriteBorder,
-        contentDescription = stringResource(R.string.favorite)
+        contentDescription = "Content description"
     ),
-    onClick = { }
+    onClick = { /* Do something! */ }
 )
+```
 
-// Extended (with text)
+Sample: [`OudsSmallFloatingActionButtonSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsFloatingActionButtonSamples.kt).
+
+```kotlin
+OudsSmallFloatingActionButton(
+    icon = OudsFloatingActionButtonIcon(
+        imageVector = Icons.Filled.FavoriteBorder,
+        contentDescription = "Content description"
+    ),
+    onClick = { /* Do something! */ }
+)
+```
+
+Sample: [`OudsLargeFloatingActionButtonSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsFloatingActionButtonSamples.kt).
+
+```kotlin
+OudsLargeFloatingActionButton(
+    icon = OudsFloatingActionButtonIcon(
+        imageVector = Icons.Filled.Favorite,
+        contentDescription = "Content description"
+    ),
+    onClick = { /* Do something! */ }
+)
+```
+
+Sample: [`OudsExtendedFloatingActionButtonSampleWithLabelAndIcon`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsFloatingActionButtonSamples.kt).
+
+```kotlin
 OudsExtendedFloatingActionButton(
-    label = stringResource(R.string.create),
-    icon = OudsFloatingActionButtonIcon(imageVector = Icons.Filled.Add, contentDescription = ""),
-    onClick = { }
-)
-
-// With secondary appearance
-OudsFloatingActionButton(
+    label = "Label",
     icon = OudsFloatingActionButtonIcon(
-        imageVector = Icons.Filled.Settings,
-        contentDescription = stringResource(R.string.settings)
+        imageVector = Icons.Filled.FavoriteBorder,
+        contentDescription = ""
     ),
-    appearance = OudsFloatingActionButtonAppearance.Secondary,
-    onClick = { }
-)
-
-// With untinted icon (multi-color)
-OudsFloatingActionButton(
-    icon = OudsFloatingActionButtonIcon(
-        painter = myBrandPainter,
-        contentDescription = stringResource(R.string.brand_action),
-        tinted = false
-    ),
-    onClick = { }
+    onClick = { /* Do something! */ }
 )
 ```
 
@@ -152,49 +148,21 @@ OudsFloatingActionButton(
 **Note:** `Brand` appearance is forbidden inside `OudsColoredBox`.  
 Inside `OudsColoredBox`, the button automatically adopts its monochrome variant.
 
+Sample: [`OudsNavigationButtonTextAndIconSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsNavigationButtonSamples.kt).
+
 ```kotlin
-// Icon only (chevron)
+OudsNavigationButton(
+    label = "Next",
+    chevron = OudsNavigationButtonChevron.Next,
+    onClick = { /* Navigate to next screen */ }
+)
+```
+
+Sample: [`OudsNavigationButtonIconOnlySample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsNavigationButtonSamples.kt).
+
+```kotlin
 OudsNavigationButton(
     chevron = OudsNavigationButtonChevron.Next,
-    onClick = { }
+    onClick = { /* Navigate to next screen */ }
 )
-
-// With label
-OudsNavigationButton(
-    label = stringResource(R.string.next),
-    chevron = OudsNavigationButtonChevron.Next,
-    onClick = { }
-)
-
-// Previous chevron
-OudsNavigationButton(
-    label = stringResource(R.string.previous),
-    chevron = OudsNavigationButtonChevron.Previous,
-    onClick = { }
-)
-
-// With appearance
-OudsNavigationButton(
-    label = stringResource(R.string.next),
-    chevron = OudsNavigationButtonChevron.Next,
-    appearance = OudsNavigationButtonAppearance.Strong,
-    onClick = { }
-)
-
-// With loader
-OudsNavigationButton(
-    label = stringResource(R.string.next),
-    chevron = OudsNavigationButtonChevron.Next,
-    loader = OudsButtonLoader(progress = null), // indeterminate
-    onClick = { }
-)
-
-// On colored background — colors adjusted automatically
-OudsColoredBox(color = OudsColoredBoxColor.StatusInfoEmphasized) {
-    OudsNavigationButton(
-        label = stringResource(R.string.next),
-        chevron = OudsNavigationButtonChevron.Next,
-        onClick = { }
-    )
-}
 ```

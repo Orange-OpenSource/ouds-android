@@ -19,6 +19,7 @@ import org.junit.runners.Suite
 @RunWith(Suite::class)
 @Suite.SuiteClasses(
     OudsAlertMessageTest::class,
+    OudsAssistantChatInputTest::class,
     OudsBadgeTest::class,
     OudsBodyTextTest::class,
     OudsBottomSheetScaffoldTest::class,
@@ -26,6 +27,7 @@ import org.junit.runners.Suite
     OudsButtonTest::class,
     OudsCardTest::class,
     OudsCardItemTest::class,
+    OudsChatInputTest::class,
     OudsCheckboxItemTest::class,
     OudsCheckboxTest::class,
     OudsCircularProgressIndicatorTest::class,

@@ -12,10 +12,10 @@ license: MIT
 | **component token**   | Token scoped to a specific component, referencing semantic or raw tokens for per-component styling overrides (e.g. `OudsButtonTokens`, `OudsTagTokens`); exposed to consumers via `@OptIn(RestrictedOudsApi::class) OudsTheme.components`     |
 | **OudsTheme**         | The Jetpack Compose entry-point composable that wraps your UI with a given theme; it also exposes static accessors (`OudsTheme.colorScheme`, `OudsTheme.spaces`, `OudsTheme.borders`, etc.) for reading token values inside composables       |
 | **OudsThemeContract** | Kotlin interface that every theme must implement; centralises all semantic token groups (`colorTokens`, `borderTokens`, `fontTokens`, `spaceTokens`, `componentsTokens`, etc.) and drawable resources                                         |
-| **theme**             | Cohesive set of tokens and assets (fonts, drawables) controlling the look and feel of an app; available themes: `OrangeTheme`, `OrangeCompactTheme`, `SoshTheme`, `WireframeTheme`                                                            |
+| **theme**             | Cohesive set of tokens and assets (fonts, drawables) controlling the look and feel of an app; available themes: `OrangeTheme`, `OrangeCompactTheme`, `SoshTheme`, `WhiteLabelTheme`, `WireframeTheme`                                         |
 | **token**             | Named variable holding a design value (color, size, spacing, border…); most tokens are produced by Tokenator                                                                                                                                  |
 | **Tokenator**         | Internal tool that converts Figma-exported JSON token specs into Kotlin source files and submits them via pull requests                                                                                                                       |
-| **raw token**         | Token whose value is a primitive Kotlin/Compose type (`Color`, `Dp`, `Int`…); grouped in the `:global-raw-tokens` module (e.g. `OudsColorRawTokens`, `OudsBorderRawTokens`)                                                                   |
+| **raw token**         | Token whose value is a primitive Kotlin/Compose type (`Color`, `Dp`, `Int`…); defined in `:global-raw-tokens` or in theme modules for brand-specific values (e.g. `OudsColorRawTokens`, `OudsDimensionRawTokens`)                              |
 | **semantic token**    | Token that references a raw token and carries semantic meaning (e.g. `colorScheme.action.enabled`); used directly inside components via `OudsTheme.*`                                                                                         |
 
 ## Token access inside composables
@@ -46,7 +46,7 @@ Figma design tokens
         │
         └── :theme-contract      ← semantic interfaces + component token interfaces
                 │
-                └── :theme-orange / :theme-sosh / :theme-wireframe / :theme-orange-compact
+                └── :theme-orange / :theme-sosh / :theme-wireframe / :theme-orange-compact / :theme-white-label
                         └── concrete token values per brand
                                 │
                                 └── :core   ← Ouds* composables read tokens via OudsTheme.*

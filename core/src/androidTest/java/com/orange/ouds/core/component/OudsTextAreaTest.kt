@@ -66,7 +66,7 @@ internal class OudsTextAreaTest {
                 textFieldState = rememberTextFieldState(initialText = "Text")
                 OudsTextArea(textFieldState = textFieldState)
             }
-            
+
             onNodeWithText(textFieldState?.text.toString()).performClick()
             onNodeWithText(textFieldState?.text.toString()).performTextInput(" changed")
             Assert.assertEquals("Text changed", textFieldState?.text.toString())
@@ -164,7 +164,7 @@ internal class OudsTextAreaTest {
     }
 
     @Test
-    fun oudsTextArea_withPlaceholder_placeholderNotDisplayed() {
+    fun oudsTextArea_withBlankPlaceholder_placeholderNotDisplayed() {
         with(composeTestRule) {
             val placeholder = "   "
 
@@ -215,7 +215,7 @@ internal class OudsTextAreaTest {
     }
 
     @Test
-    fun oudsTextArea_withHelperText_helperTextNotDisplayed() {
+    fun oudsTextArea_withBlankHelperText_helperTextNotDisplayed() {
         with(composeTestRule) {
             val helperText = "   "
 
@@ -249,7 +249,7 @@ internal class OudsTextAreaTest {
     }
 
     @Test
-    fun oudsTextArea_withHelperLink_helperLinkNotDisplayed() {
+    fun oudsTextArea_withBlankHelperLink_helperLinkNotDisplayed() {
         with(composeTestRule) {
             val helperLink = "   "
 

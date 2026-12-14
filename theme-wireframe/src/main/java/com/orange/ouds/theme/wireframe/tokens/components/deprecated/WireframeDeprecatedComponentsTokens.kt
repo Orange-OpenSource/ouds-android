@@ -12,10 +12,13 @@
 
 package com.orange.ouds.theme.wireframe.tokens.components.deprecated
 
+import com.orange.ouds.theme.tokens.components.deprecated.OudsDeprecatedBarTokens
 import com.orange.ouds.theme.tokens.components.deprecated.OudsDeprecatedComponentsTokens
 import com.orange.ouds.theme.tokens.components.deprecated.OudsDeprecatedIconsTokens
 
 internal class WireframeDeprecatedComponentsTokens : OudsDeprecatedComponentsTokens {
+
+    override val bar: OudsDeprecatedBarTokens = WireframeDeprecatedBarTokens()
 
     override val icon: OudsDeprecatedIconsTokens = WireframeDeprecatedIconTokens()
 }

@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.state.ToggleableState
 import com.orange.ouds.core.component.OudsAlertMessagePreviewParameter
 import com.orange.ouds.core.component.OudsAlertMessagePreviewParameterProvider
+import com.orange.ouds.core.component.OudsAssistantChatInputPreviewParameterProvider
 import com.orange.ouds.core.component.OudsBadgePreviewParameter
 import com.orange.ouds.core.component.OudsBadgePreviewParameterProvider
 import com.orange.ouds.core.component.OudsBadgeWithIconPreviewParameterProvider
@@ -28,6 +29,11 @@ import com.orange.ouds.core.component.OudsCardItemPreviewParameterProvider
 import com.orange.ouds.core.component.OudsCardItemWithRoundedCornersParameterProvider
 import com.orange.ouds.core.component.OudsCardStyle
 import com.orange.ouds.core.component.OudsCardWithRoundedCornersPreviewParameterProvider
+import com.orange.ouds.core.component.OudsChatInputConstrainedMaxWidthPreviewParameterProvider
+import com.orange.ouds.core.component.OudsChatInputMaxLinesPreviewParameterProvider
+import com.orange.ouds.core.component.OudsChatInputPreviewParameter
+import com.orange.ouds.core.component.OudsChatInputPreviewParameterProvider
+import com.orange.ouds.core.component.OudsChatInputWithRichTextPreviewParameterProvider
 import com.orange.ouds.core.component.OudsCheckboxHighContrastModePreviewParameterProvider
 import com.orange.ouds.core.component.OudsCheckboxItemHighContrastModePreviewParameter
 import com.orange.ouds.core.component.OudsCheckboxItemHighContrastModePreviewParameterProvider
@@ -106,6 +112,12 @@ import com.orange.ouds.core.component.PreviewOudsAlertMessage
 import com.orange.ouds.core.component.PreviewOudsAlertMessageSkeleton
 import com.orange.ouds.core.component.PreviewOudsAlertMessageWithRichText
 import com.orange.ouds.core.component.PreviewOudsAlertMessageWithUntintedIcon
+import com.orange.ouds.core.component.PreviewOudsAssistantChatInput
+import com.orange.ouds.core.component.PreviewOudsAssistantChatInputConstrainedMaxWidth
+import com.orange.ouds.core.component.PreviewOudsAssistantChatInputMaxLines
+import com.orange.ouds.core.component.PreviewOudsAssistantChatInputWithRichText
+import com.orange.ouds.core.component.PreviewOudsAssistantChatInputWithUntintedBottomIconButton
+import com.orange.ouds.core.component.PreviewOudsAssistantChatInputWithoutRoundedCorners
 import com.orange.ouds.core.component.PreviewOudsBadge
 import com.orange.ouds.core.component.PreviewOudsBadgeWithIcon
 import com.orange.ouds.core.component.PreviewOudsBadgeWithUntintedIcon
@@ -124,6 +136,12 @@ import com.orange.ouds.core.component.PreviewOudsButtonWithRoundedCorners
 import com.orange.ouds.core.component.PreviewOudsButtonWithUntintedIcon
 import com.orange.ouds.core.component.PreviewOudsCardDisabledWithComponents
 import com.orange.ouds.core.component.PreviewOudsCenterAlignedTopAppBar
+import com.orange.ouds.core.component.PreviewOudsChatInput
+import com.orange.ouds.core.component.PreviewOudsChatInputConstrainedMaxWidth
+import com.orange.ouds.core.component.PreviewOudsChatInputMaxLines
+import com.orange.ouds.core.component.PreviewOudsChatInputWithRichText
+import com.orange.ouds.core.component.PreviewOudsChatInputWithUntintedBottomIconButton
+import com.orange.ouds.core.component.PreviewOudsChatInputWithoutRoundedCorners
 import com.orange.ouds.core.component.PreviewOudsCheckbox
 import com.orange.ouds.core.component.PreviewOudsCheckboxHighContrastModeEnabled
 import com.orange.ouds.core.component.PreviewOudsCheckboxItem
@@ -313,6 +331,101 @@ interface OudsPreviewableComponent {
                     darkThemeEnabled = darkThemeEnabled
                 )
             }
+        }
+    }
+
+
+    @InternalOudsApi
+    object AssistantChatInput {
+
+        @InternalOudsApi
+        object Default : OudsPreviewableComponent {
+
+            const val PreviewHeightDp = 1490
+
+            override val parameters: List<Any> = OudsAssistantChatInputPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsAssistantChatInput(
+                    theme = theme,
+                    darkThemeEnabled = darkThemeEnabled,
+                    parameter = parameter as OudsChatInputPreviewParameter
+                )
+            }
+        }
+
+        @InternalOudsApi
+        object WithoutRoundedCorners : OudsPreviewableComponent {
+
+            const val PreviewHeightDp = 1090
+
+            override val parameters: List<Any> = emptyList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsAssistantChatInputWithoutRoundedCorners(theme = theme)
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
+        }
+
+        @InternalOudsApi
+        object ConstrainedMaxWidth : OudsPreviewableComponent {
+
+            const val PreviewWidthDp = 800
+
+            override val parameters: List<Any> = OudsChatInputConstrainedMaxWidthPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsAssistantChatInputConstrainedMaxWidth(theme = theme, constrainedMaxWidth = parameter as Boolean)
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
+        }
+
+        @InternalOudsApi
+        object MaxLines : OudsPreviewableComponent {
+
+            override val parameters: List<Any> = OudsChatInputMaxLinesPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsAssistantChatInputMaxLines(theme = theme, maxLines = parameter as Int)
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
+        }
+
+        @InternalOudsApi
+        object WithRichText : OudsPreviewableComponent {
+
+            override val parameters: List<Any> = OudsChatInputWithRichTextPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsAssistantChatInputWithRichText(
+                    theme = theme,
+                    darkThemeEnabled = darkThemeEnabled,
+                    error = parameter as Boolean
+                )
+            }
+        }
+
+        @InternalOudsApi
+        object WithUntintedBottomIconButton : OudsPreviewableComponent {
+
+            const val PreviewHeightDp = 1070
+
+            override val parameters: List<Any> = emptyList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsAssistantChatInputWithUntintedBottomIconButton(theme = theme)
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
         }
     }
 
@@ -745,6 +858,100 @@ interface OudsPreviewableComponent {
                     theme = theme,
                     decoration = parameter as OudsListItemDecoration
                 )
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
+        }
+    }
+
+    @InternalOudsApi
+    object ChatInput {
+
+        @InternalOudsApi
+        object Default : OudsPreviewableComponent {
+
+            const val PreviewHeightDp = 1500
+
+            override val parameters: List<Any> = OudsChatInputPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsChatInput(
+                    theme = theme,
+                    darkThemeEnabled = darkThemeEnabled,
+                    parameter = parameter as OudsChatInputPreviewParameter
+                )
+            }
+        }
+
+        @InternalOudsApi
+        object WithoutRoundedCorners : OudsPreviewableComponent {
+
+            const val PreviewHeightDp = 1090
+
+            override val parameters: List<Any> = emptyList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsChatInputWithoutRoundedCorners(theme = theme)
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
+        }
+
+        @InternalOudsApi
+        object ConstrainedMaxWidth : OudsPreviewableComponent {
+
+            const val PreviewWidthDp = 800
+
+            override val parameters: List<Any> = OudsChatInputConstrainedMaxWidthPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsChatInputConstrainedMaxWidth(theme = theme, constrainedMaxWidth = parameter as Boolean)
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
+        }
+
+        @InternalOudsApi
+        object MaxLines : OudsPreviewableComponent {
+
+            override val parameters: List<Any> = OudsChatInputMaxLinesPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsChatInputMaxLines(theme = theme, maxLines = parameter as Int)
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
+        }
+
+        @InternalOudsApi
+        object WithRichText : OudsPreviewableComponent {
+
+            override val parameters: List<Any> = OudsChatInputWithRichTextPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsChatInputWithRichText(
+                    theme = theme,
+                    darkThemeEnabled = darkThemeEnabled,
+                    error = parameter as Boolean
+                )
+            }
+        }
+
+        @InternalOudsApi
+        object WithUntintedBottomIconButton : OudsPreviewableComponent {
+
+            const val PreviewHeightDp = 1070
+
+            override val parameters: List<Any> = emptyList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsChatInputWithUntintedBottomIconButton(theme = theme)
             }
 
             override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled

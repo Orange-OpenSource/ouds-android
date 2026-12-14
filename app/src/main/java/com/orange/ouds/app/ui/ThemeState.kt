@@ -132,6 +132,7 @@ class ThemeState(
                         roundedCornerButtons = roundedCornerButtons.orElse { false },
                         roundedCornerCards = roundedCornerCards.orElse { false },
                         roundedCornerCardItems = roundedCornerCardItems.orElse { false },
+                        roundedCornerChatInputs = roundedCornerChatInputs.orElse { true },
                         roundedCornerProgressIndicators = roundedCornerProgressIndicators.orElse { false },
                         roundedCornerTextInputs = roundedCornerTextInputs.orElse { false }
                     )
@@ -141,6 +142,7 @@ class ThemeState(
                         roundedCornerButtons = roundedCornerButtons.orElse { false },
                         roundedCornerCards = roundedCornerCards.orElse { false },
                         roundedCornerCardItems = roundedCornerCardItems.orElse { false },
+                        roundedCornerChatInputs = roundedCornerChatInputs.orElse { true },
                         roundedCornerProgressIndicators = roundedCornerProgressIndicators.orElse { false },
                         roundedCornerTextInputs = roundedCornerTextInputs.orElse { false }
                     )

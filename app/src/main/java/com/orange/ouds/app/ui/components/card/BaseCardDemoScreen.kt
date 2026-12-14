@@ -14,6 +14,8 @@ package com.orange.ouds.app.ui.components.card
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,6 +25,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import com.orange.ouds.app.R
 import com.orange.ouds.app.ui.components.skeletonArgument
@@ -123,35 +127,51 @@ fun BaseCardDemoBottomSheetContent(state: BaseCardDemoState) {
 }
 
 @Composable
-fun BaseCardContentExample(state: BaseCardDemoState) {
+fun BaseCardContentExample(state: BaseCardDemoState, interactionSource: MutableInteractionSource? = null) {
     when (state.contentExample) {
         BaseCardDemoState.ContentExample.Empty -> Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(80.dp)
         )
-        BaseCardDemoState.ContentExample.UseCase -> BaseCardUseCaseContent()
+        BaseCardDemoState.ContentExample.UseCase -> BaseCardUseCaseContent(interactionSource = interactionSource)
     }
 }
 
 @Composable
-private fun BaseCardUseCaseContent() {
-    Box(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            OudsTag(label = stringResource(R.string.app_components_card_contentExampleTagLabel_label), status = OudsTagStatus.Warning(), roundedCorners = false)
-            Column(modifier = Modifier.padding(all = OudsTheme.spaces.fixed.medium)) {
-                OudsHeadingText(text = stringResource(R.string.app_components_card_contentExampleTitle_tech))
-                OudsLabelText(text = stringResource(R.string.app_components_card_contentExampleSubtitle_tech), weight = OudsTextWeight.Moderate)
-                OudsButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = OudsTheme.spaces.fixed.large),
-                    label = stringResource(R.string.app_components_card_contentExampleButtonLabel_label),
-                    onClick = {},
-                    appearance = OudsButtonAppearance.Strong
-                )
+private fun BaseCardUseCaseContent(interactionSource: MutableInteractionSource?) {
+    val title = stringResource(R.string.app_components_card_contentExampleTitle_tech)
+    val subtitle = stringResource(R.string.app_components_card_contentExampleSubtitle_tech)
+    val tagLabel = stringResource(R.string.app_components_card_contentExampleTagLabel_label)
+    val description = listOf(title, subtitle, tagLabel).joinToString(", ")
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clearAndSetSemantics { contentDescription = description },
+            verticalArrangement = Arrangement.spacedBy(OudsTheme.spaces.fixed.medium)
+        ) {
+            OudsTag(
+                label = tagLabel,
+                status = OudsTagStatus.Warning(),
+                roundedCorners = false
+            )
+            Column(modifier = Modifier.padding(horizontal = OudsTheme.spaces.fixed.medium)) {
+                OudsHeadingText(text = title)
+                OudsLabelText(text = subtitle, weight = OudsTextWeight.Moderate)
             }
         }
+        OudsButton(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = OudsTheme.spaces.fixed.medium)
+                .padding(top = OudsTheme.spaces.fixed.large, bottom = OudsTheme.spaces.fixed.medium),
+            label = stringResource(R.string.app_components_card_contentExampleButtonLabel_label),
+            onClick = {},
+            appearance = OudsButtonAppearance.Strong,
+            interactionSource = interactionSource
+        )
     }
 }
 

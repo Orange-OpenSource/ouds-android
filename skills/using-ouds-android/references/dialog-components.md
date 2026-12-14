@@ -1,7 +1,7 @@
 # OUDS Android — Dialog Components
 
 All components are in the `com.orange.ouds.core.component` package.  
-All user-visible strings must use `stringResource(R.string.*)` — never hardcode.
+Use `stringResource(R.string.*)` for user-visible strings in applications. Official samples below retain their original demonstration strings.
 
 > **Naming Convention:** All OUDS components follow the `Ouds*` prefix naming pattern (e.g., `OudsButton`, `OudsTag`, `OudsTextInput`).
 
@@ -19,50 +19,36 @@ All user-visible strings must use `stringResource(R.string.*)` — never hardcod
 **Statuses:** `OudsAlertMessageStatus` — `Neutral`, `Accent(icon?)`, `Positive`, `Warning`, `Negative`, `Info`  
 **Action link positions:** `OudsAlertMessageActionLinkPosition` — `Bottom` (default), `TopEnd`
 
+Sample: [`OudsAlertMessageSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsAlertMessageSamples.kt).
+
 ```kotlin
-// Minimal
-OudsAlertMessage(label = stringResource(R.string.title))
-
-// With functional status (no icon param)
 OudsAlertMessage(
-    label = stringResource(R.string.title),
-    description = stringResource(R.string.description),
-    status = OudsAlertMessageStatus.Positive,
-    onClose = { /* dismiss */ }
-)
-
-// With non-functional status and custom icon
-OudsAlertMessage(
-    label = stringResource(R.string.title),
-    description = stringResource(R.string.description),
+    label = "New features available",
+    description = "We've added exciting new features to improve your experience.",
     status = OudsAlertMessageStatus.Accent(OudsAlertIcon(imageVector = Icons.Filled.FavoriteBorder)),
-    onClose = { /* dismiss */ },
-    actionLink = OudsAlertMessageActionLink(
-        label = stringResource(R.string.learn_more),
-        onClick = { /* navigate */ }
-    ),
+    onClose = { /* Close the alert message */ },
+    actionLink = OudsAlertMessageActionLink(label = "Learn more", onClick = { /* Navigate to features page */ }),
     bulletList = listOf(
-        stringResource(R.string.point_1),
-        stringResource(R.string.point_2)
+        "Enhanced security with biometric authentication",
+        "Improved performance and faster load times",
+        "New customization options for your dashboard"
     )
 )
+```
 
-// With untinted icon
-OudsAlertMessage(
-    label = stringResource(R.string.title),
-    status = OudsAlertMessageStatus.Accent(OudsAlertIcon(painter = myPainter, tinted = false)),
-    onClose = { }
-)
+Sample: [`OudsAlertMessageFunctionalWithTopEndActionLinkSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsAlertMessageSamples.kt).
 
-// Action link at top end
+```kotlin
 OudsAlertMessage(
-    label = stringResource(R.string.title),
+    label = "Account successfully verified",
+    description = "Your account has been verified and is now fully activated.",
     status = OudsAlertMessageStatus.Positive,
-    onClose = { },
-    actionLink = OudsAlertMessageActionLink(
-        label = stringResource(R.string.details),
-        onClick = { },
-        position = OudsAlertMessageActionLinkPosition.TopEnd
+    onClose = { /* Close the alert message */ },
+    actionLink = OudsAlertMessageActionLink(label = "Details", onClick = { /* Navigate to account details */ }, position = OudsAlertMessageActionLinkPosition.TopEnd),
+    bulletList = listOf(
+        "All features are now unlocked",
+        "You can start using premium services",
+        "Your data is fully synchronized"
     )
 )
 ```
@@ -74,45 +60,26 @@ OudsAlertMessage(
 **Standard bottom sheet** that co-exists with main screen content, allowing simultaneous interaction.  
 **See also:** [OudsModalBottomSheet](#modalbottomsheet) for modal behavior that blocks main content.
 
+Requires `@OptIn(ExperimentalMaterial3Api::class)` on the enclosing composable.
+
+Sample: [`OudsBottomSheetScaffoldSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsBottomSheetScaffoldSamples.kt).
+
 ```kotlin
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun MyScreen() {
-    val scaffoldState = rememberBottomSheetScaffoldState()
-
-    OudsBottomSheetScaffold(
-        sheetContent = {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(stringResource(R.string.sheet_title))
-                Text(stringResource(R.string.sheet_content))
-            }
-        },
-        sheetPeekHeight = 128.dp,
-        content = { paddingValues ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-            ) {
-                Text(stringResource(R.string.main_content))
-            }
-        }
+OudsBottomSheetScaffold(
+    sheetContent = {
+        Text(
+            modifier = Modifier.padding(vertical = OudsTheme.spaces.fixed.medium, horizontal = OudsTheme.grids.margin),
+            text = "Bottom sheet content"
+        )
+    },
+    scaffoldState = rememberBottomSheetScaffoldState(
+        bottomSheetState = rememberStandardBottomSheetState(initialValue = SheetValue.Expanded)
     )
+) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(text = "Main screen content")
+    }
 }
-
-// Without drag handle
-OudsBottomSheetScaffold(
-    sheetContent = { /* content */ },
-    sheetDragHandle = false,
-    content = { /* main content */ }
-)
-
-// With custom peek height
-OudsBottomSheetScaffold(
-    sheetContent = { /* content */ },
-    sheetPeekHeight = 200.dp,
-    content = { /* main content */ }
-)
 ```
 
 ---
@@ -122,29 +89,21 @@ OudsBottomSheetScaffold(
 **Statuses:** `OudsInlineAlertStatus` — `Neutral`, `Accent(icon?)`, `Positive`, `Warning`, `Negative`, `Info`  
 Functional statuses (`Positive`, `Warning`, `Negative`, `Info`) display a default icon automatically; no icon param.
 
-```kotlin
-// Functional status — icon automatic
-OudsInlineAlert(
-    label = stringResource(R.string.label),
-    status = OudsInlineAlertStatus.Positive
-)
+Sample: [`OudsInlineAlertNonFunctionalStatusSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsInlineAlertSamples.kt).
 
-// Non-functional with default icon
+```kotlin
 OudsInlineAlert(
-    label = stringResource(R.string.label),
+    label = "Label",
     status = OudsInlineAlertStatus.Accent(OudsAlertIcon.Default)
 )
+```
 
-// Non-functional with custom icon
-OudsInlineAlert(
-    label = stringResource(R.string.label),
-    status = OudsInlineAlertStatus.Accent(OudsAlertIcon(imageVector = Icons.Filled.FavoriteBorder))
-)
+Sample: [`OudsInlineAlertFunctionalStatusSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsInlineAlertSamples.kt).
 
-// Non-functional with untinted icon
+```kotlin
 OudsInlineAlert(
-    label = stringResource(R.string.label),
-    status = OudsInlineAlertStatus.Accent(OudsAlertIcon(painter = myPainter, tinted = false))
+    label = "Label",
+    status = OudsInlineAlertStatus.Positive
 )
 ```
 
@@ -155,46 +114,17 @@ OudsInlineAlert(
 **Modal bottom sheet** that appears in front of app content and blocks interaction until dismissed.  
 **See also:** [OudsBottomSheetScaffold](#bottomsheetscaffold) for non-modal variant.
 
+Requires `@OptIn(ExperimentalMaterial3Api::class)` on the enclosing composable.
+
+Sample: [`OudsModalBottomSheetSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsModalBottomSheetSamples.kt).
+
 ```kotlin
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun MyScreen() {
-    var showBottomSheet by remember { mutableStateOf(false) }
-    val sheetState = rememberModalBottomSheetState()
-
-    Button(onClick = { showBottomSheet = true }) {
-        Text(stringResource(R.string.show_sheet))
-    }
-
-    if (showBottomSheet) {
-        OudsModalBottomSheet(
-            onDismissRequest = { showBottomSheet = false },
-            sheetState = sheetState
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(stringResource(R.string.sheet_title))
-                Text(stringResource(R.string.sheet_content))
-                Button(onClick = { showBottomSheet = false }) {
-                    Text(stringResource(R.string.close))
-                }
-            }
-        }
-    }
-}
-
-// Without drag handle
 OudsModalBottomSheet(
-    onDismissRequest = { /* dismiss */ },
-    dragHandle = false
+    onDismissRequest = { },
+    sheetState = rememberStandardBottomSheetState()
 ) {
-    // Content
-}
-
-// With gestures disabled
-OudsModalBottomSheet(
-    onDismissRequest = { /* dismiss */ },
-    sheetGesturesEnabled = false
-) {
-    // Content
+    Column(modifier = Modifier.padding(vertical = OudsTheme.spaces.fixed.medium, horizontal = OudsTheme.grids.margin)) {
+        Text(text = "Modal bottom sheet content.")
+    }
 }
 ```

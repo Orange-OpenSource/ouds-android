@@ -29,6 +29,7 @@ class MainViewModel @Inject constructor(private val dataStoreService: DataStoreS
         private const val USER_THEME_SETTINGS_ROUNDED_CORNER_BUTTONS_KEY = "userThemeSettingsRoundedCornerButtons"
         private const val USER_THEME_SETTINGS_ROUNDED_CORNER_CARDS_KEY = "userThemeSettingsRoundedCornerCards"
         private const val USER_THEME_SETTINGS_ROUNDED_CORNER_CARD_ITEMS_KEY = "userThemeSettingsRoundedCornerCardItems"
+        private const val USER_THEME_SETTINGS_ROUNDED_CORNER_CHAT_INPUTS_KEY = "userThemeSettingsRoundedCornerChatInputs"
         private const val USER_THEME_SETTINGS_ROUNDED_CORNER_PROGRESS_INDICATORS_KEY = "userThemeSettingsRoundedCornerProgressIndicators"
         private const val USER_THEME_SETTINGS_ROUNDED_CORNER_TEXT_INPUTS_KEY = "userThemeSettingsRoundedCornerTextInputs"
     }
@@ -46,6 +47,7 @@ class MainViewModel @Inject constructor(private val dataStoreService: DataStoreS
         dataStoreService.putBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_BUTTONS_KEY, themeSettings.roundedCornerButtons)
         dataStoreService.putBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_CARDS_KEY, themeSettings.roundedCornerCards)
         dataStoreService.putBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_CARD_ITEMS_KEY, themeSettings.roundedCornerCardItems)
+        dataStoreService.putBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_CHAT_INPUTS_KEY, themeSettings.roundedCornerChatInputs)
         dataStoreService.putBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_PROGRESS_INDICATORS_KEY, themeSettings.roundedCornerProgressIndicators)
         dataStoreService.putBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_TEXT_INPUTS_KEY, themeSettings.roundedCornerTextInputs)
     }
@@ -56,6 +58,7 @@ class MainViewModel @Inject constructor(private val dataStoreService: DataStoreS
             roundedCornerButtons = dataStoreService.getBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_BUTTONS_KEY),
             roundedCornerCards = dataStoreService.getBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_CARDS_KEY),
             roundedCornerCardItems = dataStoreService.getBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_CARD_ITEMS_KEY),
+            roundedCornerChatInputs = dataStoreService.getBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_CHAT_INPUTS_KEY),
             roundedCornerProgressIndicators = dataStoreService.getBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_PROGRESS_INDICATORS_KEY),
             roundedCornerTextInputs = dataStoreService.getBoolean(USER_THEME_SETTINGS_ROUNDED_CORNER_TEXT_INPUTS_KEY)
         )

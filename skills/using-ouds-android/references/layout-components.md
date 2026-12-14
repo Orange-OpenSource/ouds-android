@@ -1,7 +1,7 @@
 # OUDS Android — Layout Components
 
 All components are in the `com.orange.ouds.core.component` package.  
-All user-visible strings must use `stringResource(R.string.*)` — never hardcode.
+Use `stringResource(R.string.*)` for user-visible strings in applications. Official samples below retain their original demonstration strings.
 
 > **Naming Convention:** All OUDS components follow the `Ouds*` prefix naming pattern (e.g., `OudsButton`, `OudsTag`, `OudsTextInput`).
 
@@ -11,7 +11,8 @@ All user-visible strings must use `stringResource(R.string.*)` — never hardcod
 - [OudsElevatedCard](#elevatedcard) — Elevated variant of card
 - [OudsOutlinedCard](#outlinedcard) — Outlined variant of card
 - [OudsColoredBox](#coloredbox) — Colored surface container
-- [OudsDivider](#divider) — Horizontal and vertical dividers
+- [OudsHorizontalDivider](#divider) — Horizontal divider
+- [OudsVerticalDivider](#divider) — Vertical divider
 - [OudsSkeleton](#skeleton) — Loading placeholder indicator
 
 ---
@@ -218,50 +219,60 @@ OudsCard(
 
 Creates a colored surface where child OUDS components automatically switch to their monochrome variant.
 
-**Colors:** 24 values organized by category:
+**Colors:** 26 values organized by category:
 - **Background** (5): `BackgroundInverseHigh`, `BackgroundInverseLow`, `BackgroundPrimary`, `BackgroundSecondary`, `BackgroundTertiary`
 - **Brand** (3): `BrandPrimary`, `BrandSecondary`, `BrandTertiary`
 - **Overlay** (3): `OverlayDropdown`, `OverlayModal`, `OverlayTooltip`
-- **Status** (8): `StatusAccentEmphasized`, `StatusAccentMuted`, `StatusInfoEmphasized`, `StatusInfoMuted`, `StatusNegativeEmphasized`, `StatusNegativeMuted`, `StatusPositiveEmphasized`, `StatusPositiveMuted`, `StatusWarningEmphasized`, `StatusWarningMuted`
+- **Status** (10): `StatusAccentEmphasized`, `StatusAccentMuted`, `StatusInfoEmphasized`, `StatusInfoMuted`, `StatusNegativeEmphasized`, `StatusNegativeMuted`, `StatusPositiveEmphasized`, `StatusPositiveMuted`, `StatusWarningEmphasized`, `StatusWarningMuted`
 - **Surface** (5): `SurfaceInverseHigh`, `SurfaceInverseLow`, `SurfacePrimary`, `SurfaceSecondary`, `SurfaceTertiary`
 
 > **Note:** Not all colors are supported by all themes. Check `color.isSupported` before using a color in production code.
 
+Sample: [`OudsColoredBoxSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsColoredBoxSamples.kt).
+
 ```kotlin
-// Basic usage
 OudsColoredBox(color = OudsColoredBoxColor.StatusInfoEmphasized) {
-    // Child OUDS components adopt monochrome colors automatically
-    OudsButton(label = stringResource(R.string.action), onClick = { })
-    Text(
-        text = stringResource(R.string.description),
-        color = OudsTheme.colorScheme.content.default
-    )
+    // From this point the theme is automatically adjusted to maximize the contrast with OudsColoredBoxColor.StatusInfoEmphasized
+    Text("Text")
 }
-
-// Check if color is supported by current theme
-val color = OudsColoredBoxColor.BrandPrimary
-if (color.isSupported) {
-    OudsColoredBox(color = color) {
-        // Content
-    }
-}
-
-// Different color categories
-OudsColoredBox(color = OudsColoredBoxColor.BrandPrimary) { /* Brand colors */ }
-OudsColoredBox(color = OudsColoredBoxColor.StatusPositiveEmphasized) { /* Status colors */ }
-OudsColoredBox(color = OudsColoredBoxColor.SurfacePrimary) { /* Surface colors */ }
 ```
 
 ---
 
 ## Divider
 
-```kotlin
-// Horizontal
-OudsHorizontalDivider(modifier = Modifier.fillMaxWidth())
+Sample: [`OudsHorizontalDividerSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsDividerSamples.kt).
 
-// Vertical
-OudsVerticalDivider(modifier = Modifier.height(50.dp))
+```kotlin
+Column(modifier = Modifier.padding(OudsTheme.spaces.fixed.small)) {
+    Text(
+        text = "Up",
+        color = OudsTheme.colorScheme.content.default
+    )
+    OudsHorizontalDivider(modifier = Modifier.fillMaxWidth())
+    Text(
+        text = "Down",
+        color = OudsTheme.colorScheme.content.default
+    )
+}
+```
+
+Sample: [`OudsVerticalDividerSample`](../../../core/src/main/java/com/orange/ouds/core/component/samples/OudsDividerSamples.kt).
+
+```kotlin
+Row(modifier = Modifier.padding(OudsTheme.spaces.fixed.small)) {
+    Text(
+        modifier = Modifier.weight(1f),
+        text = "Start",
+        color = OudsTheme.colorScheme.content.default
+    )
+    OudsVerticalDivider(modifier = Modifier.height(50.dp))
+    Text(
+        modifier = Modifier.weight(1f),
+        text = "End",
+        color = OudsTheme.colorScheme.content.default
+    )
+}
 ```
 
 ---

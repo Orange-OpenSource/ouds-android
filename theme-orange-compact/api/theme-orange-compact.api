@@ -39,6 +39,8 @@ public class com/orange/ouds/theme/orangecompact/OrangeCompactTheme : com/orange
 	public synthetic fun <init> (Lcom/orange/ouds/theme/orange/OrangeFontFamily;ZZZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun <init> (Lcom/orange/ouds/theme/orange/OrangeFontFamily;ZZZZZZ)V
 	public synthetic fun <init> (Lcom/orange/ouds/theme/orange/OrangeFontFamily;ZZZZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lcom/orange/ouds/theme/orange/OrangeFontFamily;ZZZZZZZ)V
+	public synthetic fun <init> (Lcom/orange/ouds/theme/orange/OrangeFontFamily;ZZZZZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun getBorderTokens ()Lcom/orange/ouds/theme/tokens/semantic/OudsBorderSemanticTokens;
 	public fun getColorTokens ()Lcom/orange/ouds/theme/tokens/semantic/OudsColorSemanticTokens;
 	public fun getComponentsTokens ()Lcom/orange/ouds/theme/tokens/components/OudsComponentsTokens;
@@ -53,6 +55,7 @@ public class com/orange/ouds/theme/orangecompact/OrangeCompactTheme : com/orange
 	public fun getMaterialColorTokens ()Lcom/orange/ouds/theme/tokens/material/OudsMaterialColorTokens;
 	public fun getName ()Ljava/lang/String;
 	public fun getOpacityTokens ()Lcom/orange/ouds/theme/tokens/semantic/OudsOpacitySemanticTokens;
+	public final fun getRoundedCornerChatInputs ()Z
 	public fun getSettings ()Lcom/orange/ouds/theme/OudsThemeSettings;
 	public fun getSizeTokens ()Lcom/orange/ouds/theme/tokens/semantic/OudsSizeSemanticTokens;
 	public fun getSpaceTokens ()Lcom/orange/ouds/theme/tokens/semantic/OudsSpaceSemanticTokens;

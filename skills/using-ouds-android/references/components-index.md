@@ -1,7 +1,7 @@
 # OUDS Android — Components Reference Index
 
 All components are in the `com.orange.ouds.core.component` package.  
-All user-visible strings must use `stringResource(R.string.*)` — never hardcode.
+Use `stringResource(R.string.*)` for user-visible strings in applications. Reference examples copied from official samples retain their demonstration strings.
 
 > **Naming Convention:** All OUDS components follow the `Ouds*` prefix naming pattern (e.g., `OudsButton`, `OudsTag`, `OudsTextInput`).
 
@@ -13,6 +13,9 @@ All user-visible strings must use `stringResource(R.string.*)` — never hardcod
 
 - [OudsButton](action-components.md#button) — Default and small buttons
 - [OudsFloatingActionButton](action-components.md#floatingactionbutton) — Floating action button (FAB)
+- [OudsSmallFloatingActionButton](action-components.md#floatingactionbutton) — Small FAB
+- [OudsLargeFloatingActionButton](action-components.md#floatingactionbutton) — Large FAB
+- [OudsExtendedFloatingActionButton](action-components.md#floatingactionbutton) — FAB with a text label
 - [OudsNavigationButton](action-components.md#navigationbutton) — Navigation button with chevron
 - [OudsSmallButton](action-components.md#smallbutton) — Small size button variant
 
@@ -28,6 +31,8 @@ All user-visible strings must use `stringResource(R.string.*)` — never hardcod
 
 - [OudsCheckbox](control-components.md#checkbox) — Standalone checkbox
 - [OudsCheckboxItem](control-components.md#checkboxitem) — Checkbox with label and description
+- [OudsTriStateCheckbox](control-components.md#checkbox) — Standalone tri-state checkbox
+- [OudsTriStateCheckboxItem](control-components.md#checkboxitem) — Tri-state checkbox with label and description
 - [OudsFilterChip](control-components.md#filterchip) — Selectable filter chip
 - [OudsRadioButton](control-components.md#radiobutton) — Standalone radio button
 - [OudsRadioButtonItem](control-components.md#radiobuttonitem) — Radio button with label and description
@@ -68,6 +73,8 @@ All user-visible strings must use `stringResource(R.string.*)` — never hardcod
 
 [→ See full documentation](input-components.md)
 
+- [OudsAssistantChatInput](input-components.md#assistantchatinput) — Message composer for AI assistants
+- [OudsChatInput](input-components.md#chatinput) — Message composer with a send action
 - [OudsInputTag](input-components.md#inputtag) — Input tag with removal action
 - [OudsPasswordInput](input-components.md#passwordinput) — Password field with visibility toggle
 - [OudsPinCodeInput](input-components.md#pincodeinput) — PIN code input (4, 6 or 8 digits)
@@ -82,8 +89,10 @@ All user-visible strings must use `stringResource(R.string.*)` — never hardcod
 - [OudsElevatedCard](layout-components.md#elevatedcard) — Elevated variant of card
 - [OudsOutlinedCard](layout-components.md#outlinedcard) — Outlined variant of card
 - [OudsColoredBox](layout-components.md#coloredbox) — Colored surface container
-- [OudsDivider](layout-components.md#divider) — Horizontal and vertical dividers
+- [OudsHorizontalDivider](layout-components.md#divider) — Horizontal divider
+- [OudsVerticalDivider](layout-components.md#divider) — Vertical divider
 - [OudsSkeleton](layout-components.md#skeleton) — Loading placeholder indicator
+- [OudsSkeletonProvider](layout-components.md#skeleton) — Shared skeleton state for child components
 
 ### Navigation Components
 
@@ -96,3 +105,6 @@ All user-visible strings must use `stringResource(R.string.*)` — never hardcod
 - [OudsSmallCardItem](navigation-components.md#smallcarditem) — Compact card item variant
 - [OudsSmallListItem](navigation-components.md#smalllistitem) — Compact list item variant
 - [OudsTopAppBar](navigation-components.md#topappbar) — Top app bar with variants
+- [OudsCenterAlignedTopAppBar](navigation-components.md#topappbar) — Center-aligned top app bar
+- [OudsMediumTopAppBar](navigation-components.md#topappbar) — Medium collapsing top app bar
+- [OudsLargeTopAppBar](navigation-components.md#topappbar) — Large collapsing top app bar

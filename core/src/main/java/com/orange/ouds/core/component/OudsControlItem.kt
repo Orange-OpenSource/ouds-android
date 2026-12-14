@@ -423,10 +423,8 @@ internal open class OudsControlItemHighContrastModePreviewParameterProvider<T>(
 ) : BasicPreviewParameterProvider<OudsControlItemHighContrastModePreviewParameter<T>>(*getHighContrastModePreviewParameterValues(values).toTypedArray())
 
 private fun <T> getHighContrastModePreviewParameterValues(values: List<T>): List<OudsControlItemHighContrastModePreviewParameter<T>> {
-    return buildList {
-        List(2) { index ->
-            add(OudsControlItemHighContrastModePreviewParameter(value = values[index]))
-        }
+    return List(2) { index ->
+        OudsControlItemHighContrastModePreviewParameter(value = values[index])
     }
 }
 

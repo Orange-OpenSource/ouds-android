@@ -5,6 +5,24 @@ All notable changes done in OUDS Android library will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0](https://github.com/Orange-OpenSource/ouds-android/compare/3.0.0...3.1.0) (2026-12-14)
+
+### Features
+
+- create OudsAssistantChatInput component ([#1727](https://github.com/Orange-OpenSource/ouds-android/issues/1727))
+- create OudsChatInput component ([#1745](https://github.com/Orange-OpenSource/ouds-android/issues/1745))
+
+### Bug Fixes
+
+- **deps** update haze to v2.2.0 ([#1785](https://github.com/Orange-OpenSource/ouds-android/issues/1785))
+- **deps** update dependency se.bjurr.gitchangelog:git-changelog-lib to v5.0.3 ([#1784](https://github.com/Orange-OpenSource/ouds-android/issues/1784))
+- **deps** update hilt to v2.61 ([#1786](https://github.com/Orange-OpenSource/ouds-android/issues/1786))
+- **deps** update dependency org.mockito:mockito-android to v5.25.0 ([#1773](https://github.com/Orange-OpenSource/ouds-android/issues/1773))
+- **deps** update gradle to v9.5.3 ([#1772](https://github.com/Orange-OpenSource/ouds-android/issues/1772))
+- **deps** update dependency com.android.tools:sdk-common to v32.5.3 ([#1770](https://github.com/Orange-OpenSource/ouds-android/issues/1770))
+- **deps** update dependency se.bjurr.gitchangelog:git-changelog-lib to v5.0.2 ([#1771](https://github.com/Orange-OpenSource/ouds-android/issues/1771))
+- **deps** update grpc-java monorepo to v1.86.0 ([#1766](https://github.com/Orange-OpenSource/ouds-android/issues/1766))
+
 ## [3.0.0](https://github.com/Orange-OpenSource/ouds-android/compare/2.3.0...3.0.0) (2026-11-30)
 
 ### Breaking changes
@@ -76,7 +94,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **pin-code-input** update API to allow to display full value instead of bullets ([#1597](https://github.com/Orange-OpenSource/ouds-android/issues/1597))
 - **button** **navigation-button** update button and navigation button components to version 3.4.0 ([#1582](https://github.com/Orange-OpenSource/ouds-android/issues/1582))
 - **alert-message** update alert message component to version 1.2.0 ([#1584](https://github.com/Orange-OpenSource/ouds-android/issues/1584))
-- **linear-progress-indicator** **circular-progress-indicator** update circular progress indicator to 1.2.0 and linear progress indicator to 1.1.0  ([#1543](https://github.com/Orange-OpenSource/ouds-android/issues/1543))
+- **linear-progress-indicator** **circular-progress-indicator** update circular progress indicator to 1.2.0 and linear progress indicator to 1.1.0 ([#1543](https://github.com/Orange-OpenSource/ouds-android/issues/1543))
 
 ### Bug Fixes
 
@@ -247,7 +265,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - create component - text area ([#1178](https://github.com/Orange-OpenSource/ouds-android/issues/1178))
 - create component - bottom sheet ([#1150](https://github.com/Orange-OpenSource/ouds-android/issues/1150))
 - **top-app-bar** top app bar avatar should be a component with its own states ([#981](https://github.com/Orange-OpenSource/ouds-android/issues/981))
-- create component -  pin code input ([#1162](https://github.com/Orange-OpenSource/ouds-android/issues/1162))
+- create component - pin code input ([#1162](https://github.com/Orange-OpenSource/ouds-android/issues/1162))
 - **navigation-bar** update indicator animation ([#1188](https://github.com/Orange-OpenSource/ouds-android/issues/1188))
 
 ### Bug Fixes
@@ -362,7 +380,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **checkbox-item** **radio-button-item** **switch-item** **text-input** add a constrained max width parameter to these components ([#985](https://github.com/Orange-OpenSource/ouds-android/issues/985))
 - create component - top app bar ([#954](https://github.com/Orange-OpenSource/ouds-android/issues/954))
 - update OUDS icons to 1.4 and change the structure to access to icons drawable resources ([#974](https://github.com/Orange-OpenSource/ouds-android/issues/974))
-- **checkbox-item** **radio-button-item** **switch-item** Update edge-to-edge padding management on control items  ([#939](https://github.com/Orange-OpenSource/ouds-android/issues/939))
+- **checkbox-item** **radio-button-item** **switch-item** Update edge-to-edge padding management on control items ([#939](https://github.com/Orange-OpenSource/ouds-android/issues/939))
 - **checkbox-item** **radio-button-item** **switch-item** update to switch 1.5, checkbox v2.4 and radio button 1.4 ([#922](https://github.com/Orange-OpenSource/ouds-android/issues/922))
 - **checkbox-item** **radio-button-item** **switch-item** update design of OudsCheckboxItem to 2.3, OudsRadioButtonItem to 1.3 and OudsSwitchItem to 1.4 ([#896](https://github.com/Orange-OpenSource/ouds-android/issues/896))
 - create component - navigation bar ([#631](https://github.com/Orange-OpenSource/ouds-android/issues/631))
@@ -452,7 +470,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **button** change apis by replacing the style parameter by a loading parameter ([#696](https://github.com/Orange-OpenSource/ouds-android/issues/696))
 - upgrade button component to v3.0 with tokens 1.5.0 ([#685](https://github.com/Orange-OpenSource/ouds-android/issues/685))
 - create component - tag ([#654](https://github.com/Orange-OpenSource/ouds-android/issues/654))
-- each theme can provide their own components drawable resources  ([#641](https://github.com/Orange-OpenSource/ouds-android/issues/641))
+- each theme can provide their own components drawable resources ([#641](https://github.com/Orange-OpenSource/ouds-android/issues/641))
 - use color mode for colored background behavior ([#377](https://github.com/Orange-OpenSource/ouds-android/issues/377))
 - create component - chips ([#585](https://github.com/Orange-OpenSource/ouds-android/issues/585))
 - create component - badge ([#601](https://github.com/Orange-OpenSource/ouds-android/issues/601))

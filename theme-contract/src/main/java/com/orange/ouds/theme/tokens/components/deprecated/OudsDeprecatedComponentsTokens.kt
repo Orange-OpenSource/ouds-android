@@ -22,9 +22,12 @@ interface OudsDeprecatedComponentsTokens {
     companion object {
 
         val Default = object : OudsDeprecatedComponentsTokens {
+            override val bar: OudsDeprecatedBarTokens = OudsDeprecatedBarTokens.Default
             override val icon: OudsDeprecatedIconsTokens = OudsDeprecatedIconsTokens.Default
         }
     }
+
+    val bar: OudsDeprecatedBarTokens
 
     val icon: OudsDeprecatedIconsTokens
 }

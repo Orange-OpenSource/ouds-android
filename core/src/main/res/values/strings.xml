@@ -26,6 +26,8 @@
         <item quantity="other">%1$d subitems</item>
     </plurals>
 
+    <string name="core_chatInput_send_a11y">Send</string>
+    
     <string name="core_inputTag_remove_a11y">Remove</string>
 
     <string name="core_navigationButton_next_a11y">Next</string>

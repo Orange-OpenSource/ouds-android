@@ -1,6 +1,6 @@
 ---
 name: using-ouds-android
-description: Use this skill when the user needs to write code using OUDS Android components, set up the library, configure themes, access design tokens, or fix OUDS issues in Kotlin/Compose. Includes adding dependencies, wrapping UI with OudsTheme, creating Ouds* components (OudsButton, OudsTextInput, OudsNavigationBar, OudsTag, OudsCheckbox, OudsBodyText, OudsHeadingText, etc.), accessing tokens via OudsTheme.colorScheme/spaces/typography/borders, configuring fonts, handling tinted/untinted icons, using OudsColoredBox, showing errors with OudsError, switching themes, styling with component tokens, or migrating from Material 3 to OUDS. Trigger when user asks to 'create', 'show me how', 'write a composable', 'set up', 'access', 'fix', 'debug', 'implement', 'migrate', 'add', 'use', 'build', or 'style' anything related to OUDS components or tokens, even without mentioning 'OUDS framework' or 'design system'. Also trigger for examples, code samples, or UI questions in OUDS Android apps.
+description: Use this skill when the user needs to write code using OUDS Android components, set up the library, configure themes, access design tokens, or fix OUDS issues in Kotlin/Compose. Includes adding dependencies, wrapping UI with OudsTheme, creating Ouds* components (OudsButton, OudsTextInput, OudsChatInput, OudsAssistantChatInput, OudsNavigationBar, OudsTag, OudsCheckbox, OudsBodyText, OudsHeadingText, etc.), accessing tokens via OudsTheme.colorScheme/spaces/typography/borders, configuring fonts, handling tinted/untinted icons, using OudsColoredBox, showing errors with OudsError, switching themes, styling with component tokens, or migrating from Material 3 to OUDS. Trigger when user asks to 'create', 'show me how', 'write a composable', 'set up', 'access', 'fix', 'debug', 'implement', 'migrate', 'add', 'use', 'build', or 'style' anything related to OUDS components or tokens, even without mentioning 'OUDS framework' or 'design system'. Also trigger for examples, code samples, or UI questions in OUDS Android apps.
 license: MIT
 ---
 
@@ -24,7 +24,7 @@ dependencies {
 }
 ```
 
-Latest version available on Maven Central under group `com.orange.ouds.android`.
+Use the same version for all OUDS artifacts under group `com.orange.ouds.android`. Check Maven Central for publication availability.
 
 ---
 
@@ -58,13 +58,13 @@ fun App() {
 
 ### Available themes
 
-| Theme class          | Brand          | Notes                                                  |
-|----------------------|----------------|--------------------------------------------------------|
-| `OrangeTheme`        | Orange         | Requires Helvetica Neue font (bundled or downloadable) |
-| `OrangeCompactTheme` | Orange Compact | Compact size variant of Orange                         |
-| `SoshTheme`          | Sosh           | —                                                      |
+| Theme class          | Brand          | Notes                                                     |
+|----------------------|----------------|-----------------------------------------------------------|
+| `OrangeTheme`        | Orange         | Requires Helvetica Neue font (bundled or downloadable)    |
+| `OrangeCompactTheme` | Orange Compact | Compact size variant of Orange                            |
+| `SoshTheme`          | Sosh           | —                                                         |
 | `WhiteLabelTheme`    | White Label    | Customizable theme for white-labeling (extends Wireframe) |
-| `WireframeTheme`     | Wireframe      | For development and prototyping only                   |
+| `WireframeTheme`     | Wireframe      | For development and prototyping only                      |
 
 ### OrangeTheme — font options
 
@@ -104,13 +104,20 @@ OrangeTheme(
     roundedCornerTextInputs = true,
     roundedCornerAlertMessages = true,
     roundedCornerProgressIndicators = true,
+    roundedCornerCardItems = true,
+    roundedCornerCards = true,
+    roundedCornerChatInputs = false,
     orangeFontFamily = ...,
 )
 ```
 
+`roundedCornerChatInputs` (3.1.0+) controls both `OudsChatInput` and `OudsAssistantChatInput`.
+It defaults to `true` in `OrangeTheme` and `OrangeCompactTheme`; custom themes expose it through `OudsThemeSettings`.
+
 ### WhiteLabelTheme — customization options
 
-The White Label theme extends `WireframeTheme` to provide a customizable foundation for white-labeling applications. Unlike Wireframe, it uses the default font family by default.
+The White Label theme extends `WireframeTheme` to provide a customizable foundation for white-labeling applications. Unlike Wireframe, it uses the default font
+family by default.
 
 ```kotlin
 // Default usage (Wireframe appearance with default font)
@@ -221,8 +228,8 @@ OudsColoredBox(color = OudsColoredBoxColor.StatusInfoEmphasized) {
 
 ### Tinted vs. untinted icons
 
-By default, icons passed to OUDS components are **tinted** (color driven by tokens). Pass `tinted = false` to preserve the painter's own colors (
-brand/multi-color icons):
+By default, icons passed to OUDS components are **tinted** (color driven by tokens). Pass `tinted = false` to preserve the painter's own colors
+(brand/multi-color icons):
 
 ```kotlin
 // Tinted icon (default)
@@ -236,7 +243,7 @@ The same `tinted` flag is available on `OudsControlItemIcon`, `OudsLinkIcon`, `O
 
 ### Error and helper text
 
-Input components accept both plain strings and rich `AnnotatedString` for error and helper text:
+Input components support plain strings and rich text via `OudsAnnotatedErrorMessage` and `OudsAnnotatedHelperText` builders:
 
 ```kotlin
 // Plain error
@@ -264,7 +271,8 @@ helperText = buildOudsAnnotatedHelperText {
 
 ### Hardcoded strings — forbidden
 
-Never use hardcoded strings in OUDS components or any composable:
+Use string resources for user-visible text in application code. Reference guides preserve hardcoded demonstration strings when copying official component
+samples.
 
 ```kotlin
 // Wrong
@@ -293,11 +301,24 @@ OudsButton(
 OudsSkeletonProvider(skeleton = OudsSkeleton(rememberOudsSkeletonState())) {
     OudsButton(label = "Click me", onClick = {})
     OudsTag(label = "Tag")
-    OudsTextInput(state = rememberTextFieldState(), label = "Name")
+    OudsTextInput(textFieldState = rememberTextFieldState(), label = "Name")
 }
 ```
 
-Components supporting `skeleton` parameter include: `OudsButton`, `OudsSmallButton`, `OudsCard`, `OudsCardItem`, `OudsSmallCardItem`, `OudsCheckbox`, `OudsCheckboxItem`, `OudsRadioButton`, `OudsRadioButtonItem`, `OudsSwitch`, `OudsSwitchItem`, `OudsFilterChip`, `OudsSuggestionChip`, `OudsLink`, `OudsTag`, `OudsInputTag`, `OudsTextInput`, `OudsTextArea`, `OudsPasswordInput`, `OudsAlertMessage`, `OudsInlineAlert`, and more.
+Components supporting `skeleton` parameter include: `OudsButton`, `OudsSmallButton`, `OudsCard`, `OudsCardItem`, `OudsSmallCardItem`, `OudsCheckbox`,
+`OudsCheckboxItem`, `OudsRadioButton`, `OudsRadioButtonItem`, `OudsSwitch`, `OudsSwitchItem`, `OudsFilterChip`, `OudsSuggestionChip`, `OudsLink`, `OudsTag`,
+`OudsInputTag`, `OudsTextInput`, `OudsTextArea`, `OudsPasswordInput`, `OudsChatInput`, `OudsAssistantChatInput`, `OudsAlertMessage`, `OudsInlineAlert`, and
+more.
+
+### Chat inputs
+
+Use `OudsChatInput` for messaging and `OudsAssistantChatInput` for AI conversations. Both support state-based and value-based APIs, bottom actions, loading,
+errors, and skeletons. See [input components](references/input-components.md#chatinput) for official samples and options.
+
+### Accessible card content
+
+When providing a custom reading order for card text with `clearAndSetSemantics`, apply it only to the non-interactive content group.
+Keep buttons and other independent actions outside that group so their accessibility actions are not cleared.
 
 ---
 
@@ -500,10 +521,13 @@ Component documentation is organized by category. When the user asks about speci
     - OudsBadge, OudsCircularProgressIndicator, OudsLinearProgressIndicator, OudsTag
 
 - **Input components** (text fields): [`references/input-components.md`](references/input-components.md)
-    - OudsInputTag, OudsPasswordInput, OudsPinCodeInput, OudsTextArea, OudsTextInput
+    - OudsAssistantChatInput, OudsChatInput, OudsInputTag, OudsPasswordInput, OudsPinCodeInput, OudsTextArea, OudsTextInput
+
+- **Foundation components** (typography): [`references/foundation-components.md`](references/foundation-components.md)
+    - OudsBodyText, OudsCodeText, OudsDisplayText, OudsHeadingText, OudsLabelText
 
 - **Layout components** (containers, dividers): [`references/layout-components.md`](references/layout-components.md)
-    - OudsColoredBox, OudsDivider
+    - OudsCard, OudsElevatedCard, OudsOutlinedCard, OudsColoredBox, OudsHorizontalDivider, OudsVerticalDivider, OudsSkeleton, OudsSkeletonProvider
 
 - **Navigation components** (links, bars, cards, lists): [`references/navigation-components.md`](references/navigation-components.md)
     - OudsCardItem, OudsLink, OudsListItem, OudsNavigationBar, OudsSmallCardItem, OudsSmallListItem, OudsTopAppBar
