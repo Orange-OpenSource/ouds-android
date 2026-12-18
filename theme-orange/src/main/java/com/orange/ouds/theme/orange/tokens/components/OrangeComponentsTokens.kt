@@ -27,6 +27,7 @@ import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
 import com.orange.ouds.theme.tokens.components.OudsDividerTokens
 import com.orange.ouds.theme.tokens.components.OudsIconTokens
 import com.orange.ouds.theme.tokens.components.OudsInputTagTokens
+import com.orange.ouds.theme.tokens.components.OudsLineTabsTokens
 import com.orange.ouds.theme.tokens.components.OudsLinkMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsLinkTokens
 import com.orange.ouds.theme.tokens.components.OudsListItemTokens
@@ -36,6 +37,7 @@ import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorTokens
 import com.orange.ouds.theme.tokens.components.OudsRadioButtonTokens
 import com.orange.ouds.theme.tokens.components.OudsSkeletonTokens
 import com.orange.ouds.theme.tokens.components.OudsSwitchTokens
+import com.orange.ouds.theme.tokens.components.OudsTabsTokens
 import com.orange.ouds.theme.tokens.components.OudsTagTokens
 import com.orange.ouds.theme.tokens.components.OudsTextAreaTokens
 import com.orange.ouds.theme.tokens.components.OudsTextInputTokens
@@ -56,6 +58,7 @@ internal class OrangeComponentsTokens(
     override val divider: OudsDividerTokens = OrangeDividerTokens(),
     override val icon: OudsIconTokens = OrangeIconTokens(),
     override val inputTag: OudsInputTagTokens = OrangeInputTagTokens(),
+    override val lineTabs: OudsLineTabsTokens = OrangeLineTabsTokens(),
     override val link: OudsLinkTokens = OrangeLinkTokens(),
     override val linkMonochrome: OudsLinkMonoTokens = OrangeLinkMonoTokens(),
     override val listItem: OudsListItemTokens = OrangeListItemTokens(),
@@ -65,6 +68,7 @@ internal class OrangeComponentsTokens(
     override val radioButton: OudsRadioButtonTokens = OrangeRadioButtonTokens(),
     override val skeleton: OudsSkeletonTokens = OrangeSkeletonTokens(),
     override val switch: OudsSwitchTokens = OrangeSwitchTokens(),
+    override val tabs: OudsTabsTokens = OrangeTabsTokens(),
     override val tag: OudsTagTokens = OrangeTagTokens(),
     override val textArea: OudsTextAreaTokens = OrangeTextAreaTokens(),
     override val textInput: OudsTextInputTokens = OrangeTextInputTokens(),

@@ -34,6 +34,7 @@ import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
 import com.orange.ouds.theme.tokens.components.OudsDividerTokens
 import com.orange.ouds.theme.tokens.components.OudsIconTokens
 import com.orange.ouds.theme.tokens.components.OudsInputTagTokens
+import com.orange.ouds.theme.tokens.components.OudsLineTabsTokens
 import com.orange.ouds.theme.tokens.components.OudsLinkMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsLinkTokens
 import com.orange.ouds.theme.tokens.components.OudsListItemTokens
@@ -43,6 +44,7 @@ import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorTokens
 import com.orange.ouds.theme.tokens.components.OudsRadioButtonTokens
 import com.orange.ouds.theme.tokens.components.OudsSkeletonTokens
 import com.orange.ouds.theme.tokens.components.OudsSwitchTokens
+import com.orange.ouds.theme.tokens.components.OudsTabsTokens
 import com.orange.ouds.theme.tokens.components.OudsTagTokens
 import com.orange.ouds.theme.tokens.components.OudsTextAreaTokens
 import com.orange.ouds.theme.tokens.components.OudsTextInputTokens
@@ -69,6 +71,7 @@ class OudsComponents internal constructor(
     val divider: Divider,
     val icon: Icon,
     val inputTag: InputTag,
+    val lineTabs: LineTabs,
     val link: Link,
     val linkMonochrome: LinkMonochrome,
     val listItem: ListItem,
@@ -78,6 +81,7 @@ class OudsComponents internal constructor(
     val radioButton: RadioButton,
     val skeleton: Skeleton,
     val switch: Switch,
+    val tabs: Tabs,
     val tag: Tag,
     val textArea: TextArea,
     val textInput: TextInput,
@@ -1277,6 +1281,122 @@ class OudsComponents internal constructor(
         }
     }
 
+    class LineTabs internal constructor(
+        val border: Border,
+        val color: Color,
+        val opacity: Opacity,
+        val size: Size,
+        val space: Space
+    ) {
+
+        class Border internal constructor(
+            val radius: Radius
+        ) {
+
+            class Radius internal constructor(
+                val topTab: Dp,
+                val bottomTab: Dp,
+                val topCurrentIndicator: Dp,
+                val bottomCurrentIndicator: Dp
+            )
+        }
+
+        class Color internal constructor(
+            val background: Background,
+            val content: Content
+        ) {
+
+            class Background internal constructor(
+                val selected: Selected,
+                val unselected: Unselected
+            ) {
+
+                class Selected internal constructor(
+                    val disabled: androidx.compose.ui.graphics.Color,
+                    val enabled: androidx.compose.ui.graphics.Color,
+                    val focus: androidx.compose.ui.graphics.Color,
+                    val hover: androidx.compose.ui.graphics.Color,
+                    val pressed: androidx.compose.ui.graphics.Color,
+                )
+
+                class Unselected internal constructor(
+                    val focus: androidx.compose.ui.graphics.Color,
+                    val hover: androidx.compose.ui.graphics.Color,
+                    val pressed: androidx.compose.ui.graphics.Color
+                )
+            }
+
+            class Content internal constructor(
+                val selected: Selected,
+                val unselected: Unselected
+            ) {
+
+                class Selected internal constructor(
+                    val enabled: androidx.compose.ui.graphics.Color,
+                    val enabledDescription: androidx.compose.ui.graphics.Color,
+                    val focus: androidx.compose.ui.graphics.Color,
+                    val hover: androidx.compose.ui.graphics.Color,
+                    val pressed: androidx.compose.ui.graphics.Color,
+                )
+
+                class Unselected internal constructor(
+                    val enabled: androidx.compose.ui.graphics.Color,
+                    val enabledDescription: androidx.compose.ui.graphics.Color,
+                    val focus: androidx.compose.ui.graphics.Color,
+                    val hover: androidx.compose.ui.graphics.Color,
+                    val pressed: androidx.compose.ui.graphics.Color
+                )
+            }
+        }
+
+        class Opacity internal constructor(
+            val currentIndicatorUnselected: Float
+        )
+
+        class Space internal constructor(
+            val paddingBlock: PaddingBlock,
+            val paddingInline: PaddingInline,
+            val columnGap: ColumnGap,
+            val rowGap: RowGap
+        ) {
+
+            class PaddingBlock internal constructor(
+                val tab: Dp,
+                val topStickyContainer: Dp
+            )
+
+            class PaddingInline internal constructor(
+                val tabHorizontalMobile: Dp,
+                val tabHorizontalTablet: Dp,
+                val tabHorizontalIconStartMobile: Dp,
+                val tabHorizontalIconStartTablet: Dp,
+                val tabHorizontalIndicatorEndMobile: Dp,
+                val tabHorizontalIndicatorEndTablet: Dp,
+                val tabVerticalMobile: Dp,
+                val tabVerticalTablet: Dp
+            )
+
+            class ColumnGap internal constructor(
+                val tabsContainerJustified: Dp,
+                val tabsContainerLeftAlignedMobile: Dp,
+                val tabsContainerLeftAlignedTablet: Dp
+            )
+
+            class RowGap internal constructor(
+                val currentIndicator: Dp
+            )
+        }
+
+        class Size internal constructor(
+            val height: Height
+        ) {
+
+            class Height internal constructor(
+                val currentIndicator: Dp
+            )
+        }
+    }
+
     class Link internal constructor(
         val color: Color,
         val size: Size,
@@ -1696,6 +1816,45 @@ class OudsComponents internal constructor(
         }
     }
 
+    class Tabs internal constructor(
+        val border: Border,
+        val space: Space
+    ) {
+
+        class Border internal constructor(
+            val radius: Radius
+        ) {
+
+            class Radius internal constructor(
+                val media: Dp,
+                val mediaRounded: Dp
+            )
+        }
+
+        class Space internal constructor(
+            val paddingInline: PaddingInline,
+            val columnGap: ColumnGap,
+            val rowGap: RowGap
+        ) {
+
+            class PaddingInline internal constructor(
+                val startIndicators: Dp
+            )
+
+            class ColumnGap internal constructor(
+                val labelContainerMobile: Dp,
+                val labelContainerTablet: Dp,
+                val icon: Dp,
+                val iconChevron: Dp,
+            )
+
+            class RowGap internal constructor(
+                val icon: Dp,
+                val labelDescription: Dp
+            )
+        }
+    }
+
     class Tag internal constructor(
         val border: Border,
         val size: Size,
@@ -1900,6 +2059,7 @@ internal fun OudsComponentsTokens.getComponents(deprecated: OudsDeprecatedCompon
         divider = divider.getDivider(),
         icon = icon.getIcon(deprecated.icon),
         inputTag = inputTag.getInputTag(),
+        lineTabs = lineTabs.getLineTabs(),
         link = link.getLink(),
         linkMonochrome = linkMonochrome.getLinkMonochrome(),
         listItem = listItem.getListItem(),
@@ -1909,6 +2069,7 @@ internal fun OudsComponentsTokens.getComponents(deprecated: OudsDeprecatedCompon
         radioButton = radioButton.getRadioButton(),
         skeleton = skeleton.getSkeleton(),
         switch = switch.getSwitch(),
+        tabs = tabs.getTabs(),
         tag = tag.getTag(),
         textArea = textArea.getTextArea(),
         textInput = textInput.getTextInput(),
@@ -2609,6 +2770,84 @@ private fun OudsInputTagTokens.getInputTag(): OudsComponents.InputTag {
 }
 
 @Composable
+private fun OudsLineTabsTokens.getLineTabs(): OudsComponents.LineTabs {
+    return OudsComponents.LineTabs(
+        border = OudsComponents.LineTabs.Border(
+            radius = OudsComponents.LineTabs.Border.Radius(
+                topTab = borderRadiusTopTab.value,
+                bottomTab = borderRadiusBottomTab.value,
+                topCurrentIndicator = borderRadiusTopCurrentIndicator.value,
+                bottomCurrentIndicator = borderRadiusBottomCurrentIndicator.value
+            )
+        ),
+        color = OudsComponents.LineTabs.Color(
+            background = OudsComponents.LineTabs.Color.Background(
+                selected = OudsComponents.LineTabs.Color.Background.Selected(
+                    disabled = colorBgSelectedDisabled.value,
+                    enabled = colorBgSelectedEnabled.value,
+                    focus = colorBgSelectedFocus.value,
+                    hover = colorBgSelectedHover.value,
+                    pressed = colorBgSelectedPressed.value
+                ),
+                unselected = OudsComponents.LineTabs.Color.Background.Unselected(
+                    focus = colorBgUnselectedFocus.value,
+                    hover = colorBgUnselectedHover.value,
+                    pressed = colorBgUnselectedPressed.value
+                )
+            ),
+            content = OudsComponents.LineTabs.Color.Content(
+                selected = OudsComponents.LineTabs.Color.Content.Selected(
+                    enabled = colorContentSelectedEnabled.value,
+                    enabledDescription = colorContentSelectedEnabledDescription.value,
+                    focus = colorContentSelectedFocus.value,
+                    hover = colorContentSelectedHover.value,
+                    pressed = colorContentSelectedPressed.value
+                ),
+                unselected = OudsComponents.LineTabs.Color.Content.Unselected(
+                    enabled = colorContentUnselectedEnabled.value,
+                    enabledDescription = colorContentUnselectedEnabledDescription.value,
+                    focus = colorContentUnselectedFocus.value,
+                    hover = colorContentUnselectedHover.value,
+                    pressed = colorContentUnselectedPressed.value
+                )
+            )
+        ),
+        opacity = OudsComponents.LineTabs.Opacity(
+            currentIndicatorUnselected = opacityCurrentIndicatorUnselected.value
+        ),
+        size = OudsComponents.LineTabs.Size(
+            height = OudsComponents.LineTabs.Size.Height(
+                currentIndicator = sizeHeightCurrentIndicator.dp
+            )
+        ),
+        space = OudsComponents.LineTabs.Space(
+            paddingBlock = OudsComponents.LineTabs.Space.PaddingBlock(
+                tab = spacePaddingBlockTab.value,
+                topStickyContainer = spacePaddingBlockTopStickyContainer.value
+            ),
+            paddingInline = OudsComponents.LineTabs.Space.PaddingInline(
+                tabHorizontalMobile = spacePaddingInlineTabHorizontalMobile.value,
+                tabHorizontalTablet = spacePaddingInlineTabHorizontalTablet.value,
+                tabHorizontalIconStartMobile = spacePaddingInlineTabHorizontalIconStartMobile.value,
+                tabHorizontalIconStartTablet = spacePaddingInlineTabHorizontalIconStartTablet.value,
+                tabHorizontalIndicatorEndMobile = spacePaddingInlineTabHorizontalIndicatorEndMobile.value,
+                tabHorizontalIndicatorEndTablet = spacePaddingInlineTabHorizontalIndicatorEndTablet.value,
+                tabVerticalMobile = spacePaddingInlineTabVerticalMobile.value,
+                tabVerticalTablet = spacePaddingInlineTabVerticalTablet.value
+            ),
+            columnGap = OudsComponents.LineTabs.Space.ColumnGap(
+                tabsContainerJustified = spaceColumnGapTabsContainerJustified.dp,
+                tabsContainerLeftAlignedMobile = spaceColumnGapTabsContainerLeftAlignedMobile.value,
+                tabsContainerLeftAlignedTablet = spaceColumnGapTabsContainerLeftAlignedTablet.value
+            ),
+            rowGap = OudsComponents.LineTabs.Space.RowGap(
+                currentIndicator = spaceRowGapCurrentIndicator.value
+            )
+        )
+    )
+}
+
+@Composable
 private fun OudsLinkTokens.getLink(): OudsComponents.Link {
     return OudsComponents.Link(
         color = OudsComponents.Link.Color(
@@ -2899,6 +3138,33 @@ private fun OudsSwitchTokens.getSwitch(): OudsComponents.Switch {
             paddingInline = OudsComponents.Switch.Space.PaddingInline(
                 selected = spacePaddingInlineSelected.value,
                 unselected = spacePaddingInlineUnselected.value
+            )
+        )
+    )
+}
+
+@Composable
+private fun OudsTabsTokens.getTabs(): OudsComponents.Tabs {
+    return OudsComponents.Tabs(
+        border = OudsComponents.Tabs.Border(
+            radius = OudsComponents.Tabs.Border.Radius(
+                media = borderRadiusMedia.value,
+                mediaRounded = borderRadiusMediaRounded.value
+            )
+        ),
+        space = OudsComponents.Tabs.Space(
+            paddingInline = OudsComponents.Tabs.Space.PaddingInline(
+                startIndicators = spacePaddingInlineStartIndicators.value
+            ),
+            columnGap = OudsComponents.Tabs.Space.ColumnGap(
+                labelContainerMobile = spaceColumnGapLabelContainerMobile.value,
+                labelContainerTablet = spaceColumnGapLabelContainerTablet.value,
+                icon = spaceColumnGapIcon.value,
+                iconChevron = spaceColumnGapIconChevron.value
+            ),
+            rowGap = OudsComponents.Tabs.Space.RowGap(
+                icon = spaceRowGapIcon.value,
+                labelDescription = spaceRowGapLabelDescription.value
             )
         )
     )
