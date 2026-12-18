@@ -31,6 +31,7 @@ interface OudsComponentsTokens {
     val divider: OudsDividerTokens
     val icon: OudsIconTokens
     val inputTag: OudsInputTagTokens
+    val lineTabs: OudsLineTabsTokens
     val link: OudsLinkTokens
     val linkMonochrome: OudsLinkMonoTokens
     val listItem: OudsListItemTokens
@@ -40,6 +41,7 @@ interface OudsComponentsTokens {
     val radioButton: OudsRadioButtonTokens
     val skeleton: OudsSkeletonTokens
     val switch: OudsSwitchTokens
+    val tabs: OudsTabsTokens
     val tag: OudsTagTokens
     val textArea: OudsTextAreaTokens
     val textInput: OudsTextInputTokens
