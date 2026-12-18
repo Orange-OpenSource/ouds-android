@@ -27,6 +27,7 @@ import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
 import com.orange.ouds.theme.tokens.components.OudsDividerTokens
 import com.orange.ouds.theme.tokens.components.OudsIconTokens
 import com.orange.ouds.theme.tokens.components.OudsInputTagTokens
+import com.orange.ouds.theme.tokens.components.OudsLineTabsTokens
 import com.orange.ouds.theme.tokens.components.OudsLinkMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsLinkTokens
 import com.orange.ouds.theme.tokens.components.OudsListItemTokens
@@ -36,6 +37,7 @@ import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorTokens
 import com.orange.ouds.theme.tokens.components.OudsRadioButtonTokens
 import com.orange.ouds.theme.tokens.components.OudsSkeletonTokens
 import com.orange.ouds.theme.tokens.components.OudsSwitchTokens
+import com.orange.ouds.theme.tokens.components.OudsTabsTokens
 import com.orange.ouds.theme.tokens.components.OudsTagTokens
 import com.orange.ouds.theme.tokens.components.OudsTextAreaTokens
 import com.orange.ouds.theme.tokens.components.OudsTextInputTokens
@@ -56,6 +58,7 @@ internal class WireframeComponentsTokens(
     override val divider: OudsDividerTokens = WireframeDividerTokens(),
     override val icon: OudsIconTokens = WireframeIconTokens(),
     override val inputTag: OudsInputTagTokens = WireframeInputTagTokens(),
+    override val lineTabs: OudsLineTabsTokens = WireframeLineTabsTokens(),
     override val link: OudsLinkTokens = WireframeLinkTokens(),
     override val linkMonochrome: OudsLinkMonoTokens = WireframeLinkMonoTokens(),
     override val listItem: OudsListItemTokens = WireframeListItemTokens(),
@@ -65,6 +68,7 @@ internal class WireframeComponentsTokens(
     override val radioButton: OudsRadioButtonTokens = WireframeRadioButtonTokens(),
     override val skeleton: OudsSkeletonTokens = WireframeSkeletonTokens(),
     override val switch: OudsSwitchTokens = WireframeSwitchTokens(),
+    override val tabs: OudsTabsTokens = WireframeTabsTokens(),
     override val tag: OudsTagTokens = WireframeTagTokens(),
     override val textArea: OudsTextAreaTokens = WireframeTextAreaTokens(),
     override val textInput: OudsTextInputTokens = WireframeTextInputTokens(),
