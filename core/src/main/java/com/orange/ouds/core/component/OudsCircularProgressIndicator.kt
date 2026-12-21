@@ -86,7 +86,6 @@ import kotlin.math.PI
  * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorDeterminateSample
  * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorDeterminateWithHelperTextSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsCircularProgressIndicator(
     progress: () -> Float,
@@ -138,7 +137,6 @@ fun OudsCircularProgressIndicator(
  * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorIndeterminateSample
  * @sample com.orange.ouds.core.component.samples.OudsCircularProgressIndicatorIndeterminateWithHelperTextSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsCircularProgressIndicator(
     modifier: Modifier = Modifier,

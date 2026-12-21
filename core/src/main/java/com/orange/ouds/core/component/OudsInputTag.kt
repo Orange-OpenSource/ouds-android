@@ -88,7 +88,6 @@ import com.orange.ouds.theme.OudsThemeContract
  *
  * @sample com.orange.ouds.core.component.samples.OudsInputTagSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsInputTag(
     label: String,

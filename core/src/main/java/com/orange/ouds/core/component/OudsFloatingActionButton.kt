@@ -502,7 +502,6 @@ class OudsFloatingActionButtonIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(painter: Painter, contentDescription: String, @IntroducedAt("1.6.0") tinted: Boolean = true) : this(painter as Any, contentDescription, tinted)
 
     /**
@@ -514,7 +513,6 @@ class OudsFloatingActionButtonIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(
         imageVector: ImageVector,
         contentDescription: String,
@@ -530,7 +528,6 @@ class OudsFloatingActionButtonIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(
         bitmap: ImageBitmap,
         contentDescription: String,

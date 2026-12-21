@@ -113,7 +113,6 @@ private const val MaxLevelCount = 3
  * @sample com.orange.ouds.core.component.samples.OudsBulletListBareSample
  * @sample com.orange.ouds.core.component.samples.OudsBulletListWithAnnotatedLabelsSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsBulletList(
     modifier: Modifier = Modifier,

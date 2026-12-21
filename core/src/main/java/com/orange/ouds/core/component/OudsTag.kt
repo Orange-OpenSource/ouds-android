@@ -134,7 +134,6 @@ import com.orange.ouds.theme.OudsThemeContract
  *
  * @sample com.orange.ouds.core.component.samples.OudsTagWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTag(
     label: String,
@@ -493,7 +492,6 @@ sealed interface OudsTagAsset : OudsPolymorphicComponentContent {
          *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
          *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
          */
-        @OptIn(ExperimentalVersionOverloading::class)
         constructor(painter: Painter, @IntroducedAt("1.6.0") tinted: Boolean = true) : this(painter as Any, tinted)
 
         /**
@@ -504,7 +502,6 @@ sealed interface OudsTagAsset : OudsPolymorphicComponentContent {
          *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
          *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
          */
-        @OptIn(ExperimentalVersionOverloading::class)
         constructor(imageVector: ImageVector, @IntroducedAt("1.6.0") tinted: Boolean = true) : this(imageVector as Any, tinted)
 
         /**
@@ -515,7 +512,6 @@ sealed interface OudsTagAsset : OudsPolymorphicComponentContent {
          *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
          *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
          */
-        @OptIn(ExperimentalVersionOverloading::class)
         constructor(bitmap: ImageBitmap, @IntroducedAt("1.6.0") tinted: Boolean = true) : this(bitmap as Any, tinted)
 
         override val tint: Color?

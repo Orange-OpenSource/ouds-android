@@ -84,7 +84,6 @@ import com.orange.ouds.theme.OudsThemeContract
  * @sample com.orange.ouds.core.component.samples.OudsLinearProgressIndicatorDeterminateSample
  * @sample com.orange.ouds.core.component.samples.OudsLinearProgressIndicatorDeterminateWithHelperTextStringSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsLinearProgressIndicator(
     progress: () -> Float,
@@ -184,7 +183,6 @@ fun OudsLinearProgressIndicator(
  * @sample com.orange.ouds.core.component.samples.OudsLinearProgressIndicatorIndeterminateSample
  * @sample com.orange.ouds.core.component.samples.OudsLinearProgressIndicatorIndeterminateWithHelperTextStringSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsLinearProgressIndicator(
     modifier: Modifier = Modifier,

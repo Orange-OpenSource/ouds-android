@@ -96,7 +96,6 @@ import com.orange.ouds.theme.OudsThemeContract
  * @sample com.orange.ouds.core.component.samples.OudsRadioButtonItemWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsRadioButtonItemWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsRadioButtonItem(
     selected: Boolean,

@@ -182,7 +182,6 @@ private const val ComponentName = "OudsTextInput"
  * @sample com.orange.ouds.core.component.samples.OudsTextInputStateBasedErrorSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputStateBasedWithUntintedLeadingIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     textFieldState: TextFieldState,
@@ -304,7 +303,6 @@ fun OudsTextInput(
  * @sample com.orange.ouds.core.component.samples.OudsTextInputStateBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputStateBasedWithAnnotatedHelperTextSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     textFieldState: TextFieldState,
@@ -522,7 +520,6 @@ private fun OudsTextInput(
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedErrorSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedWithUntintedLeadingIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     value: String,
@@ -638,7 +635,6 @@ fun OudsTextInput(
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedWithAnnotatedHelperTextSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     value: String,
@@ -853,7 +849,6 @@ private fun OudsTextInput(
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedErrorSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     value: TextFieldValue,
@@ -969,7 +964,6 @@ fun OudsTextInput(
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextInputValueBasedWithAnnotatedHelperTextSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextInput(
     value: TextFieldValue,
@@ -1826,7 +1820,6 @@ class OudsTextInputLeadingIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(painter: Painter, contentDescription: String, @IntroducedAt("1.6.0") tinted: Boolean = true) : this(painter as Any, contentDescription, tinted)
 
     /**
@@ -1838,7 +1831,6 @@ class OudsTextInputLeadingIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(
         imageVector: ImageVector,
         contentDescription: String,
@@ -1854,7 +1846,6 @@ class OudsTextInputLeadingIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(
         bitmap: ImageBitmap,
         contentDescription: String,

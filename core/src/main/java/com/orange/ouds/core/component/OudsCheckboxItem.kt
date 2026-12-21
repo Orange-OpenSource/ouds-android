@@ -92,7 +92,6 @@ import com.orange.ouds.theme.OudsThemeContract
  * @sample com.orange.ouds.core.component.samples.OudsCheckboxItemWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsCheckboxItemWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsCheckboxItem(
     checked: Boolean,
@@ -184,7 +183,6 @@ fun OudsCheckboxItem(
  * @sample com.orange.ouds.core.component.samples.OudsTriStateCheckboxItemWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTriStateCheckboxItemWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTriStateCheckboxItem(
     state: ToggleableState,
