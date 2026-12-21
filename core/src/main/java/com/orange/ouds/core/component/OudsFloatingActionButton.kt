@@ -427,12 +427,12 @@ private fun contentColor(appearance: OudsFloatingActionButtonAppearance, state: 
                 OudsFloatingActionButtonState.Pressed -> pressed
             }
         }
-        OudsFloatingActionButtonAppearance.Brand -> with(OudsTheme.components.button) {
+        OudsFloatingActionButtonAppearance.Brand -> with(OudsTheme.components.button.color.content.brand) {
             when (state) {
-                OudsFloatingActionButtonState.Enabled -> color.content.brand.enabled
-                OudsFloatingActionButtonState.Focused -> color.content.brand.focus
-                OudsFloatingActionButtonState.Hovered -> color.content.brand.hover
-                OudsFloatingActionButtonState.Pressed -> color.content.brand.pressed
+                OudsFloatingActionButtonState.Enabled -> enabled
+                OudsFloatingActionButtonState.Focused -> focus
+                OudsFloatingActionButtonState.Hovered -> hover
+                OudsFloatingActionButtonState.Pressed -> pressed
             }
         }
     }
@@ -449,12 +449,12 @@ private fun containerColor(appearance: OudsFloatingActionButtonAppearance, state
                 OudsFloatingActionButtonState.Pressed -> pressed
             }
         }
-        OudsFloatingActionButtonAppearance.Brand -> with(OudsTheme.components.button) {
+        OudsFloatingActionButtonAppearance.Brand -> with(OudsTheme.components.button.color.background.brand) {
             when (state) {
-                OudsFloatingActionButtonState.Enabled -> color.background.brand.enabled
-                OudsFloatingActionButtonState.Focused -> color.background.brand.focus
-                OudsFloatingActionButtonState.Hovered -> color.background.brand.hover
-                OudsFloatingActionButtonState.Pressed -> color.background.brand.pressed
+                OudsFloatingActionButtonState.Enabled -> enabled
+                OudsFloatingActionButtonState.Focused -> focus
+                OudsFloatingActionButtonState.Hovered -> hover
+                OudsFloatingActionButtonState.Pressed -> pressed
             }
         }
     }

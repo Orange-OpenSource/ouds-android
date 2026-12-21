@@ -1075,6 +1075,7 @@ internal fun OudsTextAreaDecorator(
     val hasError = error != null
     val textInputTokens = OudsTheme.components.textInput
     val textAreaTokens = OudsTheme.components.textArea
+    val buttonTokens = OudsTheme.components.button
     with(textInputTokens) {
         val borderWidth = textInputBorderWidth(state = state)
         val borderColor = textInputBorderColor(state = state, outlined = outlined, error = hasError)
@@ -1137,9 +1138,9 @@ internal fun OudsTextAreaDecorator(
                 // Trailing elements (error icon or loader)
                 Box(
                     modifier = Modifier
-                        .widthIn(min = OudsTheme.components.button.size.minWidthDefault)
+                        .widthIn(min = buttonTokens.size.minWidthDefault)
                         .padding(
-                            horizontal = OudsTheme.components.button.space.inset.iconOnlyDefault,
+                            horizontal = buttonTokens.space.inset.iconOnlyDefault,
                             vertical = if (isSmallLabel) {
                                 textAreaTokens.space.paddingBlockTrailingContainer
                             } else {
