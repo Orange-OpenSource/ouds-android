@@ -2019,17 +2019,16 @@ private fun OudsBarTokens.getBar(deprecated: OudsDeprecatedBarTokens): OudsCompo
             ),
             currentIndicator = OudsComponents.Bar.Color.CurrentIndicator(
                 android = with(deprecated) {
-                    @Suppress("DEPRECATION")
                     OudsComponents.Bar.Color.CurrentIndicator.Android(
                         selected = OudsComponents.Bar.Color.CurrentIndicator.Android.Selected(
-                            disabled = colorCurrentIndicatorAndroidSelectedDisabled.value,
+                            disabled = @Suppress("DEPRECATION") colorCurrentIndicatorAndroidSelectedDisabled.value,
                             enabled = colorCurrentIndicatorAndroidSelectedEnabled.value,
                             focus = colorCurrentIndicatorAndroidSelectedFocus.value,
                             hover = colorCurrentIndicatorAndroidSelectedHover.value,
                             pressed = colorCurrentIndicatorAndroidSelectedPressed.value
                         ),
                         unselected = OudsComponents.Bar.Color.CurrentIndicator.Android.Unselected(
-                            disabled = colorCurrentIndicatorAndroidUnselectedDisabled.value,
+                            disabled = @Suppress("DEPRECATION") colorCurrentIndicatorAndroidUnselectedDisabled.value,
                             focus = colorCurrentIndicatorAndroidUnselectedFocus.value,
                             hover = colorCurrentIndicatorAndroidUnselectedHover.value,
                             pressed = colorCurrentIndicatorAndroidUnselectedPressed.value
