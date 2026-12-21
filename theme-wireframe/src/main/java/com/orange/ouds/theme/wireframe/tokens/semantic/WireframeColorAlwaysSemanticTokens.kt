@@ -22,7 +22,7 @@ import com.orange.ouds.theme.wireframe.tokens.raw.WireframeColorRawTokens
 import com.orange.ouds.tokens.raw.OudsColorRawTokens
 
 @InternalOudsApi
-class WireframeColorAlwaysSemanticTokens(
+data class WireframeColorAlwaysSemanticTokens(
     override val alwaysBlack: Color = WireframeColorRawTokens.ColorFunctionalGrayDark960,
     override val alwaysOnBlack: Color = WireframeColorRawTokens.ColorFunctionalGrayLight160,
     override val alwaysOnWhite: Color = WireframeColorRawTokens.ColorFunctionalGrayDark960,
