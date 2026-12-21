@@ -4562,6 +4562,8 @@ public final class com/orange/ouds/core/theme/OudsComponents$Tag$Space$Inset {
 	public final fun getIconSmall-D9Ej5fM ()F
 	public final fun getLoaderDefault-D9Ej5fM ()F
 	public final fun getLoaderSmall-D9Ej5fM ()F
+	public final fun getProgressIndicatorDefault-D9Ej5fM ()F
+	public final fun getProgressIndicatorSmall-D9Ej5fM ()F
 }
 
 public final class com/orange/ouds/core/theme/OudsComponents$Tag$Space$PaddingBlock {
