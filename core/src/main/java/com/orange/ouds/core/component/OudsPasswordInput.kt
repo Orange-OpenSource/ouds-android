@@ -109,7 +109,6 @@ import com.orange.ouds.theme.OudsThemeSettings
  * @sample com.orange.ouds.core.component.samples.OudsPasswordInputSample
  * @sample com.orange.ouds.core.component.samples.OudsPasswordInputErrorSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsPasswordInput(
     state: OudsPasswordInputState,
@@ -213,7 +212,6 @@ fun OudsPasswordInput(
  * @sample com.orange.ouds.core.component.samples.OudsPasswordInputWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsPasswordInputWithAnnotatedHelperTextSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsPasswordInput(
     state: OudsPasswordInputState,

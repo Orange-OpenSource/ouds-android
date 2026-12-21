@@ -61,7 +61,7 @@ The binary compatibility is enforced using the [Kotlin Binary Compatibility Vali
 - Run `releaseApiCheck` in CI/CD to ensure no unintended API changes
 - API dump files are located in each module's `api/` directory (e.g., `core/api/core.api`)
 
-When adding new parameters to existing constructors or methods, use `@IntroducedAt` with `@OptIn(ExperimentalVersionOverloading::class)` to maintain binary compatibility while tracking when the parameter was introduced.
+When adding new parameters to existing constructors or methods, use `@IntroducedAt` to maintain binary compatibility while tracking when the parameter was introduced.
 
 ### @IntroducedAt annotation
 

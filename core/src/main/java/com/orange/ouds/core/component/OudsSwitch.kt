@@ -93,7 +93,6 @@ import com.orange.ouds.theme.OudsThemeContract
  *
  * @sample com.orange.ouds.core.component.samples.OudsSwitchSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsSwitch(
     checked: Boolean,

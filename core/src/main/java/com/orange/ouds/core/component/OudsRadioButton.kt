@@ -95,7 +95,6 @@ import com.orange.ouds.theme.OudsThemeContract
  *
  * @sample com.orange.ouds.core.component.samples.OudsRadioButtonSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Suppress("DEPRECATION")
 @Composable
 fun OudsRadioButton(

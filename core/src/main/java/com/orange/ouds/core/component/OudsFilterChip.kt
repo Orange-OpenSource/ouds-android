@@ -64,7 +64,6 @@ import com.orange.ouds.theme.OudsThemeContract
  *
  * @sample com.orange.ouds.core.component.samples.OudsFilterChipTextOnlySample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsFilterChip(
     selected: Boolean,
@@ -121,7 +120,6 @@ fun OudsFilterChip(
  *
  * @sample com.orange.ouds.core.component.samples.OudsFilterChipIconOnlyWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsFilterChip(
     selected: Boolean,
@@ -179,7 +177,6 @@ fun OudsFilterChip(
  *
  * @sample com.orange.ouds.core.component.samples.OudsFilterChipTextAndIconWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsFilterChip(
     selected: Boolean,
