@@ -210,12 +210,12 @@ private fun Modifier.indicatorBorder(state: OudsControlState, selected: Boolean,
 
 @Composable
 private fun indicatorBorderWidth(state: OudsControlState, selected: Boolean): Dp? {
-    return with(OudsTheme.components.radioButton) {
+    return with(OudsTheme.components.radioButton.border.width) {
         when (state) {
-            OudsControlState.Enabled, OudsControlState.Disabled, OudsControlState.ReadOnly -> if (selected) border.width.selected else border.width.unselected
-            OudsControlState.Hovered -> if (selected) border.width.selectedHover else border.width.unselectedHover
-            OudsControlState.Pressed -> if (selected) border.width.selectedPressed else border.width.unselectedPressed
-            OudsControlState.Focused -> if (selected) border.width.selectedFocus else border.width.unselectedFocus
+            OudsControlState.Enabled, OudsControlState.Disabled, OudsControlState.ReadOnly -> if (selected) this.selected else unselected
+            OudsControlState.Hovered -> if (selected) selectedHover else unselectedHover
+            OudsControlState.Pressed -> if (selected) selectedPressed else unselectedPressed
+            OudsControlState.Focused -> if (selected) selectedFocus else unselectedFocus
             OudsControlState.Skeleton -> null
         }
     }?.takeUnlessHairline

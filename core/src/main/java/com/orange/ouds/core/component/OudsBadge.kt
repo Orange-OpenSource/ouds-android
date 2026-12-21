@@ -288,12 +288,12 @@ private fun OudsBadge(
 
 @Composable
 private fun size(size: OudsBadgeSize): Dp {
-    return with(OudsTheme.components.badge) {
+    return with(OudsTheme.components.badge.size) {
         when (size) {
-            OudsBadgeSize.ExtraSmall -> this@with.size.extraSmall
-            OudsBadgeSize.Small -> this@with.size.small
-            OudsBadgeSize.Medium -> this@with.size.medium
-            OudsBadgeSize.Large -> this@with.size.large
+            OudsBadgeSize.ExtraSmall -> extraSmall
+            OudsBadgeSize.Small -> small
+            OudsBadgeSize.Medium -> medium
+            OudsBadgeSize.Large -> large
         }
     }
 }

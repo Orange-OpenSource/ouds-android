@@ -202,13 +202,13 @@ private fun indicatorShape(): Shape = RoundedCornerShape(OudsTheme.components.sw
 
 @Composable
 private fun indicatorBackgroundColor(state: OudsControlState, checked: Boolean): Color {
-    return with(OudsTheme.components.switch) {
+    return with(OudsTheme.components.switch.color.track) {
         when (state) {
-            OudsControlState.Enabled -> if (checked) color.track.selected else color.track.unselected
+            OudsControlState.Enabled -> if (checked) selected else unselected
             OudsControlState.ReadOnly -> OudsTheme.colorScheme.action.readOnly.secondary
             OudsControlState.Hovered,
             OudsControlState.Pressed,
-            OudsControlState.Focused -> if (checked) color.track.selectedInteraction else color.track.unselectedInteraction
+            OudsControlState.Focused -> if (checked) selectedInteraction else unselectedInteraction
             OudsControlState.Disabled -> OudsTheme.colorScheme.action.disabled
             OudsControlState.Skeleton -> Color.Transparent
         }
@@ -217,14 +217,14 @@ private fun indicatorBackgroundColor(state: OudsControlState, checked: Boolean):
 
 @Composable
 private fun cursorSize(state: OudsControlState, checked: Boolean): Size {
-    return with(OudsTheme.components.switch) {
+    return with(OudsTheme.components.switch.size) {
         val width = when {
-            state == OudsControlState.Pressed && checked -> size.width.cursorSelectedPressed
-            state == OudsControlState.Pressed && !checked -> size.width.cursorUnselectedPressed
-            checked -> size.width.cursorSelected
-            else -> size.width.cursorUnselected
+            state == OudsControlState.Pressed && checked -> width.cursorSelectedPressed
+            state == OudsControlState.Pressed && !checked -> width.cursorUnselectedPressed
+            checked -> width.cursorSelected
+            else -> width.cursorUnselected
         }
-        val height = if (checked) size.height.cursorSelected else size.height.cursorUnselected
+        val height = if (checked) height.cursorSelected else height.cursorUnselected
         Size(width.value, height.value)
     }
 }

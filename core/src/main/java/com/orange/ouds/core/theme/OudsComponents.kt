@@ -1738,10 +1738,14 @@ class OudsComponents internal constructor(
             class Inset internal constructor(
                 val iconSmall: Dp,
                 val bulletSmall: Dp,
+                @Deprecated("Please use progressIndicatorSmall instead.", ReplaceWith("OudsTheme.components.tag.space.inset.progressIndicatorSmall"))
                 val loaderSmall: Dp,
                 val iconDefault: Dp,
                 val bulletDefault: Dp,
-                val loaderDefault: Dp
+                @Deprecated("Please use progressIndicatorDefault instead.", ReplaceWith("OudsTheme.components.tag.space.inset.progressIndicatorDefault"))
+                val loaderDefault: Dp,
+                val progressIndicatorDefault: Dp,
+                val progressIndicatorSmall: Dp
             )
 
             class ColumnGap internal constructor(
@@ -2015,17 +2019,16 @@ private fun OudsBarTokens.getBar(deprecated: OudsDeprecatedBarTokens): OudsCompo
             ),
             currentIndicator = OudsComponents.Bar.Color.CurrentIndicator(
                 android = with(deprecated) {
-                    @Suppress("DEPRECATION")
                     OudsComponents.Bar.Color.CurrentIndicator.Android(
                         selected = OudsComponents.Bar.Color.CurrentIndicator.Android.Selected(
-                            disabled = colorCurrentIndicatorAndroidSelectedDisabled.value,
+                            disabled = @Suppress("DEPRECATION") colorCurrentIndicatorAndroidSelectedDisabled.value,
                             enabled = colorCurrentIndicatorAndroidSelectedEnabled.value,
                             focus = colorCurrentIndicatorAndroidSelectedFocus.value,
                             hover = colorCurrentIndicatorAndroidSelectedHover.value,
                             pressed = colorCurrentIndicatorAndroidSelectedPressed.value
                         ),
                         unselected = OudsComponents.Bar.Color.CurrentIndicator.Android.Unselected(
-                            disabled = colorCurrentIndicatorAndroidUnselectedDisabled.value,
+                            disabled = @Suppress("DEPRECATION") colorCurrentIndicatorAndroidUnselectedDisabled.value,
                             focus = colorCurrentIndicatorAndroidUnselectedFocus.value,
                             hover = colorCurrentIndicatorAndroidUnselectedHover.value,
                             pressed = colorCurrentIndicatorAndroidUnselectedPressed.value
@@ -2936,7 +2939,9 @@ private fun OudsTagTokens.getTag(): OudsComponents.Tag {
                 loaderSmall = spaceInsetProgressIndicatorSmall.value,
                 iconDefault = spaceInsetIconDefault.value,
                 bulletDefault = spaceInsetBulletDefault.dp,
-                loaderDefault = spaceInsetProgressIndicatorDefault.value
+                loaderDefault = spaceInsetProgressIndicatorDefault.value,
+                progressIndicatorDefault = spaceInsetProgressIndicatorDefault.value,
+                progressIndicatorSmall = spaceInsetProgressIndicatorSmall.value
             ),
             columnGap = OudsComponents.Tag.Space.ColumnGap(
                 small = spaceColumnGapSmall.value,

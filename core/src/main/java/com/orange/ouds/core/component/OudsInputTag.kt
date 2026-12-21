@@ -198,12 +198,12 @@ private fun getInputTagState(enabled: Boolean, skeleton: OudsSkeleton?, interact
 
 @Composable
 private fun backgroundColor(state: OudsInputTagState): Color {
-    return with(OudsTheme.components.inputTag) {
+    return with(OudsTheme.components.inputTag.color.background) {
         when (state) {
-            OudsInputTagState.Enabled -> color.background.enabled
-            OudsInputTagState.Focused -> color.background.focus
-            OudsInputTagState.Hovered -> color.background.hover
-            OudsInputTagState.Pressed -> color.background.pressed
+            OudsInputTagState.Enabled -> enabled
+            OudsInputTagState.Focused -> focus
+            OudsInputTagState.Hovered -> hover
+            OudsInputTagState.Pressed -> pressed
             OudsInputTagState.Disabled,
             OudsInputTagState.Skeleton -> Color.Transparent
         }
@@ -212,13 +212,13 @@ private fun backgroundColor(state: OudsInputTagState): Color {
 
 @Composable
 private fun borderWidth(state: OudsInputTagState): Dp? {
-    return with(OudsTheme.components.inputTag) {
+    return with(OudsTheme.components.inputTag.border.width) {
         when (state) {
             OudsInputTagState.Enabled,
-            OudsInputTagState.Disabled -> border.width.default
+            OudsInputTagState.Disabled -> default
             OudsInputTagState.Hovered,
             OudsInputTagState.Pressed,
-            OudsInputTagState.Focused -> border.width.defaultInteraction
+            OudsInputTagState.Focused -> defaultInteraction
             OudsInputTagState.Skeleton -> null
         }
     }?.takeUnlessHairline
@@ -226,12 +226,12 @@ private fun borderWidth(state: OudsInputTagState): Dp? {
 
 @Composable
 private fun borderColor(state: OudsInputTagState): Color? {
-    return with(OudsTheme.components.inputTag) {
+    return with(OudsTheme.components.inputTag.color.border) {
         when (state) {
-            OudsInputTagState.Enabled -> color.border.enabled
-            OudsInputTagState.Focused -> color.border.focus
-            OudsInputTagState.Hovered -> color.border.hover
-            OudsInputTagState.Pressed -> color.border.pressed
+            OudsInputTagState.Enabled -> enabled
+            OudsInputTagState.Focused -> focus
+            OudsInputTagState.Hovered -> hover
+            OudsInputTagState.Pressed -> pressed
             OudsInputTagState.Disabled -> OudsTheme.colorScheme.action.disabled
             OudsInputTagState.Skeleton -> null
         }
@@ -240,12 +240,12 @@ private fun borderColor(state: OudsInputTagState): Color? {
 
 @Composable
 private fun contentColor(state: OudsInputTagState): Color {
-    return with(OudsTheme.components.inputTag) {
+    return with(OudsTheme.components.inputTag.color.content) {
         when (state) {
-            OudsInputTagState.Enabled -> color.content.enabled
-            OudsInputTagState.Focused -> color.content.focus
-            OudsInputTagState.Hovered -> color.content.hover
-            OudsInputTagState.Pressed -> color.content.pressed
+            OudsInputTagState.Enabled -> enabled
+            OudsInputTagState.Focused -> focus
+            OudsInputTagState.Hovered -> hover
+            OudsInputTagState.Pressed -> pressed
             OudsInputTagState.Disabled -> OudsTheme.colorScheme.action.disabled
             OudsInputTagState.Skeleton -> Color.Transparent
         }

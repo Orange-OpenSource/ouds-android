@@ -35,7 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalCursorBlinkEnabled
@@ -207,13 +206,13 @@ private fun borderColor(state: OudsDigitInputState, outlined: Boolean, error: Bo
 
 @Composable
 private fun borderWidth(state: OudsDigitInputState, outlined: Boolean): Dp? {
-    return with(OudsTheme.components.textInput) {
+    return with(OudsTheme.components.textInput.border.width) {
         when (state) {
             OudsDigitInputState.Enabled,
             OudsDigitInputState.Hovered,
-            OudsDigitInputState.Disabled -> border.width.default
-            OudsDigitInputState.ReadOnly -> if (outlined) null else border.width.default
-            OudsDigitInputState.Focused -> border.width.focus
+            OudsDigitInputState.Disabled -> default
+            OudsDigitInputState.ReadOnly -> if (outlined) null else default
+            OudsDigitInputState.Focused -> focus
             OudsDigitInputState.Skeleton -> null
         }
     }?.takeUnlessHairline
