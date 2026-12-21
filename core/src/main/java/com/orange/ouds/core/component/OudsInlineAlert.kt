@@ -71,7 +71,6 @@ import com.orange.ouds.theme.OudsThemeContract
  *
  * @sample com.orange.ouds.core.component.samples.OudsInlineAlertNonFunctionalWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsInlineAlert(
     label: String,

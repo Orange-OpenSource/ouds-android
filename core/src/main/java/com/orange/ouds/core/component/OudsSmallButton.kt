@@ -75,7 +75,6 @@ import com.orange.ouds.theme.tokens.components.OudsButtonMonoTokens
  *
  * @sample com.orange.ouds.core.component.samples.OudsSmallButtonTextOnlyOnColoredBackgroundSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsSmallButton(
     label: String,
@@ -147,7 +146,6 @@ fun OudsSmallButton(
  *
  * @sample com.orange.ouds.core.component.samples.OudsSmallButtonIconOnlyWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsSmallButton(
     icon: OudsButtonIcon,
@@ -221,7 +219,6 @@ fun OudsSmallButton(
  *
  * @sample com.orange.ouds.core.component.samples.OudsSmallButtonTextAndIconWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsSmallButton(
     icon: OudsButtonIcon,

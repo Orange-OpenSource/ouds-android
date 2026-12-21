@@ -148,7 +148,6 @@ private const val ComponentName = "OudsTextArea"
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaStateBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaStateBasedErrorSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     textFieldState: TextFieldState,
@@ -262,7 +261,6 @@ fun OudsTextArea(
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaStateBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaStateBasedWithAnnotatedHelperTextSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     textFieldState: TextFieldState,
@@ -472,7 +470,6 @@ private fun OudsTextArea(
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedErrorSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     value: String,
@@ -581,7 +578,6 @@ fun OudsTextArea(
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedWithAnnotatedHelperTextSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     value: String,
@@ -783,7 +779,6 @@ private fun OudsTextArea(
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedErrorSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     value: TextFieldValue,
@@ -892,7 +887,6 @@ fun OudsTextArea(
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsTextAreaValueBasedWithAnnotatedHelperTextSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsTextArea(
     value: TextFieldValue,

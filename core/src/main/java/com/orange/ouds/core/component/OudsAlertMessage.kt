@@ -123,7 +123,6 @@ import com.orange.ouds.theme.OudsThemeContract
  *
  * @sample com.orange.ouds.core.component.samples.OudsAlertMessageNonFunctionalWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsAlertMessage(
     label: String,
@@ -190,7 +189,6 @@ fun OudsAlertMessage(
  *
  * @sample com.orange.ouds.core.component.samples.OudsAlertMessageWithAnnotatedTextSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsAlertMessage(
     label: String,

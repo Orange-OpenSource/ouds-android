@@ -132,7 +132,6 @@ import kotlin.math.max
  * @sample com.orange.ouds.core.component.samples.OudsPinCodeInputErrorSample
  * @sample com.orange.ouds.core.component.samples.OudsPinCodeInputWithVisibleCharactersSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsPinCodeInput(
     value: String,
@@ -205,7 +204,6 @@ fun OudsPinCodeInput(
  * @sample com.orange.ouds.core.component.samples.OudsPinCodeInputWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsPinCodeInputWithAnnotatedHelperTextSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsPinCodeInput(
     value: String,

@@ -69,7 +69,6 @@ import com.orange.ouds.theme.OudsThemeContract
  * @sample com.orange.ouds.core.component.samples.OudsNavigationButtonTextAndIconSample
  * @sample com.orange.ouds.core.component.samples.OudsNavigationButtonIconOnlySample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsNavigationButton(
     onClick: () -> Unit,

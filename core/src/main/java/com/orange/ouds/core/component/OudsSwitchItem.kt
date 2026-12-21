@@ -91,7 +91,6 @@ import com.orange.ouds.theme.OudsThemeContract
  * @sample com.orange.ouds.core.component.samples.OudsSwitchItemWithAnnotatedErrorMessageSample
  * @sample com.orange.ouds.core.component.samples.OudsSwitchItemWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsSwitchItem(
     checked: Boolean,

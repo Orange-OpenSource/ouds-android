@@ -135,7 +135,7 @@ const val ORANGE_THEME_NAME = "Orange"
  * @param roundedCornerCards Whether cards have rounded corners.
  * @param roundedCornerChatInputs Whether chat inputs have rounded corners.
  */
-open class OrangeTheme @OptIn(ExperimentalVersionOverloading::class) constructor(
+open class OrangeTheme(
     private val orangeFontFamily: OrangeFontFamily,
     private val roundedCornerButtons: Boolean = false,
     private val roundedCornerTextInputs: Boolean = false,
