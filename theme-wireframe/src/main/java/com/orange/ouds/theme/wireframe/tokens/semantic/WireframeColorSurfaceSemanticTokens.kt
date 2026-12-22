@@ -22,7 +22,7 @@ import com.orange.ouds.theme.wireframe.tokens.raw.WireframeColorRawTokens
 import com.orange.ouds.tokens.raw.OudsColorRawTokens
 
 @InternalOudsApi
-class WireframeColorSurfaceSemanticTokens(
+data class WireframeColorSurfaceSemanticTokens(
     override val surfaceBrandPrimaryDark: Color = WireframeColorRawTokens.ColorRoyalBlue300,
     override val surfaceBrandPrimaryLight: Color = WireframeColorRawTokens.ColorRoyalBlue600,
     override val surfaceBrandSecondaryDark: Color = WireframeColorRawTokens.ColorRustyRed400,
