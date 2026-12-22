@@ -469,10 +469,14 @@ enum class OudsCardOnBackgroundColor {
     BackgroundTertiary,
     BackgroundInverseLow,
     BackgroundInverseHigh,
-    OverlayModalSheet;
+
+    @Deprecated("Please use OverlaySurface instead.", ReplaceWith("OudsCardOnBackgroundColor.OverlaySurface"))
+    OverlayModalSheet,
+    OverlaySurface;
 
     val value: Color
         @Composable
+        @Suppress("DEPRECATION")
         get() = with(OudsTheme.colorScheme) {
             when (this@OudsCardOnBackgroundColor) {
                 BackgroundPrimary -> background.primary
@@ -481,6 +485,7 @@ enum class OudsCardOnBackgroundColor {
                 BackgroundInverseLow -> background.inverseLow
                 BackgroundInverseHigh -> background.inverseHigh
                 OverlayModalSheet -> overlay.modalSheet
+                OverlaySurface -> overlay.surface
                 Default -> {
                     val parentBackgroundColor = LocalParentBackgroundColor.current
                     ifNotNull(LocalColoredBoxColor.current?.toOnBackgroundColor(), parentBackgroundColor) { _, parentBackgroundColor ->
@@ -494,6 +499,7 @@ enum class OudsCardOnBackgroundColor {
 }
 
 private fun OudsColoredBoxColor.toOnBackgroundColor(): OudsCardOnBackgroundColor? =
+    @Suppress("DEPRECATION")
     when (this) {
         OudsColoredBoxColor.BackgroundInverseHigh -> OudsCardOnBackgroundColor.BackgroundInverseHigh
         OudsColoredBoxColor.BackgroundInverseLow -> OudsCardOnBackgroundColor.BackgroundInverseLow
@@ -501,6 +507,7 @@ private fun OudsColoredBoxColor.toOnBackgroundColor(): OudsCardOnBackgroundColor
         OudsColoredBoxColor.BackgroundSecondary -> OudsCardOnBackgroundColor.BackgroundSecondary
         OudsColoredBoxColor.BackgroundTertiary -> OudsCardOnBackgroundColor.BackgroundTertiary
         OudsColoredBoxColor.OverlayModal -> OudsCardOnBackgroundColor.OverlayModalSheet
+        OudsColoredBoxColor.OverlaySurface -> OudsCardOnBackgroundColor.OverlaySurface
         else -> null
     }
 

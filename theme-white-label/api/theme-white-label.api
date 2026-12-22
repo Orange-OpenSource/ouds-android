@@ -285,11 +285,14 @@ public final class com/orange/ouds/theme/whitelabel/WhiteLabelColorScheme$Overla
 	public fun <init> ()V
 	public fun <init> (Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;)V
 	public synthetic fun <init> (Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;)V
+	public synthetic fun <init> (Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getBackdrop ()Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;
 	public final fun getDrag ()Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;
 	public final fun getDropdown ()Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;
 	public final fun getModalSheet ()Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;
 	public final fun getSticky ()Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;
+	public final fun getSurface ()Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;
 	public final fun getTooltip ()Lcom/orange/ouds/theme/tokens/components/OudsLightDarkColor;
 }
 

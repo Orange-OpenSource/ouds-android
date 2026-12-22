@@ -112,7 +112,10 @@ enum class OudsColoredBoxColor {
     BrandSecondary,
     BrandTertiary,
     OverlayDropdown,
+
+    @Deprecated("")
     OverlayModal,
+    OverlaySurface,
     OverlayTooltip,
     StatusAccentEmphasized,
     StatusAccentMuted,
@@ -144,12 +147,14 @@ enum class OudsColoredBoxColor {
         }
 
         fun fromKeyToken(keyToken: OudsColorKeyToken.Overlay): OudsColoredBoxColor {
+            @Suppress("DEPRECATION")
             return when (keyToken) {
                 OudsColorKeyToken.Overlay.Backdrop,
                 OudsColorKeyToken.Overlay.Drag,
                 OudsColorKeyToken.Overlay.Sticky -> error("OudsColoredBox does not support this color.")
                 OudsColorKeyToken.Overlay.Dropdown -> OverlayDropdown
                 OudsColorKeyToken.Overlay.ModalSheet -> OverlayModal
+                OudsColorKeyToken.Overlay.Surface -> OverlaySurface
                 OudsColorKeyToken.Overlay.Tooltip -> OverlayTooltip
             }
         }
@@ -178,6 +183,7 @@ enum class OudsColoredBoxColor {
         }
     }
 
+    @Suppress("DEPRECATION")
     val value: Color
         @Composable
         get() {
@@ -192,6 +198,7 @@ enum class OudsColoredBoxColor {
                 BrandTertiary -> OudsColorKeyToken.Surface.Brand.Tertiary
                 OverlayDropdown -> OudsColorKeyToken.Overlay.Dropdown
                 OverlayModal -> OudsColorKeyToken.Overlay.ModalSheet
+                OverlaySurface -> OudsColorKeyToken.Overlay.Surface
                 OverlayTooltip -> OudsColorKeyToken.Overlay.Tooltip
                 StatusAccentEmphasized -> OudsColorKeyToken.Surface.Status.Accent.Emphasized
                 StatusAccentMuted -> OudsColorKeyToken.Surface.Status.Accent.Muted
@@ -215,6 +222,7 @@ enum class OudsColoredBoxColor {
         @Composable
         get() = mode.isSupported
 
+    @Suppress("DEPRECATION")
     internal val mode: OudsColorMode
         @Composable
         get() {
@@ -229,7 +237,8 @@ enum class OudsColoredBoxColor {
                     BrandSecondary -> onBrand.secondary
                     BrandTertiary -> onBrand.tertiary
                     OverlayDropdown -> onOverlay.dropdown
-                    OverlayModal -> onOverlay.modal
+                    OverlayModal -> onOverlay.surface
+                    OverlaySurface -> onOverlay.surface
                     OverlayTooltip -> onOverlay.tooltip
                     StatusAccentEmphasized -> onStatus.accent.emphasized
                     StatusAccentMuted -> onStatus.accent.muted

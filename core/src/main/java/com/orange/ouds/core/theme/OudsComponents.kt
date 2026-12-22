@@ -1662,6 +1662,8 @@ class OudsComponents internal constructor(
         )
 
         class Size internal constructor(
+            val cursorSelected: Dp,
+            val cursorUnselected: Dp,
             val height: Height,
             val maxHeight: Dp,
             val minHeight: Dp,
@@ -1671,13 +1673,17 @@ class OudsComponents internal constructor(
         ) {
 
             class Height internal constructor(
+                @Deprecated("Please use components.switch.size.cursorSelected instead.", ReplaceWith("OudsTheme.components.switch.size.cursorSelected"))
                 val cursorSelected: Dp,
+                @Deprecated("Please use components.switch.size.cursorSelected instead.", ReplaceWith("OudsTheme.components.switch.size.cursorSelected"))
                 val cursorUnselected: Dp,
                 val track: Dp
             )
 
             class Width internal constructor(
+                @Deprecated("Please use components.switch.size.cursorSelected instead.", ReplaceWith("OudsTheme.components.switch.size.cursorSelected"))
                 val cursorSelected: Dp,
+                @Deprecated("Please use components.switch.size.cursorUnselected instead.", ReplaceWith("OudsTheme.components.switch.size.cursorUnselected"))
                 val cursorUnselected: Dp,
                 val cursorSelectedPressed: Dp,
                 val cursorUnselectedPressed: Dp,
@@ -2878,9 +2884,11 @@ private fun OudsSwitchTokens.getSwitch(): OudsComponents.Switch {
             check = opacityCheck.value
         ),
         size = OudsComponents.Switch.Size(
+            cursorSelected = sizeCursorSelected.dp,
+            cursorUnselected = sizeCursorUnselected.dp,
             height = OudsComponents.Switch.Size.Height(
-                cursorSelected = sizeHeightCursorSelected.dp,
-                cursorUnselected = sizeHeightCursorUnselected.dp,
+                cursorSelected = @Suppress("DEPRECATION") sizeHeightCursorSelected.dp,
+                cursorUnselected = @Suppress("DEPRECATION") sizeHeightCursorUnselected.dp,
                 track = sizeHeightTrack.dp
             ),
             maxHeight = sizeMaxHeight.dp,
@@ -2888,9 +2896,9 @@ private fun OudsSwitchTokens.getSwitch(): OudsComponents.Switch {
             minHeightInteractiveArea = sizeMinHeightInteractiveArea.value,
             minWidth = sizeMinWidth.dp,
             width = OudsComponents.Switch.Size.Width(
-                cursorSelected = sizeWidthCursorSelected.dp,
+                cursorSelected = sizeCursorSelected.dp,
                 cursorSelectedPressed = sizeWidthCursorSelectedPressed.dp,
-                cursorUnselected = sizeWidthCursorUnselected.dp,
+                cursorUnselected = sizeCursorUnselected.dp,
                 cursorUnselectedPressed = sizeWidthCursorUnselectedPressed.dp,
                 track = sizeWidthTrack.dp
             )
