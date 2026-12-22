@@ -21,7 +21,7 @@ import com.orange.ouds.theme.tokens.semantic.OudsColorOpacitySemanticTokens
 import com.orange.ouds.theme.wireframe.tokens.raw.WireframeColorRawTokens
 
 @InternalOudsApi
-class WireframeColorOpacitySemanticTokens(
+data class WireframeColorOpacitySemanticTokens(
     override val opacityLowerDark: Color = WireframeColorRawTokens.ColorOpacityWhite80,
     override val opacityLowerLight: Color = WireframeColorRawTokens.ColorOpacityBlack80,
     override val opacityLowestDark: Color = WireframeColorRawTokens.ColorOpacityWhite40,
