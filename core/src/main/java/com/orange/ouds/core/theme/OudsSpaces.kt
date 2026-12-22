@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.orange.ouds.foundation.InternalOudsApi
 import com.orange.ouds.foundation.RestrictedOudsApi
+import com.orange.ouds.theme.tokens.OudsRawFloatKeyToken
 import com.orange.ouds.theme.tokens.OudsSpaceKeyToken
 import com.orange.ouds.theme.tokens.semantic.OudsSpaceSemanticTokens
 
@@ -389,6 +390,7 @@ private fun OudsSpaces.fromToken(token: OudsSpaceKeyToken.Scaled): Dp {
             OudsSpaceKeyToken.Scaled.ExtraLarge -> extraLarge
             OudsSpaceKeyToken.Scaled.TwoExtraLarge -> twoExtraLarge
             OudsSpaceKeyToken.Scaled.ThreeExtraLarge -> threeExtraLarge
+            is OudsRawFloatKeyToken -> token.value.dp
         }
     }
 }
@@ -491,6 +493,7 @@ private fun OudsSpaces.fromToken(token: OudsSpaceKeyToken.RowGap): Dp {
             OudsSpaceKeyToken.RowGap.Small -> small
             OudsSpaceKeyToken.RowGap.Medium -> medium
             OudsSpaceKeyToken.RowGap.Large -> large
+            is OudsRawFloatKeyToken -> token.value.dp
         }
     }
 }
