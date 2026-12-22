@@ -22,7 +22,7 @@ import com.orange.ouds.theme.wireframe.tokens.raw.WireframeColorRawTokens
 import com.orange.ouds.tokens.raw.OudsColorRawTokens
 
 @InternalOudsApi
-class WireframeColorOverlaySemanticTokens(
+data class WireframeColorOverlaySemanticTokens(
     override val overlayBackdropDark: Color = WireframeColorRawTokens.ColorOpacityBlack680,
     override val overlayBackdropLight: Color = WireframeColorRawTokens.ColorOpacityBlack680,
     override val overlayDragDark: Color = WireframeColorRawTokens.ColorOpacityWhite80,

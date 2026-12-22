@@ -22,7 +22,7 @@ import com.orange.ouds.theme.wireframe.tokens.raw.WireframeColorRawTokens
 import com.orange.ouds.tokens.raw.OudsColorRawTokens
 
 @InternalOudsApi
-class WireframeMaterialColorTokens(
+data class WireframeMaterialColorTokens(
     override val backgroundDark: Color = WireframeColorRawTokens.ColorFunctionalGrayDark880,
     override val backgroundLight: Color = OudsColorRawTokens.ColorFunctionalWhite,
     override val errorContainerDark: Color = Color.Unspecified,
