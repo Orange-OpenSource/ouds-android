@@ -35,7 +35,6 @@ object OudsVersion {
         const val ChatInput = "1.0.0"
         const val Checkbox = "2.4.0" // "2.5.0"
         const val CircularProgressIndicator = "1.2.0"
-
         //const val ContainedTabs = "1.0.0"
         const val Divider = "1.0.0"
         const val Fab = "0.0.0"
@@ -43,7 +42,6 @@ object OudsVersion {
         const val InlineAlert = "1.0.0"
         const val InputTag = "1.2.0"
         const val LinearProgressIndicator = "1.1.0"
-
         //const val LineTabs = "1.0.0"
         const val Link = "2.4.0"
         const val NavigationBar = "1.0.0"

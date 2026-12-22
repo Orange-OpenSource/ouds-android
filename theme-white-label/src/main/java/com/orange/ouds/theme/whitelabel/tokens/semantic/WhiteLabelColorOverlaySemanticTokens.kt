@@ -22,10 +22,12 @@ internal class WhiteLabelColorOverlaySemanticTokens(
     override val overlayDragLight: Color,
     override val overlayDropdownDark: Color,
     override val overlayDropdownLight: Color,
-    override val overlayModalSheetDark: Color,
-    override val overlayModalSheetLight: Color,
-    override val overlayStickyDark: Color,
-    override val overlayStickyLight: Color,
+    @Deprecated("") override val overlayModalSheetDark: Color,
+    @Deprecated("") override val overlayModalSheetLight: Color,
+    @Deprecated("") override val overlayStickyDark: Color,
+    @Deprecated("") override val overlayStickyLight: Color,
+    override val overlaySurfaceDark: Color,
+    override val overlaySurfaceLight: Color,
     override val overlayTooltipDark: Color,
     override val overlayTooltipLight: Color
 ) : OudsColorOverlaySemanticTokens

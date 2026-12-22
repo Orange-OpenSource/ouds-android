@@ -473,14 +473,18 @@ class WhiteLabelColorScheme(
      * @param drag Drag overlay color.
      * @param modalSheet Modal sheet overlay color.
      * @param sticky Sticky overlay color.
+     * @param surface Surface overlay color.
      * @param tooltip Tooltip overlay color.
      */
     class Overlay(
         val backdrop: OudsLightDarkColor = OudsLightDarkColor.Unspecified,
         val dropdown: OudsLightDarkColor = OudsLightDarkColor.Unspecified,
         val drag: OudsLightDarkColor = OudsLightDarkColor.Unspecified,
+        @Deprecated("This color is no longer used in OUDS.")
         val modalSheet: OudsLightDarkColor = OudsLightDarkColor.Unspecified,
+        @Deprecated("This color is no longer used in OUDS.")
         val sticky: OudsLightDarkColor = OudsLightDarkColor.Unspecified,
+        @IntroducedAt("3.2.0-Unreleased") val surface: OudsLightDarkColor = OudsLightDarkColor.Unspecified,
         val tooltip: OudsLightDarkColor = OudsLightDarkColor.Unspecified
     )
 
@@ -1234,6 +1238,7 @@ private val WhiteLabelColorScheme.Opacity.colorOpacitySemanticTokens: WhiteLabel
         )
     }
 
+@Suppress("DEPRECATION")
 private val WhiteLabelColorScheme.Overlay.colorOverlaySemanticTokens: WhiteLabelColorOverlaySemanticTokens
     get() = with(WireframeColorOverlaySemanticTokens()) {
         WhiteLabelColorOverlaySemanticTokens(
@@ -1247,6 +1252,8 @@ private val WhiteLabelColorScheme.Overlay.colorOverlaySemanticTokens: WhiteLabel
             overlayModalSheetLight = modalSheet.light.takeOrElse { overlayModalSheetLight },
             overlayStickyDark = sticky.dark.takeOrElse { overlayStickyDark },
             overlayStickyLight = sticky.light.takeOrElse { overlayStickyLight },
+            overlaySurfaceDark = surface.dark.takeOrElse { overlaySurfaceDark },
+            overlaySurfaceLight = surface.light.takeOrElse { overlaySurfaceLight },
             overlayTooltipDark = tooltip.dark.takeOrElse { overlayTooltipDark },
             overlayTooltipLight = tooltip.light.takeOrElse { overlayTooltipLight }
         )
