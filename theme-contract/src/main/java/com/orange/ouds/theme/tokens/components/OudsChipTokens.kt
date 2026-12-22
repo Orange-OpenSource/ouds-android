@@ -50,14 +50,12 @@ interface OudsChipTokens {
     val colorBorderUnselectedFocus: OudsColorKeyToken
     val colorBorderUnselectedHover: OudsColorKeyToken
     val colorBorderUnselectedPressed: OudsColorKeyToken
-    val colorContentSelectedBorderAsset: OudsColorKeyToken
     val colorContentSelectedDisabled: OudsColorKeyToken
     val colorContentSelectedEnabled: OudsColorKeyToken
     val colorContentSelectedFocus: OudsColorKeyToken
     val colorContentSelectedHover: OudsColorKeyToken
     val colorContentSelectedPressed: OudsColorKeyToken
     val colorContentSelectedTickEnabled: OudsColorKeyToken
-    val colorContentUnselectedBorderAsset: OudsColorKeyToken
     val colorContentUnselectedDisabled: OudsColorKeyToken
     val colorContentUnselectedEnabled: OudsColorKeyToken
     val colorContentUnselectedFocus: OudsColorKeyToken
