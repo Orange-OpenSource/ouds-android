@@ -447,18 +447,22 @@ class OudsColorScheme internal constructor(
      * @property modal Background color for modal dialogs.
      * @property modalSheet Background color for sheets.
      * @property sticky Background color for sticky elements.
+     * @property surface Background color for surfaces.
      * @property tooltip Background color for tooltips.
      */
     class Overlay internal constructor(
         val backdrop: Color,
         val dropdown: Color,
         val drag: Color,
-        @Deprecated("Please use sticky instead.", ReplaceWith("OudsTheme.colorScheme.overlay.sticky"))
+        @Deprecated("This token is no longer used in OUDS.")
         val floating: Color,
-        @Deprecated("Please use modalSheet instead.", ReplaceWith("OudsTheme.colorScheme.overlay.modalSheet"))
+        @Deprecated("This token is no longer used in OUDS.")
         val modal: Color,
+        @Deprecated("This token is no longer used in OUDS.")
         val modalSheet: Color,
+        @Deprecated("This token is no longer used in OUDS.")
         val sticky: Color,
+        val surface: Color,
         val tooltip: Color
     )
 
@@ -791,7 +795,7 @@ class OudsColorScheme internal constructor(
 
         class OnOverlay(
             val dropdown: OudsColorMode,
-            val modal: OudsColorMode,
+            val surface: OudsColorMode,
             val tooltip: OudsColorMode
         )
 
@@ -991,10 +995,11 @@ internal fun OudsColorSemanticTokens.getLightColorScheme(deprecated: OudsDepreca
                 backdrop = overlayBackdropLight,
                 dropdown = overlayDropdownLight,
                 drag = overlayDragLight,
-                floating = overlayStickyLight,
-                modal = overlayModalSheetLight,
-                modalSheet = overlayModalSheetLight,
-                sticky = overlayStickyLight,
+                floating = @Suppress("DEPRECATION") overlayStickyLight,
+                modal = @Suppress("DEPRECATION") overlayModalSheetLight,
+                modalSheet = @Suppress("DEPRECATION") overlayModalSheetLight,
+                sticky = @Suppress("DEPRECATION") overlayStickyLight,
+                surface = overlaySurfaceLight,
                 tooltip = overlayTooltipLight
             )
         },
@@ -1052,7 +1057,7 @@ internal fun OudsColorSemanticTokens.getLightColorScheme(deprecated: OudsDepreca
                 ),
                 onOverlay = OudsColorScheme.Modes.OnOverlay(
                     dropdown = OudsColorMode.fromString(onOverlayDropdownLight),
-                    modal = OudsColorMode.fromString(onOverlayModalLight),
+                    surface = OudsColorMode.fromString(onOverlaySurfaceLight),
                     tooltip = OudsColorMode.fromString(onOverlayTooltipLight)
                 ),
                 onStatus = OudsColorScheme.Modes.OnStatus(
@@ -1242,10 +1247,11 @@ internal fun OudsColorSemanticTokens.getDarkColorScheme(deprecated: OudsDeprecat
                 backdrop = overlayBackdropDark,
                 dropdown = overlayDropdownDark,
                 drag = overlayDragDark,
-                floating = overlayStickyDark,
-                modal = overlayModalSheetDark,
-                modalSheet = overlayModalSheetDark,
-                sticky = overlayStickyDark,
+                floating = @Suppress("DEPRECATION") overlayStickyDark,
+                modal = @Suppress("DEPRECATION") overlayModalSheetDark,
+                modalSheet = @Suppress("DEPRECATION") overlayModalSheetDark,
+                sticky = @Suppress("DEPRECATION") overlayStickyDark,
+                surface = overlaySurfaceDark,
                 tooltip = overlayTooltipDark,
             )
         },
@@ -1303,7 +1309,7 @@ internal fun OudsColorSemanticTokens.getDarkColorScheme(deprecated: OudsDeprecat
                 ),
                 onOverlay = OudsColorScheme.Modes.OnOverlay(
                     dropdown = OudsColorMode.fromString(onOverlayDropdownDark),
-                    modal = OudsColorMode.fromString(onOverlayModalDark),
+                    surface = OudsColorMode.fromString(onOverlaySurfaceDark),
                     tooltip = OudsColorMode.fromString(onOverlayTooltipDark)
 
                 ),
@@ -1763,7 +1769,7 @@ private fun OudsColorScheme.fromToken(token: OudsColorKeyToken.Repository): Colo
 
 @Stable
 private fun OudsColorScheme.fromToken(token: OudsColorKeyToken.Surface): Color {
-    return with(surface) {
+    return with(this@fromToken.surface) {
         when (token) {
             OudsColorKeyToken.Surface.Brand.Primary -> brand.primary
             OudsColorKeyToken.Surface.Brand.Secondary -> brand.secondary
@@ -1801,12 +1807,14 @@ private fun OudsColorScheme.fromToken(token: OudsColorKeyToken.Opacity): Color {
 @Stable
 private fun OudsColorScheme.fromToken(token: OudsColorKeyToken.Overlay): Color {
     return with(overlay) {
+        @Suppress("DEPRECATION")
         when (token) {
             OudsColorKeyToken.Overlay.Backdrop -> backdrop
             OudsColorKeyToken.Overlay.Drag -> drag
             OudsColorKeyToken.Overlay.Dropdown -> dropdown
             OudsColorKeyToken.Overlay.ModalSheet -> modalSheet
             OudsColorKeyToken.Overlay.Sticky -> sticky
+            OudsColorKeyToken.Overlay.Surface -> surface
             OudsColorKeyToken.Overlay.Tooltip -> tooltip
         }
     }

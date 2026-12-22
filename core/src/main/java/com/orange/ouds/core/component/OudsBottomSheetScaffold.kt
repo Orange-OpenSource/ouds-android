@@ -87,7 +87,7 @@ fun OudsBottomSheetScaffold(
     containerColor: Color = MaterialTheme.colorScheme.surface,
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    val sheetContainerColor = OudsTheme.colorScheme.overlay.modalSheet
+    val sheetContainerColor = OudsTheme.colorScheme.overlay.surface
     BottomSheetScaffold(
         sheetContent = {
             CompositionLocalProvider(LocalParentBackgroundColor provides sheetContainerColor) {

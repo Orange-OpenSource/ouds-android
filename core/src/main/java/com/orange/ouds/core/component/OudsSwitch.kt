@@ -221,10 +221,10 @@ private fun cursorSize(state: OudsControlState, checked: Boolean): Size {
         val width = when {
             state == OudsControlState.Pressed && checked -> size.width.cursorSelectedPressed
             state == OudsControlState.Pressed && !checked -> size.width.cursorUnselectedPressed
-            checked -> size.width.cursorSelected
-            else -> size.width.cursorUnselected
+            checked -> size.cursorSelected
+            else -> size.cursorUnselected
         }
-        val height = if (checked) size.height.cursorSelected else size.height.cursorUnselected
+        val height = if (checked) size.cursorSelected else size.cursorUnselected
         Size(width.value, height.value)
     }
 }

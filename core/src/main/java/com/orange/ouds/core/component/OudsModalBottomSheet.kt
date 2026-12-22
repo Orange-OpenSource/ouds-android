@@ -78,7 +78,7 @@ fun OudsModalBottomSheet(
     properties: ModalBottomSheetProperties = ModalBottomSheetProperties(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val containerColor = OudsTheme.colorScheme.overlay.modalSheet
+    val containerColor = OudsTheme.colorScheme.overlay.surface
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
