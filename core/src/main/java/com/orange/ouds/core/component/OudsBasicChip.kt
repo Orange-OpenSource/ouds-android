@@ -231,13 +231,13 @@ private fun borderWidth(state: OudsChipState, selected: Boolean): Dp? {
 
 @Composable
 private fun borderColor(state: OudsChipState, selected: Boolean): Color? {
-    return with(OudsTheme.components.chip) {
+    return with(OudsTheme.components.chip.color.border) {
         when (state) {
-            OudsChipState.Enabled -> if (selected) color.border.selected.enabled else color.border.unselected.enabled
-            OudsChipState.Focused -> if (selected) color.border.selected.focus else color.border.unselected.focus
-            OudsChipState.Hovered -> if (selected) color.border.selected.hover else color.border.unselected.hover
-            OudsChipState.Pressed -> if (selected) color.border.selected.pressed else color.border.unselected.pressed
-            OudsChipState.Disabled -> if (selected) color.border.selected.disabled else color.border.unselected.disabled
+            OudsChipState.Enabled -> if (selected) this.selected.enabled else unselected.enabled
+            OudsChipState.Focused -> if (selected) this.selected.focus else unselected.focus
+            OudsChipState.Hovered -> if (selected) this.selected.hover else unselected.hover
+            OudsChipState.Pressed -> if (selected) this.selected.pressed else unselected.pressed
+            OudsChipState.Disabled -> if (selected) this.selected.disabled else unselected.disabled
             OudsChipState.Skeleton -> null
         }
     }
@@ -245,13 +245,13 @@ private fun borderColor(state: OudsChipState, selected: Boolean): Color? {
 
 @Composable
 private fun backgroundColor(state: OudsChipState, selected: Boolean): Color {
-    return with(OudsTheme.components.chip) {
+    return with(OudsTheme.components.chip.color.background) {
         when (state) {
-            OudsChipState.Enabled -> if (selected) color.background.selected.enabled else color.background.unselected.enabled
-            OudsChipState.Focused -> if (selected) color.background.selected.focus else color.background.unselected.focus
-            OudsChipState.Hovered -> if (selected) color.background.selected.hover else color.background.unselected.hover
-            OudsChipState.Pressed -> if (selected) color.background.selected.pressed else color.background.unselected.pressed
-            OudsChipState.Disabled -> if (selected) color.background.selected.disabled else color.background.unselected.disabled
+            OudsChipState.Enabled -> if (selected) this.selected.enabled else unselected.enabled
+            OudsChipState.Focused -> if (selected) this.selected.focus else unselected.focus
+            OudsChipState.Hovered -> if (selected) this.selected.hover else unselected.hover
+            OudsChipState.Pressed -> if (selected) this.selected.pressed else unselected.pressed
+            OudsChipState.Disabled -> if (selected) this.selected.disabled else unselected.disabled
             OudsChipState.Skeleton -> Color.Transparent
         }
     }
@@ -259,13 +259,13 @@ private fun backgroundColor(state: OudsChipState, selected: Boolean): Color {
 
 @Composable
 private fun contentColor(state: OudsChipState, selected: Boolean): Color {
-    return with(OudsTheme.components.chip) {
+    return with(OudsTheme.components.chip.color.content) {
         when (state) {
-            OudsChipState.Enabled -> if (selected) color.content.selected.enabled else color.content.unselected.enabled
-            OudsChipState.Focused -> if (selected) color.content.selected.focus else color.content.unselected.focus
-            OudsChipState.Hovered -> if (selected) color.content.selected.hover else color.content.unselected.hover
-            OudsChipState.Pressed -> if (selected) color.content.selected.pressed else color.content.unselected.pressed
-            OudsChipState.Disabled -> if (selected) color.content.selected.disabled else color.content.unselected.disabled
+            OudsChipState.Enabled -> if (selected) this.selected.enabled else unselected.enabled
+            OudsChipState.Focused -> if (selected) this.selected.focus else unselected.focus
+            OudsChipState.Hovered -> if (selected) this.selected.hover else unselected.hover
+            OudsChipState.Pressed -> if (selected) this.selected.pressed else unselected.pressed
+            OudsChipState.Disabled -> if (selected) this.selected.disabled else unselected.disabled
             OudsChipState.Skeleton -> Color.Transparent
         }
     }
@@ -273,14 +273,14 @@ private fun contentColor(state: OudsChipState, selected: Boolean): Color {
 
 @Composable
 private fun tickColor(state: OudsChipState, selected: Boolean): Color? {
-    return with(OudsTheme.components.chip) {
+    return with(OudsTheme.components.chip.color.content) {
         if (selected) {
             when (state) {
-                OudsChipState.Enabled -> color.content.selected.tickEnabled
-                OudsChipState.Focused -> color.content.selected.focus
-                OudsChipState.Hovered -> color.content.selected.hover
-                OudsChipState.Pressed -> color.content.selected.pressed
-                OudsChipState.Disabled -> color.content.selected.disabled
+                OudsChipState.Enabled -> this.selected.tickEnabled
+                OudsChipState.Focused -> this.selected.focus
+                OudsChipState.Hovered -> this.selected.hover
+                OudsChipState.Pressed -> this.selected.pressed
+                OudsChipState.Disabled -> this.selected.disabled
                 OudsChipState.Skeleton -> Color.Transparent // Do not return null otherwise the tick will not be composed and skeleton width will be wrong 
             }
         } else {

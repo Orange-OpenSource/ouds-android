@@ -228,48 +228,50 @@ private fun shape(roundedCorners: Boolean): RoundedCornerShape =
 
 @Composable
 private fun minWidth(size: OudsTagSize): Dp {
-    return with(OudsTheme.components.tag) {
+    return with(OudsTheme.components.tag.size) {
         when (size) {
-            OudsTagSize.Default -> this@with.size.minWidthDefault
-            OudsTagSize.Small -> this@with.size.minWidthSmall
+            OudsTagSize.Default -> minWidthDefault
+            OudsTagSize.Small -> minWidthSmall
         }
     }
 }
 
 @Composable
 private fun minHeight(size: OudsTagSize): Dp {
-    return with(OudsTheme.components.tag) {
+    return with(OudsTheme.components.tag.size) {
         when (size) {
-            OudsTagSize.Default -> this@with.size.minHeightDefault
-            OudsTagSize.Small -> this@with.size.minHeightSmall
+            OudsTagSize.Default -> minHeightDefault
+            OudsTagSize.Small -> minHeightSmall
         }
     }
 }
 
 @Composable
 private fun assetSize(size: OudsTagSize): Dp {
-    return with(OudsTheme.components.tag) {
+    return with(OudsTheme.components.tag.size) {
         when (size) {
-            OudsTagSize.Default -> this@with.size.assetDefault
-            OudsTagSize.Small -> this@with.size.assetSmall
+            OudsTagSize.Default -> assetDefault
+            OudsTagSize.Small -> assetSmall
         }
     }
 }
 
 @Composable
 private fun textStyle(size: OudsTagSize): TextStyle {
-    return when (size) {
-        OudsTagSize.Default -> OudsTheme.typography.label.medium.strong
-        OudsTagSize.Small -> OudsTheme.typography.label.small.moderate
+    return with(OudsTheme.typography.label) {
+        when (size) {
+            OudsTagSize.Default -> medium.strong
+            OudsTagSize.Small -> small.moderate
+        }
     }
 }
 
 @Composable
 private fun betweenAssetAndLabelSpace(size: OudsTagSize): Dp {
-    return with(OudsTheme.components.tag) {
+    return with(OudsTheme.components.tag.space.columnGap) {
         when (size) {
-            OudsTagSize.Default -> space.columnGap.default
-            OudsTagSize.Small -> space.columnGap.small
+            OudsTagSize.Default -> default
+            OudsTagSize.Small -> small
         }
     }
 }
@@ -334,17 +336,17 @@ private fun contentPadding(size: OudsTagSize, hasAsset: Boolean): PaddingValues 
     val verticalPadding: Dp
     val startPadding: Dp
     val endPadding: Dp
-    with(OudsTheme.components.tag) {
+    with(OudsTheme.components.tag.space) {
         when (size) {
             OudsTagSize.Default -> {
-                verticalPadding = space.paddingBlock.default
-                startPadding = if (hasAsset) space.paddingInline.assetDefault else space.paddingInline.default
-                endPadding = space.paddingInline.default
+                verticalPadding = paddingBlock.default
+                startPadding = if (hasAsset) paddingInline.assetDefault else paddingInline.default
+                endPadding = paddingInline.default
             }
             OudsTagSize.Small -> {
-                verticalPadding = space.paddingBlock.small
-                startPadding = if (hasAsset) space.paddingInline.assetSmall else space.paddingInline.small
-                endPadding = space.paddingInline.small
+                verticalPadding = paddingBlock.small
+                startPadding = if (hasAsset) paddingInline.assetSmall else paddingInline.small
+                endPadding = paddingInline.small
             }
         }
     }
@@ -354,30 +356,30 @@ private fun contentPadding(size: OudsTagSize, hasAsset: Boolean): PaddingValues 
 
 @Composable
 private fun iconPadding(size: OudsTagSize): Dp {
-    return with(OudsTheme.components.tag) {
+    return with(OudsTheme.components.tag.space.inset) {
         when (size) {
-            OudsTagSize.Default -> space.inset.iconDefault
-            OudsTagSize.Small -> space.inset.iconSmall
+            OudsTagSize.Default -> iconDefault
+            OudsTagSize.Small -> iconSmall
         }
     }
 }
 
 @Composable
 private fun bulletPadding(size: OudsTagSize): Dp {
-    return with(OudsTheme.components.tag) {
+    return with(OudsTheme.components.tag.space.inset) {
         when (size) {
-            OudsTagSize.Default -> space.inset.bulletDefault
-            OudsTagSize.Small -> space.inset.bulletSmall
+            OudsTagSize.Default -> bulletDefault
+            OudsTagSize.Small -> bulletSmall
         }
     }
 }
 
 @Composable
-private fun loaderPadding(size: OudsTagSize): Dp {
-    return with(OudsTheme.components.tag) {
+private fun progressIndicatorPadding(size: OudsTagSize): Dp {
+    return with(OudsTheme.components.tag.space.inset) {
         when (size) {
-            OudsTagSize.Default -> space.inset.loaderDefault
-            OudsTagSize.Small -> space.inset.loaderSmall
+            OudsTagSize.Default -> progressIndicatorDefault
+            OudsTagSize.Small -> progressIndicatorSmall
         }
     }
 }
@@ -387,7 +389,7 @@ private fun ProgressIndicator(status: OudsTagStatus, appearance: OudsTagAppearan
     val scale = LocalConfiguration.current.fontScale
     val modifier = Modifier
         .size(assetSize(size) * scale)
-        .padding(all = loaderPadding(size = size))
+        .padding(all = progressIndicatorPadding(size = size))
         .semantics { hideFromAccessibility() }
     val color = contentColor(status = status, appearance = appearance, state = state)
     val strokeWidth = when (size) {

@@ -1622,9 +1622,10 @@ internal fun getTextInputState(
 }
 
 @Composable
-internal fun textInputBorderWidth(state: OudsTextInputState): Dp? = with(OudsTheme.components.textInput) {
-    val borderWidth = if (state == OudsTextInputState.Focused) border.width.focus else border.width.default
-    return@with borderWidth.takeUnlessHairline
+internal fun textInputBorderWidth(state: OudsTextInputState): Dp? {
+    return with(OudsTheme.components.textInput.border.width) {
+        if (state == OudsTextInputState.Focused) focus else default
+    }.takeUnlessHairline
 }
 
 @Composable
@@ -1717,13 +1718,13 @@ internal fun textInputBorderColor(state: OudsTextInputState, outlined: Boolean, 
     return if (error) {
         errorContentColor(state = state)
     } else {
-        with(OudsTheme.components.textInput) {
+        with(OudsTheme.components.textInput.color.border) {
             when (state) {
-                OudsTextInputState.Enabled -> color.border.enabled
-                OudsTextInputState.Hovered -> color.border.hover
-                OudsTextInputState.Focused -> color.border.focus
+                OudsTextInputState.Enabled -> enabled
+                OudsTextInputState.Hovered -> hover
+                OudsTextInputState.Focused -> focus
                 OudsTextInputState.Disabled -> OudsTheme.colorScheme.action.disabled
-                OudsTextInputState.Loading -> color.border.loading
+                OudsTextInputState.Loading -> loading
                 OudsTextInputState.ReadOnly -> if (outlined) null else OudsTheme.colorScheme.border.muted
                 OudsTextInputState.Skeleton -> null
             }
@@ -1751,8 +1752,8 @@ internal fun textInputTextStyle(state: OudsTextInputState) = OudsTheme.typograph
 
 internal val textInputBorderRadius: Dp
     @Composable
-    get() = with(OudsTheme.components.textInput) {
-        if (LocalThemeSettings.current.roundedCornerTextInputs == true) border.radius.rounded else border.radius.default
+    get() = with(OudsTheme.components.textInput.border.radius) {
+        if (LocalThemeSettings.current.roundedCornerTextInputs == true) rounded else default
     }
 
 internal val textInputShape: Shape

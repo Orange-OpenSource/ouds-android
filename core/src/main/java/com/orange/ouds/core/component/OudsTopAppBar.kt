@@ -837,10 +837,12 @@ private fun Title(title: String, topAppBarSize: OudsTopAppBarSize, centerAligned
 
 @Composable
 private fun colors(background: OudsTopAppBarBackground): TopAppBarColors {
-    val backgroundColor = when (background) {
-        OudsTopAppBarBackground.Opaque -> OudsTheme.components.bar.color.background.opaque
-        OudsTopAppBarBackground.Translucent -> OudsTheme.components.bar.color.background.translucent
-        OudsTopAppBarBackground.Transparent -> Color.Transparent
+    val backgroundColor = with(OudsTheme.components.bar.color.background) {
+        when (background) {
+            OudsTopAppBarBackground.Opaque -> opaque
+            OudsTopAppBarBackground.Translucent -> translucent
+            OudsTopAppBarBackground.Transparent -> Color.Transparent
+        }
     }
     return TopAppBarDefaults.topAppBarColors(
         containerColor = backgroundColor,

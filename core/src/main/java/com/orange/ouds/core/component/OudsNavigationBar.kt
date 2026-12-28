@@ -361,36 +361,36 @@ private fun getNavigationBarItemState(interactionState: InteractionState): OudsN
 
 @Composable
 private fun contentColor(state: OudsNavigationBarItemState, selected: Boolean): Color {
-    return with(OudsTheme.components.bar) {
+    return with(OudsTheme.components.bar.color.content) {
         when (state) {
-            OudsNavigationBarItemState.Enabled -> if (selected) color.content.selected.enabled else color.content.unselected.enabled
-            OudsNavigationBarItemState.Hovered -> if (selected) color.content.selected.hover else color.content.unselected.hover
-            OudsNavigationBarItemState.Pressed -> if (selected) color.content.selected.pressed else color.content.unselected.pressed
-            OudsNavigationBarItemState.Focused -> if (selected) color.content.selected.focus else color.content.unselected.focus
+            OudsNavigationBarItemState.Enabled -> if (selected) this.selected.enabled else unselected.enabled
+            OudsNavigationBarItemState.Hovered -> if (selected) this.selected.hover else unselected.hover
+            OudsNavigationBarItemState.Pressed -> if (selected) this.selected.pressed else unselected.pressed
+            OudsNavigationBarItemState.Focused -> if (selected) this.selected.focus else unselected.focus
         }
     }
 }
 
 @Composable
 private fun materialIndicatorColor(state: OudsNavigationBarItemState, selected: Boolean): Color {
-    return with(OudsTheme.components.bar) {
+    return with(OudsTheme.components.bar.color.currentIndicator.android) {
         when (state) {
-            OudsNavigationBarItemState.Enabled -> if (selected) color.currentIndicator.android.selected.enabled else OudsTheme.colorScheme.opacity.transparent
-            OudsNavigationBarItemState.Hovered -> if (selected) color.currentIndicator.android.selected.hover else color.currentIndicator.android.unselected.hover
-            OudsNavigationBarItemState.Pressed -> if (selected) color.currentIndicator.android.selected.pressed else color.currentIndicator.android.unselected.pressed
-            OudsNavigationBarItemState.Focused -> if (selected) color.currentIndicator.android.selected.focus else color.currentIndicator.android.unselected.focus
+            OudsNavigationBarItemState.Enabled -> if (selected) this.selected.enabled else OudsTheme.colorScheme.opacity.transparent
+            OudsNavigationBarItemState.Hovered -> if (selected) this.selected.hover else unselected.hover
+            OudsNavigationBarItemState.Pressed -> if (selected) this.selected.pressed else unselected.pressed
+            OudsNavigationBarItemState.Focused -> if (selected) this.selected.focus else unselected.focus
         }
     }
 }
 
 @Composable
 private fun topIndicatorColor(state: OudsNavigationBarItemState): Color {
-    return with(OudsTheme.components.bar) {
+    return with(OudsTheme.components.bar.color.currentIndicator.custom.selected) {
         when (state) {
-            OudsNavigationBarItemState.Enabled -> color.currentIndicator.custom.selected.enabled
-            OudsNavigationBarItemState.Hovered -> color.currentIndicator.custom.selected.hover
-            OudsNavigationBarItemState.Pressed -> color.currentIndicator.custom.selected.pressed
-            OudsNavigationBarItemState.Focused -> color.currentIndicator.custom.selected.focus
+            OudsNavigationBarItemState.Enabled -> enabled
+            OudsNavigationBarItemState.Hovered -> hover
+            OudsNavigationBarItemState.Pressed -> pressed
+            OudsNavigationBarItemState.Focused -> focus
         }
     }
 }
