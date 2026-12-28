@@ -181,6 +181,20 @@ public final class com/orange/ouds/core/component/ComposableSingletons$OudsLabel
 	public final fun getLambda$591124684$core ()Lkotlin/jvm/functions/Function2;
 }
 
+public final class com/orange/ouds/core/component/ComposableSingletons$OudsLineTabKt {
+	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsLineTabKt;
+	public fun <init> ()V
+	public final fun getLambda$-2107171735$core ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1122908546$core ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/orange/ouds/core/component/ComposableSingletons$OudsLineTabRowKt {
+	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsLineTabRowKt;
+	public fun <init> ()V
+	public final fun getLambda$-143981614$core ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-989201608$core ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class com/orange/ouds/core/component/ComposableSingletons$OudsLinearProgressIndicatorKt {
 	public static final field INSTANCE Lcom/orange/ouds/core/component/ComposableSingletons$OudsLinearProgressIndicatorKt;
 	public fun <init> ()V
@@ -1239,6 +1253,34 @@ public final class com/orange/ouds/core/component/OudsLabelTextSize : java/lang/
 	public static fun values ()[Lcom/orange/ouds/core/component/OudsLabelTextSize;
 }
 
+public final class com/orange/ouds/core/component/OudsLineTab : com/orange/ouds/core/component/content/OudsComponentContent {
+	public static final field $stable I
+	public fun <init> (ZLcom/orange/ouds/core/component/OudsTabIcon;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;)V
+	public synthetic fun <init> (ZLcom/orange/ouds/core/component/OudsTabIcon;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZLjava/lang/String;Lcom/orange/ouds/core/component/OudsTabIcon;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLjava/lang/String;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;)V
+	public synthetic fun <init> (ZLjava/lang/String;Lcom/orange/ouds/core/component/OudsTabIcon;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLjava/lang/String;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZLjava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLjava/lang/String;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;)V
+	public synthetic fun <init> (ZLjava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLjava/lang/String;ZLandroidx/compose/foundation/interaction/MutableInteractionSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBoldLabel ()Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getEnabled ()Z
+	public final fun getIcon ()Lcom/orange/ouds/core/component/OudsTabIcon;
+	public final fun getInteractionSource ()Landroidx/compose/foundation/interaction/MutableInteractionSource;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getModifier ()Landroidx/compose/ui/Modifier;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function0;
+	public final fun getSelected ()Z
+}
+
+public final class com/orange/ouds/core/component/OudsLineTab$ExtraParameters : com/orange/ouds/core/component/content/OudsComponentContent$ExtraParameters {
+	public static final field $stable I
+}
+
+public final class com/orange/ouds/core/component/OudsLineTabRowKt {
+	public static final fun OudsLineScrollableTabRow (ILjava/util/List;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/ScrollState;ZZLcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/runtime/Composer;II)V
+	public static final fun OudsLineTabRow (ILjava/util/List;Landroidx/compose/ui/Modifier;ZZLcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/runtime/Composer;II)V
+}
+
 public class com/orange/ouds/core/component/OudsLinearProgressIndicatorHelperText : com/orange/ouds/core/component/content/OudsComponentContent {
 	public static final field $stable I
 	public final fun getLabel ()Ljava/lang/String;
@@ -2018,6 +2060,30 @@ public final class com/orange/ouds/core/component/OudsSwitchItemKt {
 public final class com/orange/ouds/core/component/OudsSwitchKt {
 	public static final fun OudsSwitch (ZLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/runtime/Composer;II)V
 	public static final fun OudsSwitch (ZLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;Lcom/orange/ouds/core/component/OudsSkeleton;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/orange/ouds/core/component/OudsTabIcon : com/orange/ouds/core/component/content/OudsComponentIcon {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/graphics/ImageBitmap;Ljava/lang/String;Lcom/orange/ouds/core/component/OudsTabIconPosition;Z)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/ImageBitmap;Ljava/lang/String;Lcom/orange/ouds/core/component/OudsTabIconPosition;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;Lcom/orange/ouds/core/component/OudsTabIconPosition;Z)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;Lcom/orange/ouds/core/component/OudsTabIconPosition;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lcom/orange/ouds/core/component/OudsTabIconPosition;Z)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lcom/orange/ouds/core/component/OudsTabIconPosition;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getContentDescription ()Ljava/lang/String;
+	public final fun getPosition ()Lcom/orange/ouds/core/component/OudsTabIconPosition;
+}
+
+public final class com/orange/ouds/core/component/OudsTabIcon$ExtraParameters : com/orange/ouds/core/component/content/OudsComponentContent$ExtraParameters {
+	public static final field $stable I
+}
+
+public final class com/orange/ouds/core/component/OudsTabIconPosition : java/lang/Enum {
+	public static final field Start Lcom/orange/ouds/core/component/OudsTabIconPosition;
+	public static final field Top Lcom/orange/ouds/core/component/OudsTabIconPosition;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/orange/ouds/core/component/OudsTabIconPosition;
+	public static fun values ()[Lcom/orange/ouds/core/component/OudsTabIconPosition;
 }
 
 public final class com/orange/ouds/core/component/OudsTagAppearance : java/lang/Enum {
@@ -3035,6 +3101,7 @@ public final class com/orange/ouds/core/theme/OudsComponents {
 	public final fun getDivider ()Lcom/orange/ouds/core/theme/OudsComponents$Divider;
 	public final fun getIcon ()Lcom/orange/ouds/core/theme/OudsComponents$Icon;
 	public final fun getInputTag ()Lcom/orange/ouds/core/theme/OudsComponents$InputTag;
+	public final fun getLineTabs ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs;
 	public final fun getLink ()Lcom/orange/ouds/core/theme/OudsComponents$Link;
 	public final fun getLinkMonochrome ()Lcom/orange/ouds/core/theme/OudsComponents$LinkMonochrome;
 	public final fun getListItem ()Lcom/orange/ouds/core/theme/OudsComponents$ListItem;
@@ -3044,6 +3111,7 @@ public final class com/orange/ouds/core/theme/OudsComponents {
 	public final fun getRadioButton ()Lcom/orange/ouds/core/theme/OudsComponents$RadioButton;
 	public final fun getSkeleton ()Lcom/orange/ouds/core/theme/OudsComponents$Skeleton;
 	public final fun getSwitch ()Lcom/orange/ouds/core/theme/OudsComponents$Switch;
+	public final fun getTabs ()Lcom/orange/ouds/core/theme/OudsComponents$Tabs;
 	public final fun getTag ()Lcom/orange/ouds/core/theme/OudsComponents$Tag;
 	public final fun getTextArea ()Lcom/orange/ouds/core/theme/OudsComponents$TextArea;
 	public final fun getTextInput ()Lcom/orange/ouds/core/theme/OudsComponents$TextInput;
@@ -4077,6 +4145,133 @@ public final class com/orange/ouds/core/theme/OudsComponents$InputTag$Color$Cont
 	public final fun getPressed-0d7_KjU ()J
 }
 
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs {
+	public static final field $stable I
+	public final fun getBorder ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Border;
+	public final fun getColor ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Color;
+	public final fun getOpacity ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Opacity;
+	public final fun getSize ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Size;
+	public final fun getSpace ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Space;
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Border {
+	public static final field $stable I
+	public final fun getRadius ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Border$Radius;
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Border$Radius {
+	public static final field $stable I
+	public final fun getBottomCurrentIndicator-D9Ej5fM ()F
+	public final fun getBottomTab-D9Ej5fM ()F
+	public final fun getTopCurrentIndicator-D9Ej5fM ()F
+	public final fun getTopTab-D9Ej5fM ()F
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Color {
+	public static final field $stable I
+	public final fun getBackground ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Background;
+	public final fun getContent ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Content;
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Background {
+	public static final field $stable I
+	public final fun getSelected ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Background$Selected;
+	public final fun getUnselected ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Background$Unselected;
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Background$Selected {
+	public static final field $stable I
+	public final fun getDisabled-0d7_KjU ()J
+	public final fun getEnabled-0d7_KjU ()J
+	public final fun getFocus-0d7_KjU ()J
+	public final fun getHover-0d7_KjU ()J
+	public final fun getPressed-0d7_KjU ()J
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Background$Unselected {
+	public static final field $stable I
+	public final fun getFocus-0d7_KjU ()J
+	public final fun getHover-0d7_KjU ()J
+	public final fun getPressed-0d7_KjU ()J
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Content {
+	public static final field $stable I
+	public final fun getSelected ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Content$Selected;
+	public final fun getUnselected ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Content$Unselected;
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Content$Selected {
+	public static final field $stable I
+	public final fun getEnabled-0d7_KjU ()J
+	public final fun getEnabledDescription-0d7_KjU ()J
+	public final fun getFocus-0d7_KjU ()J
+	public final fun getHover-0d7_KjU ()J
+	public final fun getPressed-0d7_KjU ()J
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Color$Content$Unselected {
+	public static final field $stable I
+	public final fun getEnabled-0d7_KjU ()J
+	public final fun getEnabledDescription-0d7_KjU ()J
+	public final fun getFocus-0d7_KjU ()J
+	public final fun getHover-0d7_KjU ()J
+	public final fun getPressed-0d7_KjU ()J
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Opacity {
+	public static final field $stable I
+	public final fun getCurrentIndicatorUnselected ()F
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Size {
+	public static final field $stable I
+	public final fun getHeight ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Size$Height;
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Size$Height {
+	public static final field $stable I
+	public final fun getCurrentIndicator-D9Ej5fM ()F
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Space {
+	public static final field $stable I
+	public final fun getColumnGap ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Space$ColumnGap;
+	public final fun getPaddingBlock ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Space$PaddingBlock;
+	public final fun getPaddingInline ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Space$PaddingInline;
+	public final fun getRowGap ()Lcom/orange/ouds/core/theme/OudsComponents$LineTabs$Space$RowGap;
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Space$ColumnGap {
+	public static final field $stable I
+	public final fun getTabsContainerJustified-D9Ej5fM ()F
+	public final fun getTabsContainerLeftAlignedMobile-D9Ej5fM ()F
+	public final fun getTabsContainerLeftAlignedTablet-D9Ej5fM ()F
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Space$PaddingBlock {
+	public static final field $stable I
+	public final fun getTab-D9Ej5fM ()F
+	public final fun getTopStickyContainer-D9Ej5fM ()F
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Space$PaddingInline {
+	public static final field $stable I
+	public final fun getTabHorizontalIconStartMobile-D9Ej5fM ()F
+	public final fun getTabHorizontalIconStartTablet-D9Ej5fM ()F
+	public final fun getTabHorizontalIndicatorEndMobile-D9Ej5fM ()F
+	public final fun getTabHorizontalIndicatorEndTablet-D9Ej5fM ()F
+	public final fun getTabHorizontalMobile-D9Ej5fM ()F
+	public final fun getTabHorizontalTablet-D9Ej5fM ()F
+	public final fun getTabVerticalMobile-D9Ej5fM ()F
+	public final fun getTabVerticalTablet-D9Ej5fM ()F
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$LineTabs$Space$RowGap {
+	public static final field $stable I
+	public final fun getCurrentIndicator-D9Ej5fM ()F
+}
+
 public final class com/orange/ouds/core/theme/OudsComponents$Link {
 	public static final field $stable I
 	public final fun getColor ()Lcom/orange/ouds/core/theme/OudsComponents$Link$Color;
@@ -4515,6 +4710,49 @@ public final class com/orange/ouds/core/theme/OudsComponents$Switch$Space$Paddin
 	public static final field $stable I
 	public final fun getSelected-D9Ej5fM ()F
 	public final fun getUnselected-D9Ej5fM ()F
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$Tabs {
+	public static final field $stable I
+	public final fun getBorder ()Lcom/orange/ouds/core/theme/OudsComponents$Tabs$Border;
+	public final fun getSpace ()Lcom/orange/ouds/core/theme/OudsComponents$Tabs$Space;
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$Tabs$Border {
+	public static final field $stable I
+	public final fun getRadius ()Lcom/orange/ouds/core/theme/OudsComponents$Tabs$Border$Radius;
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$Tabs$Border$Radius {
+	public static final field $stable I
+	public final fun getMedia-D9Ej5fM ()F
+	public final fun getMediaRounded-D9Ej5fM ()F
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$Tabs$Space {
+	public static final field $stable I
+	public final fun getColumnGap ()Lcom/orange/ouds/core/theme/OudsComponents$Tabs$Space$ColumnGap;
+	public final fun getPaddingInline ()Lcom/orange/ouds/core/theme/OudsComponents$Tabs$Space$PaddingInline;
+	public final fun getRowGap ()Lcom/orange/ouds/core/theme/OudsComponents$Tabs$Space$RowGap;
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$Tabs$Space$ColumnGap {
+	public static final field $stable I
+	public final fun getIcon-D9Ej5fM ()F
+	public final fun getIconChevron-D9Ej5fM ()F
+	public final fun getLabelContainerMobile-D9Ej5fM ()F
+	public final fun getLabelContainerTablet-D9Ej5fM ()F
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$Tabs$Space$PaddingInline {
+	public static final field $stable I
+	public final fun getStartIndicators-D9Ej5fM ()F
+}
+
+public final class com/orange/ouds/core/theme/OudsComponents$Tabs$Space$RowGap {
+	public static final field $stable I
+	public final fun getIcon-D9Ej5fM ()F
+	public final fun getLabelDescription-D9Ej5fM ()F
 }
 
 public final class com/orange/ouds/core/theme/OudsComponents$Tag {
