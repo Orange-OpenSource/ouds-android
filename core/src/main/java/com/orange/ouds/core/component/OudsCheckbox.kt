@@ -98,7 +98,6 @@ import com.orange.ouds.theme.OudsThemeContract
  *
  * @sample com.orange.ouds.core.component.samples.OudsCheckboxSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsCheckbox(
     checked: Boolean,
@@ -160,7 +159,6 @@ fun OudsCheckbox(
  *
  * @sample com.orange.ouds.core.component.samples.OudsTriStateCheckboxSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Suppress("DEPRECATION")
 @Composable
 fun OudsTriStateCheckbox(

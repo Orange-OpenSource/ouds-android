@@ -64,7 +64,6 @@ import com.orange.ouds.theme.OudsThemeContract
  *
  * @sample com.orange.ouds.core.component.samples.OudsSuggestionChipTextOnlySample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsSuggestionChip(
     onClick: () -> Unit,
@@ -118,7 +117,6 @@ fun OudsSuggestionChip(
  *
  * @sample com.orange.ouds.core.component.samples.OudsSuggestionChipIconOnlyWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsSuggestionChip(
     onClick: () -> Unit,
@@ -173,7 +171,6 @@ fun OudsSuggestionChip(
  *
  * @sample com.orange.ouds.core.component.samples.OudsSuggestionChipTextAndIconWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsSuggestionChip(
     onClick: () -> Unit,
@@ -223,7 +220,6 @@ fun OudsSuggestionChip(
  *
  * @sample com.orange.ouds.core.component.samples.OudsBasicSuggestionChipTextOnlySample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 @RestrictedOudsApi
 @ExperimentalOudsApi
@@ -276,7 +272,6 @@ fun OudsBasicSuggestionChip(
  *
  * @sample com.orange.ouds.core.component.samples.OudsBasicSuggestionChipIconOnlySample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 @RestrictedOudsApi
 @ExperimentalOudsApi
@@ -330,7 +325,6 @@ fun OudsBasicSuggestionChip(
  *
  * @sample com.orange.ouds.core.component.samples.OudsBasicSuggestionChipTextAndIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 @RestrictedOudsApi
 @ExperimentalOudsApi

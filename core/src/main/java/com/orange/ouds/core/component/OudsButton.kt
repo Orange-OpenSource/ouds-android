@@ -131,7 +131,6 @@ import com.orange.ouds.theme.tokens.components.OudsButtonMonoTokens
  *
  * @sample com.orange.ouds.core.component.samples.OudsButtonTextOnlyOnColoredBackgroundSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsButton(
     label: String,
@@ -199,7 +198,6 @@ fun OudsButton(
  *
  * @sample com.orange.ouds.core.component.samples.OudsButtonIconOnlyWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsButton(
     icon: OudsButtonIcon,
@@ -269,7 +267,6 @@ fun OudsButton(
  *
  * @sample com.orange.ouds.core.component.samples.OudsButtonTextAndIconWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsButton(
     icon: OudsButtonIcon,
@@ -846,7 +843,6 @@ class OudsButtonIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(painter: Painter, contentDescription: String, @IntroducedAt("1.6.0") tinted: Boolean = true) : this(painter as Any, contentDescription, tinted)
 
     /**
@@ -858,7 +854,6 @@ class OudsButtonIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(
         imageVector: ImageVector,
         contentDescription: String,
@@ -874,7 +869,6 @@ class OudsButtonIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(
         bitmap: ImageBitmap,
         contentDescription: String,

@@ -102,7 +102,6 @@ import com.orange.ouds.theme.tokens.components.OudsLinkMonoTokens
  *
  * @sample com.orange.ouds.core.component.samples.OudsLinkSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsLink(
     label: String,
@@ -155,7 +154,6 @@ fun OudsLink(
  *
  * @sample com.orange.ouds.core.component.samples.OudsLinkWithUntintedIconSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsLink(
     label: String,
@@ -209,7 +207,6 @@ fun OudsLink(
  *
  * @sample com.orange.ouds.core.component.samples.OudsLinkWithIndicatorSample
  */
-@OptIn(ExperimentalVersionOverloading::class)
 @Composable
 fun OudsLink(
     label: String,
@@ -650,7 +647,6 @@ open class OudsLinkIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(painter: Painter, @IntroducedAt("1.6.0") tinted: Boolean = true) : this(painter as Any, tinted)
 
     /**
@@ -661,7 +657,6 @@ open class OudsLinkIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(imageVector: ImageVector, @IntroducedAt("1.6.0") tinted: Boolean = true) : this(imageVector as Any, tinted)
 
     /**
@@ -672,7 +667,6 @@ open class OudsLinkIcon private constructor(
      *   When set to `false`, the icon is displayed with its original colors (e.g., for multi-color icons).
      *   Note that untinted icons must ensure sufficient contrast with the background for accessibility reasons.
      */
-    @OptIn(ExperimentalVersionOverloading::class)
     constructor(bitmap: ImageBitmap, @IntroducedAt("1.6.0") tinted: Boolean = true) : this(bitmap as Any, tinted)
 
     override val tint: Color?

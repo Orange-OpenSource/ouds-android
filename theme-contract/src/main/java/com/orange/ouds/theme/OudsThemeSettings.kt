@@ -63,7 +63,7 @@ import kotlinx.parcelize.Parcelize
  * @constructor Creates an instance of [OudsThemeSettings].
  */
 @Parcelize
-class OudsThemeSettings @OptIn(ExperimentalVersionOverloading::class) constructor(
+class OudsThemeSettings(
     val roundedCornerButtons: Boolean? = null,
     val roundedCornerTextInputs: Boolean? = null,
     @IntroducedAt("1.3.0") val roundedCornerAlertMessages: Boolean? = null,
@@ -80,7 +80,6 @@ class OudsThemeSettings @OptIn(ExperimentalVersionOverloading::class) constructo
     )
     constructor(roundedCornerButtons: Boolean?) : this(roundedCornerButtons, null, null, null, null, null, null)
 
-    @OptIn(ExperimentalVersionOverloading::class)
     fun copy(
         roundedCornerButtons: Boolean? = this.roundedCornerButtons,
         roundedCornerTextInputs: Boolean? = this.roundedCornerTextInputs,
