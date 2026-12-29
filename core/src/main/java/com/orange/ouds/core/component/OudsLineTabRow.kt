@@ -10,12 +10,15 @@
  * Software description: Android library of reusable graphical components
  */
 
+@file:OptIn(RestrictedOudsApi::class)
+
 package com.orange.ouds.core.component
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import android.content.res.Configuration.UI_MODE_TYPE_NORMAL
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.PrimaryTabRow
@@ -32,6 +35,7 @@ import com.orange.ouds.core.utilities.OudsPreviewDevice
 import com.orange.ouds.core.utilities.PreviewEnumEntries
 import com.orange.ouds.core.utilities.getPreviewEnumEntry
 import com.orange.ouds.core.utilities.getPreviewTheme
+import com.orange.ouds.foundation.RestrictedOudsApi
 import com.orange.ouds.foundation.extensions.orElse
 import com.orange.ouds.foundation.utilities.BasicPreviewParameterProvider
 import com.orange.ouds.theme.OudsThemeContract
@@ -62,6 +66,12 @@ import com.orange.ouds.theme.OudsThemeContract
  * @param modifier [Modifier] applied to the tab row.
  * @param divider Whether to display a divider below the tab row. Defaults to `true`.
  * @param enabled Whether the row is enabled. When false, all tabs are displayed as disabled; otherwise, each tab retains its own enabled state.
+ * @param edgeToEdge Controls how the tab row aligns with the page grid or its surrounding container.
+ *   When `true`, the tab row component must span the full width of the frame. The first tab is automatically aligned with the left grid margin, ensuring
+ *   consistency with the page layout.
+ *   When `false`, the tab row is no longer required to span the full width of the frame. It can be freely positioned within a frame or a restricted-width
+ *   container, independently of the page grid margins.
+ *   Defaults to `true`.
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
@@ -73,6 +83,7 @@ fun OudsLineTabRow(
     modifier: Modifier = Modifier,
     divider: Boolean = true,
     enabled: Boolean = true,
+    edgeToEdge: Boolean = false,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     val state = getTabRowState(enabled = enabled, skeleton = skeleton)
@@ -85,15 +96,20 @@ fun OudsLineTabRow(
     ) { contentModifier ->
         PrimaryTabRow(
             selectedTabIndex = selectedTabIndex,
-            modifier = contentModifier,
+            modifier = contentModifier.tabRowHorizontalPadding(edgeToEdge),
             indicator = {},
             divider = { if (divider) OudsHorizontalDivider() }, //TODO: Manage divider in tab to avoid to display it behind the indicator which is transparent
         ) {
-            tabs.forEach { tab ->
-                tab.Content(extraParameters = OudsLineTab.ExtraParameters(
-                    rowEnabled = state != OudsTabRowState.Disabled,
-                    scrollable = false
-                ))
+            val tabCount = tabs.count()
+            tabs.forEachIndexed { index, tab ->
+                val lastItem = index == tabCount - 1
+                tab.Content(
+                    modifier = Modifier.padding(end = if (lastItem) 0.dp else OudsTheme.components.lineTabs.space.columnGap.tabsContainerJustified),
+                    extraParameters = OudsLineTab.ExtraParameters(
+                        rowEnabled = state != OudsTabRowState.Disabled,
+                        scrollable = false
+                    )
+                )
             }
         }
     }
@@ -122,6 +138,12 @@ fun OudsLineTabRow(
  * @param scrollState The [ScrollState] of this tab row.
  * @param divider Whether to display a divider below the tab row. Defaults to `true`.
  * @param enabled Whether the row is enabled. When false, all tabs are displayed as disabled; otherwise, each tab retains its own enabled state.
+ * @param edgeToEdge Controls how the tab row aligns with the page grid or its surrounding container.
+ *    When `true`, the tab row component must span the full width of the frame. The first tab is automatically aligned with the left grid margin, ensuring
+ *    consistency with the page layout.
+ *    When `false`, the tab row is no longer required to span the full width of the frame. It can be freely positioned within a frame or a restricted-width
+ *    container, independently of the page grid margins.
+ *    Defaults to `true`.
  * @param skeleton A placeholder state of the component used when the content is not yet available (while loading). The component shows the correct visual
  *   structure but with placeholder elements (grey or shimmering blocks) instead of actual content.
  *   Can be set directly or inherited from [OudsSkeletonProvider]. See [OudsSkeleton] class documentation for all approaches.
@@ -134,6 +156,7 @@ fun OudsLineScrollableTabRow(
     scrollState: ScrollState = rememberScrollState(),
     divider: Boolean = true,
     enabled: Boolean = true,
+    edgeToEdge: Boolean = false,
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     val state = getTabRowState(enabled = enabled, skeleton = skeleton)
@@ -146,22 +169,27 @@ fun OudsLineScrollableTabRow(
     ) { contentModifier ->
         PrimaryScrollableTabRow(
             selectedTabIndex = selectedTabIndex,
-            modifier = contentModifier,
+            modifier = contentModifier.tabRowHorizontalPadding(edgeToEdge),
             scrollState = scrollState,
-            edgePadding = 0.dp, // TODO
+            edgePadding = 0.dp,
             indicator = {},
             divider = { if (divider) OudsHorizontalDivider() },
             minTabWidth = OudsTheme.sizes.minInteractiveAreaDefault
         ) {
             tabs.forEach { tab ->
-                tab.Content(extraParameters = OudsLineTab.ExtraParameters(
-                    rowEnabled = state != OudsTabRowState.Disabled,
-                    scrollable = true
-                ))
+                tab.Content(
+                    extraParameters = OudsLineTab.ExtraParameters(
+                        rowEnabled = state != OudsTabRowState.Disabled,
+                        scrollable = true
+                    )
+                )
             }
         }
     }
 }
+
+@Composable
+private fun Modifier.tabRowHorizontalPadding(edgeToEdge: Boolean) = this.padding(horizontal = if (edgeToEdge) 0.dp else OudsTheme.grids.margin)
 
 @Composable
 private fun getTabRowState(enabled: Boolean, skeleton: OudsSkeleton?): OudsTabRowState {
@@ -216,6 +244,20 @@ internal fun PreviewOudsLineTabRow(
 @OudsPreview
 @Composable
 @Suppress("PreviewShouldNotBeCalledRecursively")
+private fun PreviewOudsLineTabRowEdgeToEdge() = PreviewOudsLineTabRowEdgeToEdge(theme = getPreviewTheme())
+
+@Composable
+internal fun PreviewOudsLineTabRowEdgeToEdge(theme: OudsThemeContract) = OudsPreview(theme = theme) {
+    OudsLineTabRow(
+        selectedTabIndex = 0,
+        tabs = getPreviewLineTabs(OudsTabIconPosition.Top),
+        edgeToEdge = true
+    )
+}
+
+@OudsPreview
+@Composable
+@Suppress("PreviewShouldNotBeCalledRecursively")
 private fun PreviewOudsLineScrollableTabRow(@PreviewParameter(OudsLineTabRowPreviewParameterProvider::class) parameter: OudsLineTabRowPreviewParameter) {
     PreviewOudsLineScrollableTabRow(
         theme = getPreviewTheme(),
@@ -240,6 +282,21 @@ internal fun PreviewOudsLineScrollableTabRow(
             )
         }
     }
+}
+
+@OudsPreview
+@Composable
+@Suppress("PreviewShouldNotBeCalledRecursively")
+private fun PreviewOudsLineScrollableTabRowEdgeToEdge() = PreviewOudsLineScrollableTabRowEdgeToEdge(theme = getPreviewTheme())
+
+@Composable
+internal fun PreviewOudsLineScrollableTabRowEdgeToEdge(theme: OudsThemeContract) = OudsPreview(theme = theme) {
+    OudsLineScrollableTabRow(
+        selectedTabIndex = 0,
+        tabs = getPreviewLineTabs(OudsTabIconPosition.Start),
+        divider = true,
+        edgeToEdge = true
+    )
 }
 
 private fun getPreviewLineTabs(iconPosition: OudsTabIconPosition): List<OudsLineTab> {
