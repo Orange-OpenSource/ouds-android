@@ -107,4 +107,5 @@ fun OudsCardOnBackgroundColor.toOudsColoredBoxColor(): OudsColoredBoxColor? = wh
     OudsCardOnBackgroundColor.BackgroundInverseLow -> OudsColoredBoxColor.BackgroundInverseLow
     OudsCardOnBackgroundColor.BackgroundInverseHigh -> OudsColoredBoxColor.BackgroundInverseHigh
     OudsCardOnBackgroundColor.OverlayModalSheet -> OudsColoredBoxColor.OverlayModal
+    OudsCardOnBackgroundColor.OverlaySurface -> OudsColoredBoxColor.OverlaySurface
 }

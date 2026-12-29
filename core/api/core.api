@@ -724,6 +724,7 @@ public final class com/orange/ouds/core/component/OudsCardOnBackgroundColor : ja
 	public static final field BackgroundTertiary Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
 	public static final field Default Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
 	public static final field OverlayModalSheet Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
+	public static final field OverlaySurface Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getValue (Landroidx/compose/runtime/Composer;I)J
 	public static fun valueOf (Ljava/lang/String;)Lcom/orange/ouds/core/component/OudsCardOnBackgroundColor;
@@ -916,6 +917,7 @@ public final class com/orange/ouds/core/component/OudsColoredBoxColor : java/lan
 	public static final field BrandTertiary Lcom/orange/ouds/core/component/OudsColoredBoxColor;
 	public static final field OverlayDropdown Lcom/orange/ouds/core/component/OudsColoredBoxColor;
 	public static final field OverlayModal Lcom/orange/ouds/core/component/OudsColoredBoxColor;
+	public static final field OverlaySurface Lcom/orange/ouds/core/component/OudsColoredBoxColor;
 	public static final field OverlayTooltip Lcom/orange/ouds/core/component/OudsColoredBoxColor;
 	public static final field StatusAccentEmphasized Lcom/orange/ouds/core/component/OudsColoredBoxColor;
 	public static final field StatusAccentMuted Lcom/orange/ouds/core/component/OudsColoredBoxColor;
@@ -2959,6 +2961,7 @@ public final class com/orange/ouds/core/theme/OudsColorScheme$Overlay {
 	public final fun getModal-0d7_KjU ()J
 	public final fun getModalSheet-0d7_KjU ()J
 	public final fun getSticky-0d7_KjU ()J
+	public final fun getSurface-0d7_KjU ()J
 	public final fun getTooltip-0d7_KjU ()J
 }
 
@@ -4482,6 +4485,8 @@ public final class com/orange/ouds/core/theme/OudsComponents$Switch$Opacity {
 
 public final class com/orange/ouds/core/theme/OudsComponents$Switch$Size {
 	public static final field $stable I
+	public final fun getCursorSelected-D9Ej5fM ()F
+	public final fun getCursorUnselected-D9Ej5fM ()F
 	public final fun getHeight ()Lcom/orange/ouds/core/theme/OudsComponents$Switch$Size$Height;
 	public final fun getMaxHeight-D9Ej5fM ()F
 	public final fun getMinHeight-D9Ej5fM ()F
