@@ -218,6 +218,12 @@
     <string name="app_components_switch_switch_a11y">Description du contenu du switch</string>
     <string name="app_components_switchItem_annotatedErrorMessage_text"><![CDATA[Vous devez activer les <b>paiements automatiques</b> pour activer cette offre.]]></string>
 
+    <!-- Components: tabs -->
+    <string name="app_components_tabs_description_text">Des Tabs (ou onglets) sont des éléments d\'interface utilisateur qui permettent aux utilisateurs de basculer entre des vues ou des sections au sein d\'une page, d\'un produit ou d\'une application.</string>
+    <string name="app_components_tabs_lineTabRow_description_text">Une Line Tab Row (ou ligne d\'onglets) affiche des onglets qui partagent également la largeur de la ligne (distribution justifiée).</string>
+    <string name="app_components_tabs_lineScrollableTabRow_description_text">Une Line Scrollable Tab Row (ou ligne d\'onglets défilante) affiche des onglets décalés par rapport au bord de départ, permettant un défilement horizontal (distribution alignée à gauche).</string>
+    <string name="app_components_tabs_tab_label">Onglet %1$d</string>
+
     <!-- Components: tag -->
     <string name="app_components_tag_description_text">Un Tag (ou étiquette) est un élément d\'interface utilisateur qui affiche de courtes informations telles qu\'un libellé, un mot-clé ou une catégorie.</string>
 

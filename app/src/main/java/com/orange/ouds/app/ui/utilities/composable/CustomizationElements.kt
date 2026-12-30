@@ -76,7 +76,6 @@ fun CustomizationSwitchItem(label: String, checked: Boolean, onCheckedChange: (B
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @JvmName("CustomizationFilterChipsLabels")
 @Composable
 fun CustomizationFilterChips(

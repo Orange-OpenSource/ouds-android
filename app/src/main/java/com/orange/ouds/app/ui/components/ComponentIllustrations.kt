@@ -64,6 +64,8 @@ import com.orange.ouds.core.component.OudsFloatingActionButtonIcon
 import com.orange.ouds.core.component.OudsHeadingText
 import com.orange.ouds.core.component.OudsHeadingTextSize
 import com.orange.ouds.core.component.OudsHorizontalDivider
+import com.orange.ouds.core.component.OudsLineTab
+import com.orange.ouds.core.component.OudsLineTabRow
 import com.orange.ouds.core.component.OudsLink
 import com.orange.ouds.core.component.OudsLinkIndicator
 import com.orange.ouds.core.component.OudsListItem
@@ -77,6 +79,7 @@ import com.orange.ouds.core.component.OudsPinCodeInputLength
 import com.orange.ouds.core.component.OudsRadioButton
 import com.orange.ouds.core.component.OudsSkeleton
 import com.orange.ouds.core.component.OudsSwitch
+import com.orange.ouds.core.component.OudsTabIcon
 import com.orange.ouds.core.component.OudsTag
 import com.orange.ouds.core.component.OudsTagStatus
 import com.orange.ouds.core.component.OudsTextArea
@@ -350,6 +353,25 @@ fun SwitchIllustration() = ComponentIllustration {
 @Composable
 fun TagIllustration() = ComponentIllustration {
     OudsTag(label = stringResource(id = R.string.app_components_common_label_label), status = OudsTagStatus.Positive())
+}
+
+@Composable
+fun TabsIllustration() = ComponentIllustration {
+    OudsLineTabRow(
+        modifier = Modifier.padding(horizontal = 12.dp),
+        selectedTabIndex = 0,
+        tabs = List(3) { index ->
+            OudsLineTab(
+                selected = index == 0,
+                icon = OudsTabIcon(
+                    painter = painterResource(LocalThemeDrawableResources.current.tipsAndTricks),
+                    contentDescription = ""
+                ),
+                onClick = {}
+            )
+        },
+        edgeToEdge = true
+    )
 }
 
 @Composable

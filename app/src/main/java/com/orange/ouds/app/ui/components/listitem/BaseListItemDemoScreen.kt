@@ -277,7 +277,7 @@ fun BaseListItemTextsCustomizationContent(state: BaseListItemDemoState) {
             enabled = labelSettingsEnabled
         )
         CustomizationSwitchItem(
-            label = stringResource(R.string.app_components_listItem_boldLabel_tech),
+            label = stringResource(R.string.app_components_common_boldLabel_tech),
             checked = boldLabel,
             onCheckedChange = { boldLabel = it },
             enabled = labelSettingsEnabled

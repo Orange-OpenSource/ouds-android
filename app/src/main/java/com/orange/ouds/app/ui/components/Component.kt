@@ -49,6 +49,8 @@ import com.orange.ouds.app.ui.components.radiobutton.RadioButtonItemDemoScreen
 import com.orange.ouds.app.ui.components.skeleton.SkeletonDemoScreen
 import com.orange.ouds.app.ui.components.switch.SwitchDemoScreen
 import com.orange.ouds.app.ui.components.switch.SwitchItemDemoScreen
+import com.orange.ouds.app.ui.components.tabs.LineScrollableTabRowDemoScreen
+import com.orange.ouds.app.ui.components.tabs.LineTabRowDemoScreen
 import com.orange.ouds.app.ui.components.tag.InputTagDemoScreen
 import com.orange.ouds.app.ui.components.tag.TagDemoScreen
 import com.orange.ouds.app.ui.components.textarea.TextAreaDemoScreen
@@ -232,6 +234,13 @@ sealed class Component(
         listOf(Variant.Tag, Variant.InputTag)
     )
 
+    data object Tabs : Component(
+        R.string.app_components_tabs_tech,
+        R.string.app_components_tabs_description_text,
+        { TabsIllustration() },
+        listOf(Variant.LineTabRow, Variant.LineScrollableTabRow)
+    )
+
     data object TextArea : Component(
         R.string.app_components_textArea_tech,
         R.string.app_components_textArea_description_text,
@@ -340,6 +349,15 @@ sealed class Variant(
     // Tag
     data object Tag : Variant(R.string.app_components_tag_tag_tech, { TagDemoScreen() })
     data object InputTag : Variant(R.string.app_components_tag_inputTag_tech, { InputTagDemoScreen() })
+
+    // Tabs
+    data object LineTabRow : Variant(R.string.app_components_tabs_lineTabRow_tech, { LineTabRowDemoScreen() }) {
+        val descriptionRes = R.string.app_components_tabs_lineTabRow_description_text
+    }
+
+    data object LineScrollableTabRow : Variant(R.string.app_components_tabs_lineScrollableTabRow_tech, { LineScrollableTabRowDemoScreen() }) {
+        val descriptionRes = R.string.app_components_tabs_lineScrollableTabRow_description_text
+    }
 
     // Typography
     data object BodyText : Variant(R.string.app_components_typography_bodyText_tech, { BodyTextDemoScreen() })

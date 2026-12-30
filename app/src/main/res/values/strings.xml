@@ -181,6 +181,7 @@
     </plurals>
     <string name="app_components_common_unreadNotificationsBadge_a11y">Unread notifications</string>
     <string name="app_components_common_version_label">Component design version</string>
+    <string name="app_components_common_boldLabel_tech" translatable="false">Bold label</string>
     <string name="app_components_textAreaHelperText_label">You have 180 characters remaining.</string>
     <string name="app_components_textInputHelperText_label">Helper text.</string>
     <string name="app_components_passwordInputHelperText_label">Your password must be at least 8 characters.</string>
@@ -347,7 +348,7 @@
     <string name="app_components_listItem_imageSize_tech" translatable="false">Image size</string>
     <string name="app_components_listItem_imageRatio_tech" translatable="false">Image ratio</string>
     <string name="app_components_listItem_roundedCornerImage_tech" translatable="false">Rounded corner image</string>
-    <string name="app_components_listItem_boldLabel_tech" translatable="false">Bold label</string>
+
     <string name="app_components_listItem_labelContent_tech" translatable="false">Label content</string>
     <string name="app_components_listItem_overline_tech" translatable="false">Overline</string>
     <string name="app_components_listItem_belowTextContent_tech" translatable="false">Below text content</string>
@@ -435,6 +436,17 @@
     <string name="app_components_tag_tag_tech" translatable="false">Tag</string>
     <string name="app_components_tag_inputTag_tech" translatable="false">Input tag</string>
     <string name="app_components_tag_roundedCorners_tech" translatable="false">Rounded corners</string>
+
+    <!-- Components: tabs -->
+    <string name="app_components_tabs_tech" translatable="false">Tabs</string>
+    <string name="app_components_tabs_description_text">Tabs is a UI element that lets users switch between related views or sections within a page, product, or app.</string>
+    <string name="app_components_tabs_lineTabRow_tech" translatable="false">Line tab row</string>
+    <string name="app_components_tabs_lineTabRow_description_text">Line tab row displays tabs that share the width of the row equally (justified distribution).</string>
+    <string name="app_components_tabs_lineScrollableTabRow_tech" translatable="false">Line scrollable tab row</string>
+    <string name="app_components_tabs_lineScrollableTabRow_description_text">Line scrollable tab row displays tabs offset from the starting edge, allowing horizontal scrolling (start aligned distribution).</string>
+    <string name="app_components_tabs_tabCount_tech" translatable="false">Tab count</string>
+    <string name="app_components_tabs_tabLayout_tech" translatable="false">Tab layout</string>
+    <string name="app_components_tabs_tab_label">Tab %1$d</string>
 
     <!-- Components: text area -->
     <string name="app_components_textArea_tech" translatable="false">Text area</string>
