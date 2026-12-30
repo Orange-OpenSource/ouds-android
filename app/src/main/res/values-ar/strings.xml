@@ -220,6 +220,12 @@
     <string name="app_components_switch_switch_a11y">تبديل وصف المحتوى</string>
     <string name="app_components_switchItem_annotatedErrorMessage_text"><![CDATA[يجب عليك تفعيل <b>الدفعات التلقائية</b> لتفعيل هذا العرض.]]></string>
 
+    <!-- Components: tabs -->
+    <string name="app_components_tabs_description_text">تُعد علامات التبويب (Tabs) عنصراً من عناصر واجهة المستخدم، يتيح للمستخدمين التنقل بين طرق عرض أو أقسام مترابطة داخل صفحة أو منتج أو تطبيق.</string>
+    <string name="app_components_tabs_lineTabRow_description_text">يعرض صف علامات التبويب (Line Tab Row) علامات تبويب تتشارك في عرض الصف بالتساوي (توزيع مضبوط).</string>
+    <string name="app_components_tabs_lineScrollableTabRow_description_text">يعرض صف علامات التبويب القابل للتمرير (Line Scrollable Tab Row) علامات تبويب متباعدة عن الحافة البداية، مما يسمح بالتمرير الأفقي (توزيع محاذي لليسار).</string>
+    <string name="app_components_tabs_tab_label">علامة التبويب %1$d</string>
+
     <!-- Components: tag -->
     <string name="app_components_tag_description_text">Tag هي عنصر واجهة مستخدم يعرض معلومات قصيرة مثل تسمية أو كلمة مفتاحية أو فئة.</string>
 

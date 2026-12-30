@@ -43,6 +43,7 @@ enum class Component {
     InlineAlert,
     InputTag,
     LinearProgressIndicator,
+    LineTabs,
     Label,
     Link,
     NavigationBar,
@@ -89,6 +90,7 @@ enum class Component {
                 Component.InputTag -> InputTag
                 Component.Label -> TypographyLabel
                 Component.LinearProgressIndicator -> LinearProgressIndicator
+                Component.LineTabs -> LineTabs
                 Component.Link -> Link
                 Component.NavigationBar -> NavigationBar
                 Component.NavigationButton -> NavigationButton
@@ -140,6 +142,7 @@ enum class Component {
             InlineAlert -> listOf("OudsInlineAlert")
             InputTag -> listOf("OudsInputTag")
             LinearProgressIndicator -> listOf("OudsLinearProgressIndicator")
+            LineTabs -> listOf("OudsLineTabRow")
             Label -> listOf("OudsLabelText")
             Link -> listOf("OudsLink")
             NavigationBar -> listOf("OudsNavigationBar")

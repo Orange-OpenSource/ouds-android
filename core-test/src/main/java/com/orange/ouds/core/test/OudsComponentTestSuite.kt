@@ -41,6 +41,8 @@ import org.junit.runners.Suite
     OudsInlineAlertTest::class,
     OudsInputTagTest::class,
     OudsLabelTextTest::class,
+    OudsLineTabTest::class,
+    OudsLineTabRowTest::class,
     OudsLinearProgressIndicatorTest::class,
     OudsLinkTest::class,
     OudsListItemTest::class,

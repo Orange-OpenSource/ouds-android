@@ -27,6 +27,7 @@ import com.orange.ouds.theme.tokens.components.OudsComponentsTokens
 import com.orange.ouds.theme.tokens.components.OudsDividerTokens
 import com.orange.ouds.theme.tokens.components.OudsIconTokens
 import com.orange.ouds.theme.tokens.components.OudsInputTagTokens
+import com.orange.ouds.theme.tokens.components.OudsLineTabsTokens
 import com.orange.ouds.theme.tokens.components.OudsLinkMonoTokens
 import com.orange.ouds.theme.tokens.components.OudsLinkTokens
 import com.orange.ouds.theme.tokens.components.OudsListItemTokens
@@ -36,6 +37,7 @@ import com.orange.ouds.theme.tokens.components.OudsProgressIndicatorTokens
 import com.orange.ouds.theme.tokens.components.OudsRadioButtonTokens
 import com.orange.ouds.theme.tokens.components.OudsSkeletonTokens
 import com.orange.ouds.theme.tokens.components.OudsSwitchTokens
+import com.orange.ouds.theme.tokens.components.OudsTabsTokens
 import com.orange.ouds.theme.tokens.components.OudsTagTokens
 import com.orange.ouds.theme.tokens.components.OudsTextAreaTokens
 import com.orange.ouds.theme.tokens.components.OudsTextInputTokens
@@ -56,6 +58,7 @@ internal class SoshComponentsTokens(
     override val divider: OudsDividerTokens = SoshDividerTokens(),
     override val icon: OudsIconTokens = SoshIconTokens(),
     override val inputTag: OudsInputTagTokens = SoshInputTagTokens(),
+    override val lineTabs: OudsLineTabsTokens = SoshLineTabsTokens(),
     override val link: OudsLinkTokens = SoshLinkTokens(),
     override val linkMonochrome: OudsLinkMonoTokens = SoshLinkMonoTokens(),
     override val listItem: OudsListItemTokens = SoshListItemTokens(),
@@ -65,6 +68,7 @@ internal class SoshComponentsTokens(
     override val radioButton: OudsRadioButtonTokens = SoshRadioButtonTokens(),
     override val skeleton: OudsSkeletonTokens = SoshSkeletonTokens(),
     override val switch: OudsSwitchTokens = SoshSwitchTokens(),
+    override val tabs: OudsTabsTokens = SoshTabsTokens(),
     override val tag: OudsTagTokens = SoshTagTokens(),
     override val textArea: OudsTextAreaTokens = SoshTextAreaTokens(),
     override val textInput: OudsTextInputTokens = SoshTextInputTokens(),

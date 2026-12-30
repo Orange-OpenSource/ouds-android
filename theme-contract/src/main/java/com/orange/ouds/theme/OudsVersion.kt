@@ -42,7 +42,7 @@ object OudsVersion {
         const val InlineAlert = "1.0.0"
         const val InputTag = "1.2.0"
         const val LinearProgressIndicator = "1.1.0"
-        //const val LineTabs = "1.0.0"
+        const val LineTabs = "0.1" // "1.0.0"
         const val Link = "2.4.0"
         const val NavigationBar = "1.0.0"
         const val NavigationButton = "3.4.0"
