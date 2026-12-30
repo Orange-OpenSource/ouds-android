@@ -125,7 +125,11 @@ fun OudsLineTabRow(
             if (divider && !edgeToEdge) {
                 Row(modifier = Modifier.fillMaxWidth()) {
                     TabRowDivider(enabled = enabled, width = gridMargin)
-                    Box(modifier = Modifier.fillMaxWidth().weight(1f))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                    )
                     TabRowDivider(enabled = enabled, width = gridMargin)
                 }
             }
@@ -195,11 +199,12 @@ fun OudsLineScrollableTabRow(
             divider = {},
             minTabWidth = OudsTheme.sizes.minInteractiveAreaDefault
         ) {
-            Row(verticalAlignment = Alignment.Bottom) {
-                if (divider && !edgeToEdge) {
-                    TabRowDivider(enabled = enabled, width = gridMargin)
-                }
-                tabs.forEachIndexed { index, tab ->
+            val showEdgeDividers = divider && !edgeToEdge
+            tabs.forEachIndexed { index, tab ->
+                Row(verticalAlignment = Alignment.Bottom) {
+                    if (index == 0 && showEdgeDividers) {
+                        TabRowDivider(enabled = enabled, width = gridMargin)
+                    }
                     tab.Content(
                         extraParameters = OudsLineTab.ExtraParameters(
                             rowEnabled = state != OudsTabRowState.Disabled,
@@ -207,11 +212,14 @@ fun OudsLineScrollableTabRow(
                         )
                     )
                     if (index < tabs.lastIndex && divider) {
-                        TabRowDivider(enabled = enabled, width = OudsTheme.components.lineTabs.space.columnGap.tabsContainerLeftAlignedMobile) // TODO: tablet
+                        TabRowDivider(
+                            enabled = enabled,
+                            width = OudsTheme.components.lineTabs.space.columnGap.tabsContainerLeftAlignedMobile
+                        ) // TODO: tablet
                     }
-                }
-                if (divider && !edgeToEdge) {
-                    TabRowDivider(enabled = enabled, width = gridMargin)
+                    if (index == tabs.lastIndex && showEdgeDividers) {
+                        TabRowDivider(enabled = enabled, width = gridMargin)
+                    }
                 }
             }
         }
