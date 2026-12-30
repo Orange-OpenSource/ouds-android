@@ -63,6 +63,7 @@ import com.orange.ouds.core.extensions.collectInteractionStateAsState
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.core.utilities.OudsPreview
 import com.orange.ouds.core.utilities.OudsPreviewDevice
+import com.orange.ouds.core.utilities.OudsPreviewableComponent
 import com.orange.ouds.core.utilities.PreviewEnumEntries
 import com.orange.ouds.core.utilities.getPreviewEnumEntry
 import com.orange.ouds.core.utilities.getPreviewTheme
@@ -320,7 +321,7 @@ class OudsLineTab private constructor(
                             .fillMaxWidth()
                             .background(color = backgroundColor.value, shape = tabShape)
                             .padding(
-                                horizontal = if (icon != null) space.paddingInline.tabVerticalMobile else 0.dp, // TODO: Manage tablet values
+                                horizontal = if (icon != null) space.paddingInline.tabVerticalMobile else space.paddingInline.tabHorizontalMobile, // TODO: Manage tablet values
                                 vertical = space.paddingBlock.tab
                             ),
                         horizontalAlignment = Alignment.CenterHorizontally
@@ -519,11 +520,11 @@ private enum class OudsTabState : OudsComponentState {
     Enabled, Hovered, Pressed, Focused, Disabled
 }
 
-@Preview(name = "Light", widthDp = 640, device = OudsPreviewDevice) // TODO
+@Preview(name = "Light", widthDp = OudsPreviewableComponent.LineTab.PreviewWidthDp, device = OudsPreviewDevice)
 @Preview(
     name = "Dark",
     uiMode = UI_MODE_NIGHT_YES or UI_MODE_TYPE_NORMAL,
-    widthDp = 640, // TODO
+    widthDp = OudsPreviewableComponent.LineTab.PreviewWidthDp,
     device = OudsPreviewDevice
 )
 @Composable

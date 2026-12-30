@@ -55,6 +55,10 @@ import com.orange.ouds.core.component.OudsFilterChipPreviewParameterProvider
 import com.orange.ouds.core.component.OudsFloatingActionButtonAppearance
 import com.orange.ouds.core.component.OudsFloatingActionButtonPreviewParameterProvider
 import com.orange.ouds.core.component.OudsInlineAlertPreviewParameterProvider
+import com.orange.ouds.core.component.OudsLineTabPreviewParameter
+import com.orange.ouds.core.component.OudsLineTabPreviewParameterProvider
+import com.orange.ouds.core.component.OudsLineTabRowPreviewParameter
+import com.orange.ouds.core.component.OudsLineTabRowPreviewParameterProvider
 import com.orange.ouds.core.component.OudsLinearProgressIndicatorPreviewParameter
 import com.orange.ouds.core.component.OudsLinearProgressIndicatorPreviewParameterProvider
 import com.orange.ouds.core.component.OudsLinkCompactDensityPreviewParameterProvider
@@ -177,6 +181,12 @@ import com.orange.ouds.core.component.PreviewOudsLabelText
 import com.orange.ouds.core.component.PreviewOudsLabelTextWithAnnotatedText
 import com.orange.ouds.core.component.PreviewOudsLargeFloatingActionButton
 import com.orange.ouds.core.component.PreviewOudsLargeTopAppBar
+import com.orange.ouds.core.component.PreviewOudsLineScrollableTabRow
+import com.orange.ouds.core.component.PreviewOudsLineScrollableTabRowEdgeToEdge
+import com.orange.ouds.core.component.PreviewOudsLineTab
+import com.orange.ouds.core.component.PreviewOudsLineTabRow
+import com.orange.ouds.core.component.PreviewOudsLineTabRowEdgeToEdge
+import com.orange.ouds.core.component.PreviewOudsLineTabWithUntintedIconAndDivider
 import com.orange.ouds.core.component.PreviewOudsLinearProgressIndicator
 import com.orange.ouds.core.component.PreviewOudsLinearProgressIndicatorWithHelperText
 import com.orange.ouds.core.component.PreviewOudsLink
@@ -1585,6 +1595,84 @@ interface OudsPreviewableComponent {
                     darkThemeEnabled = darkThemeEnabled,
                     parentEnabled = false
                 )
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
+        }
+    }
+
+    @InternalOudsApi
+    object LineTab {
+
+        const val PreviewWidthDp = 825
+
+        @InternalOudsApi
+        object Default : OudsPreviewableComponent {
+            override val parameters: List<Any> = OudsLineTabPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsLineTab(theme, darkThemeEnabled, parameter as OudsLineTabPreviewParameter)
+            }
+        }
+
+        @InternalOudsApi
+        object WithUntintedIconAndDivider : OudsPreviewableComponent {
+            override val parameters: List<Any> = emptyList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsLineTabWithUntintedIconAndDivider(theme)
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
+        }
+    }
+
+    @InternalOudsApi
+    object LineTabRow {
+
+        const val PreviewWidthDp = 500
+
+        @InternalOudsApi
+        object Default : OudsPreviewableComponent {
+            override val parameters: List<Any> = OudsLineTabRowPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsLineTabRow(theme, darkThemeEnabled, parameter as OudsLineTabRowPreviewParameter)
+            }
+        }
+
+        @InternalOudsApi
+        object EdgeToEdge : OudsPreviewableComponent {
+            override val parameters: List<Any> = emptyList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsLineTabRowEdgeToEdge(theme)
+            }
+
+            override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled
+        }
+
+        @InternalOudsApi
+        object Scrollable : OudsPreviewableComponent {
+            override val parameters: List<Any> = OudsLineTabRowPreviewParameterProvider().values.toList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsLineScrollableTabRow(theme, darkThemeEnabled, parameter as OudsLineTabRowPreviewParameter)
+            }
+        }
+
+        @InternalOudsApi
+        object ScrollableEdgeToEdge : OudsPreviewableComponent {
+            override val parameters: List<Any> = emptyList()
+
+            @Composable
+            override fun Preview(theme: OudsThemeContract, darkThemeEnabled: Boolean, parameter: Any?) {
+                PreviewOudsLineScrollableTabRowEdgeToEdge(theme)
             }
 
             override fun isPreviewAvailable(darkThemeEnabled: Boolean) = !darkThemeEnabled

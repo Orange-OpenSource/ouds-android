@@ -40,6 +40,8 @@ import com.orange.ouds.core.theme.LocalSkeleton
 import com.orange.ouds.core.theme.OudsTheme
 import com.orange.ouds.core.utilities.OudsPreview
 import com.orange.ouds.core.utilities.OudsPreviewDevice
+import com.orange.ouds.core.utilities.OudsPreviewLightDark
+import com.orange.ouds.core.utilities.OudsPreviewableComponent
 import com.orange.ouds.core.utilities.PreviewEnumEntries
 import com.orange.ouds.core.utilities.getPreviewEnumEntry
 import com.orange.ouds.core.utilities.getPreviewTheme
@@ -252,11 +254,11 @@ private enum class OudsTabRowState : OudsComponentState {
     Enabled, Disabled, Skeleton
 }
 
-@Preview(name = "Light", widthDp = 510, device = OudsPreviewDevice) // TODO
+@Preview(name = "Light", widthDp = OudsPreviewableComponent.LineTabRow.PreviewWidthDp, device = OudsPreviewDevice)
 @Preview(
     name = "Dark",
     uiMode = UI_MODE_NIGHT_YES or UI_MODE_TYPE_NORMAL,
-    widthDp = 510, // TODO
+    widthDp = OudsPreviewableComponent.LineTabRow.PreviewWidthDp,
     device = OudsPreviewDevice
 )
 @Composable
@@ -301,7 +303,7 @@ internal fun PreviewOudsLineTabRowEdgeToEdge(theme: OudsThemeContract) = OudsPre
     )
 }
 
-@OudsPreview
+@OudsPreviewLightDark
 @Composable
 @Suppress("PreviewShouldNotBeCalledRecursively")
 private fun PreviewOudsLineScrollableTabRow(@PreviewParameter(OudsLineTabRowPreviewParameterProvider::class) parameter: OudsLineTabRowPreviewParameter) {
@@ -345,24 +347,35 @@ internal fun PreviewOudsLineScrollableTabRowEdgeToEdge(theme: OudsThemeContract)
     )
 }
 
-private fun getPreviewLineTabs(iconPosition: OudsTabIconPosition): List<OudsLineTab> {
+private fun getPreviewLineTabs(iconPosition: OudsTabIconPosition?): List<OudsLineTab> {
     val icon = when (iconPosition) {
         OudsTabIconPosition.Top -> previewOudsTabIconTop
         OudsTabIconPosition.Start -> previewOudsTabIconStart
+        else -> null
     }
     return List(3) { index ->
-        OudsLineTab(
-            selected = index == 0,
-            label = "Label",
-            description = if (iconPosition == OudsTabIconPosition.Top) "Description" else null,
-            icon = icon,
-            onClick = {}
-        )
+        val label = "Label"
+        val selected = index == 0
+        icon?.let {
+            OudsLineTab(
+                selected = selected,
+                label = label,
+                description = if (iconPosition == OudsTabIconPosition.Top) "Description" else null,
+                icon = icon,
+                onClick = {}
+            )
+        }.orElse {
+            OudsLineTab(
+                selected = selected,
+                label = label,
+                onClick = {}
+            )
+        }
     }
 }
 
 internal data class OudsLineTabRowPreviewParameter(
-    val iconPosition: OudsTabIconPosition,
+    val iconPosition: OudsTabIconPosition? = null,
     val divider: Boolean = true,
     val enabled: Boolean = true,
 )
@@ -371,6 +384,7 @@ internal class OudsLineTabRowPreviewParameterProvider :
     BasicPreviewParameterProvider<OudsLineTabRowPreviewParameter>(*lineTabRowPreviewParameterValues)
 
 private val lineTabRowPreviewParameterValues = arrayOf(
+    OudsLineTabRowPreviewParameter(divider = false),
     OudsLineTabRowPreviewParameter(iconPosition = OudsTabIconPosition.Top, divider = false),
     OudsLineTabRowPreviewParameter(iconPosition = OudsTabIconPosition.Start, divider = true),
     OudsLineTabRowPreviewParameter(iconPosition = OudsTabIconPosition.Top, divider = true, enabled = false)
