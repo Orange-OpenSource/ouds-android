@@ -21,6 +21,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -213,11 +214,13 @@ fun OudsLineScrollableTabRow(
                             divider = divider
                         )
                     )
-                    if (index < tabs.lastIndex && divider) {
-                        TabRowDivider(
-                            enabled = enabled,
-                            width = OudsTheme.components.lineTabs.space.columnGap.tabsContainerLeftAlignedMobile
-                        ) // TODO: tablet
+                    if (index < tabs.lastIndex) {
+                        val spaceBetweenTabs = OudsTheme.components.lineTabs.space.columnGap.tabsContainerLeftAlignedMobile // TODO: tablet
+                        if (divider) {
+                            TabRowDivider(enabled = enabled, width = spaceBetweenTabs)
+                        } else {
+                            Spacer(modifier = Modifier.width(spaceBetweenTabs))
+                        }
                     }
                     if (index == tabs.lastIndex && showEdgeDividers) {
                         TabRowDivider(enabled = enabled, width = gridMargin)
