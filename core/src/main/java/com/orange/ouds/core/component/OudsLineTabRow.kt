@@ -18,14 +18,22 @@ import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import android.content.res.Configuration.UI_MODE_TYPE_NORMAL
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.orange.ouds.core.component.common.OudsComponentState
 import com.orange.ouds.core.theme.LocalSkeleton
@@ -87,6 +95,7 @@ fun OudsLineTabRow(
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     val state = getTabRowState(enabled = enabled, skeleton = skeleton)
+    val gridMargin = OudsTheme.grids.margin
 
     SkeletonLayout(
         modifier = modifier,
@@ -94,22 +103,31 @@ fun OudsLineTabRow(
         state = skeleton?.state,
         securityMargin = false,
     ) { contentModifier ->
-        PrimaryTabRow(
-            selectedTabIndex = selectedTabIndex,
-            modifier = contentModifier.tabRowHorizontalPadding(edgeToEdge),
-            indicator = {},
-            divider = { if (divider) OudsHorizontalDivider() }, //TODO: Manage divider in tab to avoid to display it behind the indicator which is transparent
-        ) {
-            val tabCount = tabs.count()
-            tabs.forEachIndexed { index, tab ->
-                val lastItem = index == tabCount - 1
-                tab.Content(
-                    modifier = Modifier.padding(end = if (lastItem) 0.dp else OudsTheme.components.lineTabs.space.columnGap.tabsContainerJustified),
-                    extraParameters = OudsLineTab.ExtraParameters(
-                        rowEnabled = state != OudsTabRowState.Disabled,
-                        scrollable = false
+        Box(modifier = contentModifier, contentAlignment = Alignment.BottomStart) {
+            PrimaryTabRow(
+                selectedTabIndex = selectedTabIndex,
+                modifier = Modifier.padding(horizontal = if (edgeToEdge) 0.dp else gridMargin),
+                indicator = {},
+                divider = {}, // Divider is managed in tabs to avoid to display it behind the indicator which is not always opaque
+            ) {
+                tabs.forEachIndexed { index, tab ->
+                    tab.Content(
+                        modifier = Modifier
+                            .padding(horizontal = if (tab.selected && divider) OudsTheme.components.lineTabs.space.columnGap.tabsContainerJustified else 0.dp)
+                            .width(IntrinsicSize.Max),
+                        extraParameters = OudsLineTab.ExtraParameters(
+                            rowEnabled = state != OudsTabRowState.Disabled,
+                            divider = divider
+                        )
                     )
-                )
+                }
+            }
+            if (divider && !edgeToEdge) {
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    TabRowDivider(enabled = enabled, width = gridMargin)
+                    Box(modifier = Modifier.fillMaxWidth().weight(1f))
+                    TabRowDivider(enabled = enabled, width = gridMargin)
+                }
             }
         }
     }
@@ -160,6 +178,7 @@ fun OudsLineScrollableTabRow(
     skeleton: OudsSkeleton? = LocalSkeleton.current
 ) {
     val state = getTabRowState(enabled = enabled, skeleton = skeleton)
+    val gridMargin = OudsTheme.grids.margin
 
     SkeletonLayout(
         modifier = modifier,
@@ -169,27 +188,46 @@ fun OudsLineScrollableTabRow(
     ) { contentModifier ->
         PrimaryScrollableTabRow(
             selectedTabIndex = selectedTabIndex,
-            modifier = contentModifier.tabRowHorizontalPadding(edgeToEdge),
+            modifier = contentModifier,
             scrollState = scrollState,
-            edgePadding = 0.dp,
+            edgePadding = if (!edgeToEdge && !divider) gridMargin else 0.dp,
             indicator = {},
-            divider = { if (divider) OudsHorizontalDivider() },
+            divider = {},
             minTabWidth = OudsTheme.sizes.minInteractiveAreaDefault
         ) {
-            tabs.forEach { tab ->
-                tab.Content(
-                    extraParameters = OudsLineTab.ExtraParameters(
-                        rowEnabled = state != OudsTabRowState.Disabled,
-                        scrollable = true
+            Row(verticalAlignment = Alignment.Bottom) {
+                if (divider && !edgeToEdge) {
+                    TabRowDivider(enabled = enabled, width = gridMargin)
+                }
+                tabs.forEachIndexed { index, tab ->
+                    tab.Content(
+                        extraParameters = OudsLineTab.ExtraParameters(
+                            rowEnabled = state != OudsTabRowState.Disabled,
+                            divider = divider
+                        )
                     )
-                )
+                    if (index < tabs.lastIndex && divider) {
+                        TabRowDivider(enabled = enabled, width = OudsTheme.components.lineTabs.space.columnGap.tabsContainerLeftAlignedMobile) // TODO: tablet
+                    }
+                }
+                if (divider && !edgeToEdge) {
+                    TabRowDivider(enabled = enabled, width = gridMargin)
+                }
             }
         }
     }
 }
 
 @Composable
-private fun Modifier.tabRowHorizontalPadding(edgeToEdge: Boolean) = this.padding(horizontal = if (edgeToEdge) 0.dp else OudsTheme.grids.margin)
+private fun TabRowDivider(enabled: Boolean, width: Dp) {
+    with(OudsTheme.colorScheme) {
+        HorizontalDivider(
+            modifier = Modifier.width(width),
+            color = if (enabled) border.default else action.disabled,
+            thickness = 1.dp
+        )
+    }
+}
 
 @Composable
 private fun getTabRowState(enabled: Boolean, skeleton: OudsSkeleton?): OudsTabRowState {

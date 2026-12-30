@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
@@ -91,7 +92,7 @@ class OudsLineTab private constructor(
      */
     class ExtraParameters internal constructor(
         internal val rowEnabled: Boolean,
-        internal val scrollable: Boolean
+        internal val divider: Boolean
     ) : OudsComponentContent.ExtraParameters()
 
     /**
@@ -182,7 +183,8 @@ class OudsLineTab private constructor(
     @Composable
     override fun Content(modifier: Modifier) {
         val rowEnabled = extraParameters.rowEnabled
-        val scrollable = extraParameters.scrollable
+        val divider = extraParameters.divider
+        val iconSize = OudsTheme.sizes.icon.withBody.large.sizeMedium
 
         @Suppress("NAME_SHADOWING") val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
         val interactionState by interactionSource.collectInteractionStateAsState()
@@ -221,11 +223,11 @@ class OudsLineTab private constructor(
                 bottomEnd = border.radius.bottomCurrentIndicator
             )
             val indicatorHeight = size.height.currentIndicator
+            val dividerColor = if (enabled && rowEnabled) OudsTheme.colorScheme.border.default else OudsTheme.colorScheme.action.disabled
 
             Column(
-                modifier = Modifier
+                modifier = modifier
                     .widthIn(min = OudsTheme.sizes.minInteractiveAreaDefault)
-                    .then(if (!scrollable) Modifier.width(IntrinsicSize.Max) else Modifier.padding(end = space.columnGap.tabsContainerLeftAlignedMobile)) // TODO: tablet
                     .drawWithContent {
                         drawContent()
                         val indicatorHeightPx = indicatorHeight.toPx()
@@ -234,8 +236,19 @@ class OudsLineTab private constructor(
                             layoutDirection = layoutDirection,
                             density = this
                         )
+                        val dividerThickness = 1.dp.roundToPx().toFloat()
+                        val dividerY = size.height - dividerThickness / 2
+
                         translate(top = size.height - indicatorHeightPx) {
                             drawOutline(indicatorOutline, indicatorColor.value)
+                        }
+                        if (divider && indicatorColor.value == Color.Transparent) {
+                            drawLine(
+                                color = dividerColor,
+                                start = androidx.compose.ui.geometry.Offset(0f, dividerY),
+                                end = androidx.compose.ui.geometry.Offset(size.width, dividerY),
+                                strokeWidth = dividerThickness
+                            )
                         }
                     }
                     .selectable(
@@ -265,7 +278,7 @@ class OudsLineTab private constructor(
                                 verticalArrangement = Arrangement.spacedBy(tabsTokens.space.rowGap.icon),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                icon.Content(extraParameters = tabIconExtraParameters)
+                                icon.Content(modifier = Modifier.size(iconSize), extraParameters = tabIconExtraParameters)
                                 Texts(label = label, description = description, labelColor = contentColor.value, descriptionColor = descriptionColor.value)
                             }
                         }
@@ -286,7 +299,7 @@ class OudsLineTab private constructor(
                                     horizontalArrangement = Arrangement.spacedBy(tabsTokens.space.columnGap.icon),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    icon.Content(extraParameters = tabIconExtraParameters)
+                                    icon.Content(modifier = Modifier.size(iconSize), extraParameters = tabIconExtraParameters)
                                     Column {
                                         Texts(
                                             label = label,
@@ -300,6 +313,7 @@ class OudsLineTab private constructor(
                         }
                     }
                 } else {
+                    val scale = LocalConfiguration.current.fontScale
                     Column(
                         modifier = Modifier
                             .sizeIn(minWidth = OudsTheme.sizes.minInteractiveAreaDefault, minHeight = OudsTheme.sizes.minInteractiveAreaDefault)
@@ -311,15 +325,19 @@ class OudsLineTab private constructor(
                             ),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        icon?.Content(extraParameters = tabIconExtraParameters)
+                        icon?.Content(
+                            modifier = Modifier.size(iconSize * scale),
+                            extraParameters = tabIconExtraParameters
+                        )
                         label?.let {
                             Texts(label = label, description = description, labelColor = contentColor.value, descriptionColor = descriptionColor.value)
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(indicatorHeight)) // Reserve space for indicator
-
+                Spacer(modifier = Modifier
+                    .fillMaxWidth()
+                    .height(indicatorHeight)) // Reserve space for indicator
             }
         }
     }
@@ -467,11 +485,6 @@ class OudsTabIcon private constructor(
     override val tint: Color?
         @Composable
         get() = extraParameters.tint
-
-    @Composable
-    override fun Content(modifier: Modifier) {
-        super.Content(modifier = modifier.size(OudsTheme.sizes.icon.withBody.large.sizeMedium))
-    }
 }
 
 /**
@@ -558,7 +571,7 @@ internal fun PreviewOudsLineTab(
                 else -> null
             }
             PreviewEnumEntries<OudsTabState> {
-                item?.Content(extraParameters = OudsLineTab.ExtraParameters(rowEnabled = true, scrollable = false))
+                item?.Content(modifier = Modifier.width(IntrinsicSize.Max), extraParameters = OudsLineTab.ExtraParameters(rowEnabled = true, divider = false))
             }
         }
     }
@@ -567,10 +580,10 @@ internal fun PreviewOudsLineTab(
 @OudsPreview
 @Composable
 @Suppress("PreviewShouldNotBeCalledRecursively")
-private fun PreviewOudsLineTabWithUntintedIcon() = PreviewOudsLineTabWithUntintedIcon(getPreviewTheme())
+private fun PreviewOudsLineTabWithUntintedIconAndDivider() = PreviewOudsLineTabWithUntintedIconAndDivider(getPreviewTheme())
 
 @Composable
-internal fun PreviewOudsLineTabWithUntintedIcon(theme: OudsThemeContract) = OudsPreview(theme = theme) {
+internal fun PreviewOudsLineTabWithUntintedIconAndDivider(theme: OudsThemeContract) = OudsPreview(theme = theme) {
     PreviewEnumEntries<OudsTabState> {
         OudsLineTab(
             selected = false,
@@ -580,7 +593,7 @@ internal fun PreviewOudsLineTabWithUntintedIcon(theme: OudsThemeContract) = Ouds
                 tinted = false
             ),
             onClick = {},
-        ).Content(extraParameters = OudsLineTab.ExtraParameters(rowEnabled = true, scrollable = false))
+        ).Content(modifier = Modifier.width(IntrinsicSize.Max), extraParameters = OudsLineTab.ExtraParameters(rowEnabled = true, divider = true))
     }
 }
 
